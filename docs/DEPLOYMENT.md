@@ -584,8 +584,37 @@ with certificate validation. A typical AD filter is:
 (&(objectClass=user)(sAMAccountName={username}))
 ```
 
-`LDAP_ROLE_MAPPINGS` maps full group DNs to `requester`, `agent`, `manager`, or
-`admin`. Unmapped identities default to `requester`.
+Map AD groups to access levels under **Administration → Sign-in and directory →
+AD group → access level**. Each mapping takes a short common name such as
+`gg_serviceops_admins` or a full DN, and grants `requester` (regular access),
+`agent`, `manager` or `admin`. A user in several mapped groups holds every level
+they grant. Platform administrator is never granted from a directory group. The
+same page sets:
+
+- **Access for users in no mapped group** (`LDAP_ROLE_MAPPINGS_DEFAULT`,
+  default `requester`).
+- **Allow sign-in only for members of a mapped access group**
+  (`LDAP_REQUIRE_ACCESS_GROUP`). Other users are refused after their password is
+  verified, and the scheduled sync deactivates existing accounts that lose every
+  mapped group (with `LDAP_SYNC_ACCOUNT_STATUS` on).
+- **Check a user**: looks a username up with the service account and shows the
+  resolved groups, the access level and teams they would get, and whether
+  sign-in is allowed, without signing them in.
+
+Access is reconciled at every sign-in and at every scheduled directory sync, so
+removing a user from an admin group removes admin at the next sync; a lowered
+access level also ends that user's sessions.
+
+Group resolution options:
+
+- `LDAP_NESTED_GROUPS`: follow nested AD groups through the in-chain matching
+  rule (`1.2.840.113556.1.4.1941`).
+- `LDAP_GROUP_SEARCH_FILTER` and `LDAP_GROUP_BASE_DN`: for directories without
+  `memberOf` (OpenLDAP, FreeIPA), e.g. `(|(member={dn})(memberUid={username}))`.
+  Both placeholders are LDAP-escaped.
+- `LDAP_SERVER_URI` accepts several servers, space separated, all `ldap://` or
+  all `ldaps://`; they are tried in order and a server that does not answer is
+  skipped for 60 seconds.
 
 After LDAP connectivity is verified, use **Administration home → Service delivery and governance** to map AD
 groups to fulfillment teams. A mapping accepts either a short common name such
