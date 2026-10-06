@@ -584,22 +584,27 @@ with certificate validation. A typical AD filter is:
 (&(objectClass=user)(sAMAccountName={username}))
 ```
 
-Map AD groups to access levels under **Administration → Sign-in and directory →
-AD group → access level**. Each mapping takes a short common name such as
-`gg_serviceops_admins` or a full DN, and grants `requester` (regular access),
-`agent`, `manager` or `admin`. A user in several mapped groups holds every level
-they grant. Platform administrator is never granted from a directory group. The
-same page sets:
+Groups are managed under **Administration → Sign-in and directory → Groups**
+(**New** opens the group form; the Team managers page now only assigns managers).
+Each group has a name, description, type, the AD/LDAP groups mapped to it (one
+per line: a short name such as `gg_unix` or a full DN), and the roles every
+member receives: Requester (regular access), Agent, Manager or Administrator.
+Platform administrator is never granted through a group. Deleting a group that
+work, CIs or routes still reference deactivates it instead, and removes its
+members and mappings. The same page sets:
 
 - **Access for users in no mapped group** (`LDAP_ROLE_MAPPINGS_DEFAULT`,
   default `requester`).
-- **Allow sign-in only for members of a mapped access group**
+- **Allow sign-in only for members of a mapped AD/LDAP group**
   (`LDAP_REQUIRE_ACCESS_GROUP`). Other users are refused after their password is
   verified, and the scheduled sync deactivates existing accounts that lose every
   mapped group (with `LDAP_SYNC_ACCOUNT_STATUS` on).
 - **Check a user**: looks a username up with the service account and shows the
-  resolved groups, the access level and teams they would get, and whether
-  sign-in is allowed, without signing them in.
+  resolved AD/LDAP groups, the ServiceOps groups and access they would get, and
+  whether sign-in is allowed, without signing them in.
+
+`LDAP_ROLE_MAPPINGS` (a JSON `{"AD group": "role"}` setting) is still honoured
+for installs configured through the environment.
 
 Access is reconciled at every sign-in and at every scheduled directory sync, so
 removing a user from an admin group removes admin at the next sync; a lowered
