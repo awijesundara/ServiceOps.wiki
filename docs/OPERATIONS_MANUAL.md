@@ -604,6 +604,18 @@ global-search results, analytics, and overdue reporting where applicable.
   addresses, vendor/model, asset identifiers, location, owners/teams, cost
   context, discovery source, CCB policy, and extensible attributes.
 - Authorized CMDB list, create/edit, filtering, column controls, and CSV export.
+- Anyone who may read a CI class sees the full CI page; without an update grant
+  it is shown read-only and saving is refused (agents can view CMDB details).
+- Saving a CI, rack or group returns to the same record with a confirmation.
+- **Source priority and field mapping** (CMDB → Import): when the spreadsheet,
+  Snipe-IT, NetBox or a manual edit disagree about a field, the higher source in
+  `CMDB_SOURCE_PRECEDENCE` wins (default Manual, Spreadsheet, Snipe-IT, NetBox).
+  Every import reports each disagreement (value kept, other value, sources) in
+  its results. Remote NetBox and Snipe-IT fields already received can be mapped
+  to Description, Environment, Location, Cost center, Manufacturer, Model, IP
+  address and Serial number (`CMDB_FIELD_MAPPINGS`); mapped values follow the
+  same priority. The earlier behaviour, where each sync owns what it imports, is
+  the order `manual,netbox,snipeit,csv`.
 - Parent/child CI relationships and relationship types.
 - Service-impact analysis using service-to-CI mapping and dependencies.
 - Interactive draggable topology with discovered/manual visual distinction.
@@ -1347,6 +1359,8 @@ knowledge" or "Nothing" as the outside-services scope if that matters.
 An organization can connect any number of AI services (on its own network or hosted) in `/admin/ai`. Each service has a name, provider, model, optional key, an **order**, a **weight** and how many requests it can take **at once**. An older single-provider setup is migrated to one service called "Primary".
 
 **Sensitive requests never leave.** Before a request is sent, the question, the earlier chat turns and the *original* text of every record (before personal details are masked) are scanned for: personal details (email, phone, ID numbers; not the contact numbers in published knowledge), passwords and keys (assignments, private keys, cloud and API key shapes, JWTs), payment and bank numbers (card numbers that pass the checksum, IBANs), and the administrator's own words. If anything is found, only services on the organization's network are eligible. This is absolute: a busy, failing or missing private service is never replaced by a hosted one; the person is told the request needs the organization's own AI and none is available. Each detector can be switched off. The **Try it** box in the settings runs the real rules on a sample sentence and shows where it would go; nothing is sent to any AI.
+
+**Administrator patterns (migration `20261007_0114`).** Besides plain words, administrators can enter regular expressions, one per line: **Sensitive patterns** (text matching any stays private, e.g. `EMP-\d{6}`) and **Not sensitive** patterns (text that only looks sensitive, such as the organization's own support address or phone number, is set aside before the checks). A pattern that does not compile, or is longer than 200 characters, is refused when saving and reported in **Try it**; at most 50 patterns per list are used, and patterns run on at most the first 20,000 characters of a request.
 
 **What may go outside** (only if the organization has authorized outside AI): nothing; only published knowledge; or anything not sensitive (default).
 

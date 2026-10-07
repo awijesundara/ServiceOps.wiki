@@ -587,7 +587,8 @@ with certificate validation. A typical AD filter is:
 Groups are managed under **Administration → Sign-in and directory → Groups**
 (**New** opens the group form; the Team managers page now only assigns managers).
 Each group has a name, description, type, the AD/LDAP groups mapped to it (one
-per line: a short name such as `gg_unix` or a full DN), and the roles every
+per line: a short name such as `gg_unix` or a full DN; one AD/LDAP group may be
+mapped to several groups), and the roles every
 member receives: Requester (regular access), Agent, Manager or Administrator.
 Platform administrator is never granted through a group. Deleting a group that
 work, CIs or routes still reference deactivates it instead, and removes its
