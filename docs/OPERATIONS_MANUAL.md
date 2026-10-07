@@ -867,6 +867,16 @@ global-search results, analytics, and overdue reporting where applicable.
   readiness, backup age/status, error inventory with clear/export, and
   application-log browser/export.
 
+### Contract and recovery setup validation
+
+Contract costs must be finite, nonnegative amounts that fit twelve whole-number
+digits and two decimal places after rounding. Leaving the notice period blank
+uses zero days. Invalid record selections produce a validation error without
+saving the contract. Covered CI choices and linked names respect CMDB class
+read permissions; editing a contract preserves associations the editor cannot
+see. If encryption is unavailable during recovery reporting setup, the existing
+reporting credential and recovery objective remain unchanged.
+
 <a id="section-feature_catalog--20-observability-and-reliability"></a>
 ### 20. Observability and reliability
 
