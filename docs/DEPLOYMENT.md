@@ -827,6 +827,20 @@ The external deployment uses `compose.external-db.yaml`; it creates no local dat
 
 Keep `BIND_ADDRESS=127.0.0.1` and place ServiceOps behind an HTTPS reverse proxy. Expose only TCP 80/443 publicly. Do not expose PostgreSQL or port 8080 to the internet.
 
+<a id="section-deployment--client-identity"></a>
+#### Real client address and device in logs
+
+With `TRUST_PROXY_HEADERS=true` (Compose and Helm default) sessions, audit records and request logs show each visitor's own address, not the proxy's or the cluster's. Forwarding headers are honored only from private/cluster ranges and Cloudflare's edge ranges, so a client reaching the app directly cannot forge its address.
+
+| Setting | Use |
+|---|---|
+| `TRUST_CLOUDFLARE_PROXY` (Helm `proxy.trustCloudflare`) | Skip Cloudflare edge hops; default `true`. |
+| `TRUSTED_PROXY_CIDRS` (`proxy.trustedCidrs`) | Add other proxy networks, e.g. an external load balancer. |
+| `CLIENT_IP_HEADER` (`proxy.clientIpHeader`) | Use a header your proxy sets, e.g. `CF-Connecting-IP`, when it rewrites `X-Forwarded-For`. |
+| `CLIENT_HOSTNAME_LOOKUP` (Administration setting) | Verified reverse-DNS hostname, default on. Shows workstation names where your DNS registers them; capped at 1 s and cached. |
+
+Browsers never reveal a device's hostname. Logs also record the device (browser, OS version, and phone model or CPU architecture where the browser reports them), Cloudflare's visitor location (city/region need Cloudflare's *Add visitor location headers* managed transform), the `CF-Ray` ID, and a device name the iOS app reports in `X-Device-Name`.
+
 <a id="section-deployment--caddy"></a>
 #### Caddy
 
