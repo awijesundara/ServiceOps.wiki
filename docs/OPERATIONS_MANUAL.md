@@ -96,7 +96,7 @@ dashboard — pick which widgets you want and lay them out however suits you.
 1. Click **+ Report an incident** on the dashboard, or **New** from the Incidents list.
 2. Give it a concise title, describe the symptoms, and set business impact/urgency — ServiceOps calculates priority from those automatically.
 3. Submit. The incident starts in state `New` and routes to its owning team.
-4. An agent from that team sets it `In Progress` and works the issue — comments, attachments, and CI links all land in the Event history as they happen.
+4. An agent from that team sets it `In Progress` and works the issue — comments, attachments, and CI links all land in the Event history as they happen. The configuration item chosen on the form appears first in **Affected CIs** as the **Primary CI**. To attach files, drop or paste them anywhere on the ticket, or use **Add attachments**; review the list, then **Upload**. A note can carry its own file through **Attach file** under the note box.
 5. Once service is restored, the agent sets it `Resolved`; it moves to `Closed` once confirmed with the caller.
 
 ![The Incidents list workspace: a searchable, filterable, paginated table with Number, Opened, Short description, Caller, Priority, State, Category, Assignment group, Assigned to and Updated columns.](screenshots/incidents_list.png)
@@ -358,8 +358,9 @@ unverified capabilities are listed under “Explicit boundaries.”
   Client Management, including console-error detection and axe-core WCAG 2.2
   AA serious/critical violation checks with failure traces and screenshots.
 - Acting-role switcher limited to roles actually granted to the user.
-- User preferences for density, font scale, date format, timezone, dashboard
-  widgets, list-page size, high contrast, and reduced motion.
+- User preferences for theme (light, dark, or match system), density, font
+  scale, date format, timezone, dashboard widgets, list-page size, high
+  contrast, and reduced motion.
 - Company/instance name, logo, primary color, and accent-color branding.
 - Responsive layouts, print styles, keyboard skip link, focusable main
   landmark, labelled dialogs/actions, and reduced-motion support.
@@ -845,7 +846,11 @@ global-search results, analytics, and overdue reporting where applicable.
 ### 18. Attachments and storage
 
 - Attachments on supported tickets, enterprise records, catalogue tasks, and
-  comment/work-note contexts.
+  comment/work-note contexts. Ticket attachments accept drag and drop, clipboard
+  paste and multiple files, reviewed in one dialog before upload.
+- Ticket attachments can be deleted by the uploader, the owning team, managers
+  and executives; resolved/closed tickets keep their files except for
+  administrators. Each deletion is audited.
 - Authorized download and governed filename/type/size handling.
 - Local persistent-volume storage by default.
 - S3-compatible object storage option with readiness check and configured
