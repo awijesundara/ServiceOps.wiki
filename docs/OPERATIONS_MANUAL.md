@@ -177,6 +177,26 @@ If you're a manager or CCB member, **My approvals** lists everything waiting
 on your decision in one place, instead of you having to check every change
 or request individually. A sidebar badge tells you when something's there.
 
+Approvers can be people or groups. Under **Service configuration**:
+
+- **CCB**: grant individual users CCB authority, and tick **CCB approver
+  groups** so every active member of those teams is also a CCB approver.
+  Any one CCB approver authorizes a change.
+- **Executive approval**: choose executive users and **Executive approver
+  groups**; the approval rule (every one, or any one) covers everyone
+  selected.
+- **Team managers**: each team's change assessment goes to its manager or,
+  when an **Approval group** is set, to the manager or any active member of
+  that group. A team needs a manager or an approval group before changes
+  owned by it can be submitted.
+- **Record approval** (on the Executive approval page): problems and other
+  records that need approval go to every active member of the chosen teams
+  except the requester; the first decision settles the record. Without a
+  group, an administrator approves.
+
+Group members are resolved when an approval starts, so later membership
+changes affect only new approvals, never an open one.
+
 <a id="section-operations_manual--review-team-performance-as-a-manager"></a>
 #### Review team performance as a manager
 
@@ -225,7 +245,10 @@ can solve the problem immediately.
 ![The CMDB page: a table of configuration items with Name, Class, Environment, Status, Lifecycle, Criticality, Location, Owning team and Owner columns, followed by a list of CI-to-CI relationships.](screenshots/cmdb.png)
 
 The CMDB tracks every server, application, and service, and how they depend
-on each other. Those relationships power conflict detection: scheduling a
+on each other. Every configuration-item picker (on incidents, changes,
+requests and the CMDB) finds items by name or serial number; type or scan a
+serial and its device is listed first. The browse button (⌕) also searches
+serial numbers and shows them in its table. Those relationships power conflict detection: scheduling a
 change against something another in-flight change already touches surfaces
 a warning before approval.
 
