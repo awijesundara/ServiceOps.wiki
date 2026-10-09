@@ -7,10 +7,10 @@ Start here for navigation.
 [![Last commit](https://img.shields.io/github/last-commit/awijesundara/serviceops-notes/main)](https://github.com/awijesundara/serviceops-notes/commits/main)
 [![Top language](https://img.shields.io/github/languages/top/awijesundara/serviceops-notes)](https://github.com/awijesundara/serviceops-notes)
 [![Code size](https://img.shields.io/github/languages/code-size/awijesundara/serviceops-notes)](https://github.com/awijesundara/serviceops-notes)
-[![docs](https://img.shields.io/badge/docs-6%20maintained%20documents-003E4C)](#six-maintained-documents)
+[![docs](https://img.shields.io/badge/docs-7%20maintained%20documents-003E4C)](#maintained-documents)
 [![for](https://img.shields.io/badge/for-ServiceOps-0C7C68)](https://github.com/awijesundara/ServiceOps)
 
-## Six maintained documents
+## Maintained documents
 
 | Document | Read it for |
 |---|---|
@@ -19,21 +19,17 @@ Start here for navigation.
 | [Deployment and recovery](docs/DEPLOYMENT.md) | Installation, identity, upgrades, backup/restore, IPFS, self-hosted inference and release gates. |
 | [REST API contract](docs/API_REFERENCE.md) | Authentication, scopes, endpoints, examples and errors. Maintained original of the public API reference. |
 | [Privacy and security controls](docs/COMPLIANCE.md) | GDPR records, procedures and templates; ISO 27001 control mappings, policies and assessed gaps. |
-| [Work register and verification history](docs/BACKLOG.md) | Open/completed work, requirements traceability, dated reviews, acceptance evidence and historical reference excerpts. |
+| [Current work register](docs/BACKLOG.md) | Deduplicated current statuses, unresolved work and historical verified IDs. |
+| [Current implementation plan](docs/IMPLEMENTATION_PLAN.md) | Delivery sequence, dependencies, UI conventions and current acceptance evidence. |
 
-Each document has a contents list and stable section anchors. Update these
-documents directly; there are no separate feature catalogues, traceability
-files, archive copies or generated master references to synchronize. Historical
-evidence retains its original dates and limitations and does not establish
-the current state of a running deployment.
+Update these maintained documents directly. The frozen [2026-10-09 history](docs/BACKLOG_HISTORY_20261009.md) retains prior requirements, traceability and dated evidence; do not append current status there. Historical evidence retains its original dates and limitations and does not establish the current state of a running deployment.
 
 ## Where to record a change
 
-Update the work register and its requirements traceability section with the
-implementation and verification evidence. Update the relevant operations,
+Update the current implementation plan and work register with implementation and verification evidence. Update the relevant operations,
 engineering, deployment, API or compliance section in the same change. Record
 architecture decisions in the engineering document and dated acceptance
-reports in the work register. Add sections to these six documents rather than
+reports in the current implementation plan. Add sections to these maintained documents rather than
 creating another document for each feature or review.
 
 ## Sources, assets and public artifacts

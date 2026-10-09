@@ -427,7 +427,7 @@ row deletion, (3) confirm LDAP sync scoping and disable-propagation, (4)
 decide and document, per deployment, the audit-immutability vs.
 erasure-request balancing (see [DATA_SUBJECT_RIGHTS.md](COMPLIANCE.md#section-gdpr-data_subject_rights)). None of these
 block using the product, but all four should be tracked in
-`serviceops-notes/docs/BACKLOG.md` and [TRACEABILITY_MATRIX.md](BACKLOG.md#section-traceability_matrix) if not
+`serviceops-notes/docs/BACKLOG.md` and [TRACEABILITY_MATRIX.md](BACKLOG_HISTORY_20261009.md#section-traceability_matrix) if not
 already present.
 
 ---
@@ -759,7 +759,7 @@ job.
   data, which is the resolution documented in [DATA_SUBJECT_RIGHTS.md](COMPLIANCE.md#section-gdpr-data_subject_rights).
 
 <a id="section-gdpr-retention_policy--open-items-for-backlogmd--traceability_matrixmd"></a>
-### Open items for `BACKLOG.md` / [TRACEABILITY_MATRIX.md](BACKLOG.md#section-traceability_matrix)
+### Open items for `BACKLOG.md` / [TRACEABILITY_MATRIX.md](BACKLOG_HISTORY_20261009.md#section-traceability_matrix)
 
 The following retention-adjacent gaps identified while writing this policy
 should be tracked as backlog items if not already present (not verified
@@ -946,7 +946,7 @@ document the reasoning if relying on this).
    high-risk threshold met) — per step 4
 5. Engineering/admin -> containment actions (step 5), in parallel with 2-4,
    not sequential after them
-6. Post-incident: root-cause writeup, [TRACEABILITY_MATRIX.md](BACKLOG.md#section-traceability_matrix) update if a
+6. Post-incident: root-cause writeup, [TRACEABILITY_MATRIX.md](BACKLOG_HISTORY_20261009.md#section-traceability_matrix) update if a
    product gap contributed, `BACKLOG.md` entry for any fix, and — if the
    gap was one of the items flagged in [DPIA.md](COMPLIANCE.md#section-gdpr-dpia)/[RETENTION_POLICY.md](COMPLIANCE.md#section-gdpr-retention_policy) —
    cross-reference those documents so the same gap isn't independently

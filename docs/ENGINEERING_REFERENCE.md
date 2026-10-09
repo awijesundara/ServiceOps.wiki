@@ -48,7 +48,7 @@ tests in the traceability matrix.
    tested recovery.
 7. LDAP/Keycloak, Kubernetes, restore, load, and security claims require tests
    against representative external systems. Static configuration is not proof.
-8. Product changes update `BACKLOG.md`, [TRACEABILITY_MATRIX.md](BACKLOG.md#section-traceability_matrix), the decision
+8. Product changes update `BACKLOG.md`, [TRACEABILITY_MATRIX.md](BACKLOG_HISTORY_20261009.md#section-traceability_matrix), the decision
    log below when applicable, and the relevant manual in the same change.
 
 <a id="section-governance--change-gate"></a>
@@ -127,7 +127,7 @@ Reference material supplied by the product owner, preserved verbatim for future
 implementation decisions. ServiceOps is inspired by these patterns but does not
 claim full ServiceNow compatibility (see [GOVERNANCE.md](ENGINEERING_REFERENCE.md#section-governance)). Where ServiceOps'
 current data model or state machine differs from what is described here, that
-divergence is deliberate and documented in [TRACEABILITY_MATRIX.md](BACKLOG.md#section-traceability_matrix); this file
+divergence is deliberate and documented in [TRACEABILITY_MATRIX.md](BACKLOG_HISTORY_20261009.md#section-traceability_matrix); this file
 is the design reference, not a claim of current implementation status.
 
 <a id="section-itil_ticket_hierarchy--governing-principle-implemented-in-serviceops-2026-07-29"></a>
@@ -909,6 +909,8 @@ cannot be certified using mocks alone.
 <a id="section-ai_implementation_plan"></a>
 
 ## ServiceOps AI implementation plan
+
+Historical plan and evidence follow. Current delivery status and sequence are maintained in [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) and [BACKLOG.md](BACKLOG.md).
 
 <a id="section-ai_implementation_plan--serviceops-ai-implementation-plan"></a>
 

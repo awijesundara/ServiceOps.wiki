@@ -1354,7 +1354,7 @@ checkpoint and its remediation plan are below for record only.
 ServiceOps 1.38.2 improved release consistency, CI quality checks, one
 redirect boundary, and shared accessibility semantics. It did not close any
 gate in the table above. Scope and evidence are in
-[REMEDIATION_PLAN_1.38.2.md](BACKLOG.md#section-remediation_plan_1.38.2) (now superseded; see that file).
+[REMEDIATION_PLAN_1.38.2.md](BACKLOG_HISTORY_20261009.md#section-remediation_plan_1.38.2) (now superseded; see that file).
 
 ### Syslog receiver network access
 

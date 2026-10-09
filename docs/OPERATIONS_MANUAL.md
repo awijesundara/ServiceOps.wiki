@@ -819,7 +819,7 @@ global-search results, analytics, and overdue reporting where applicable.
   unsupported operations/paths and malformed payloads return SCIM 400 errors
   before any account changes. Email conflicts return SCIM 409 `uniqueness`
   errors, including database-enforced concurrent conflicts. See
-  [SCIM correction evidence](BACKLOG.md#section-scim_fix_verification_2026-10-02).
+  [SCIM correction evidence](BACKLOG_HISTORY_20261009.md#section-scim_fix_verification_2026-10-02).
 
 <a id="section-feature_catalog--durable-integrations-and-external-adapters"></a>
 #### Durable integrations and external adapters
@@ -1097,7 +1097,7 @@ ServiceOps does **not** claim these as complete built-in capabilities:
 
 See [BACKLOG.md](BACKLOG.md#section-backlog),
 [PRODUCTION_READINESS_PLAN.md](DEPLOYMENT.md#section-production_readiness_plan), and
-[TRACEABILITY_MATRIX.md](BACKLOG.md#section-traceability_matrix) for evidence status and open
+[TRACEABILITY_MATRIX.md](BACKLOG_HISTORY_20261009.md#section-traceability_matrix) for evidence status and open
 acceptance boundaries.
 
 <a id="section-feature_catalog--25-maintenance-rule"></a>
