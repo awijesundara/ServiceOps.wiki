@@ -12,8 +12,8 @@ Implementation and verification are separate states; an older “Verified” ent
 
 | ID | Priority | Status | Work / acceptance |
 |---|---|---|---|
-| B-416 | P1 | Validated; deployment awaiting approval | Preserve supplier/owner/CI selections outside picker limits; filter contracts before the display limit; retry notices when no recipient exists. |
-| B-417 | P2 | Validated; deployment awaiting approval | CCB/executive assigned-user lists and searchable Add user dropdowns; per-user removal; validated same-page returns; open group retention and visible save confirmation. |
+| B-416 | P1 | Released v1.113.13; deployment awaiting approval | Preserve supplier/owner/CI selections outside picker limits; filter contracts before the display limit; retry notices when no recipient exists. |
+| B-417 | P2 | Released v1.113.13; deployment awaiting approval | CCB/executive assigned-user lists and searchable Add user dropdowns; per-user removal; validated same-page returns; open group retention and visible save confirmation. |
 | B-418 | P2 | Complete | Consolidate this register and implementation plan, retain historical evidence, remove verified disposable artifacts, and record the administration UI convention. |
 
 ## Outstanding work and verification

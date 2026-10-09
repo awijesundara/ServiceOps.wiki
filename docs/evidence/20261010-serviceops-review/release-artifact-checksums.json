@@ -1,0 +1,22 @@
+[
+  {
+    "name": "serviceops-1.113.13-1.el10.noarch.rpm",
+    "sha256": "dfbee2b1a26182be0341fe6c473fb7a55149f5b11cfb80d8f127bba67e4093ff"
+  },
+  {
+    "name": "serviceops-1.113.13-1.el8.noarch.rpm",
+    "sha256": "9286d2f99db7c7ca8bc1dd8abd8ba8948ce4acc7d52d3a701129b2acec9ff049"
+  },
+  {
+    "name": "serviceops-1.113.13-1.el9.noarch.rpm",
+    "sha256": "a88fae1af1c8ab819b4289481fd4918cebb1e5437a509698a0812b0d5a510c1f"
+  },
+  {
+    "name": "serviceops-1.113.13-1.fc43.noarch.rpm",
+    "sha256": "045e390b76e204f17016da34328016df2662978c524d8b4c35993f88c768f1b6"
+  },
+  {
+    "name": "serviceops-1.113.13-1.fc44.noarch.rpm",
+    "sha256": "0d0bf5b8a667d4982e7091755118788f0ce3f41b2da1355a128900a8aaacc69c"
+  }
+]

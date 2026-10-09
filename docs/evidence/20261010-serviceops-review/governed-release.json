@@ -1,0 +1,29 @@
+{
+  "release": "v1.113.13",
+  "release_sha": "984653a3bb03a383da96015640c8a379794e4eb4",
+  "image": "ghcr.io/awijesundara/serviceops-server@sha256:40c8c8f4445bfcbc8b4e6c9919d4bd90f85061b58b5933e44e8aeecaaebfe570",
+  "quality_run": 37995723972,
+  "codeql_run": 37995724136,
+  "governed_release_run": 37996262824,
+  "all_required_jobs": "success",
+  "image_attestation_verified": true,
+  "rpm_attestations_verified": [
+    "serviceops-1.113.13-1.el10.noarch.rpm",
+    "serviceops-1.113.13-1.el8.noarch.rpm",
+    "serviceops-1.113.13-1.el9.noarch.rpm",
+    "serviceops-1.113.13-1.fc43.noarch.rpm",
+    "serviceops-1.113.13-1.fc44.noarch.rpm"
+  ],
+  "suite": {
+    "passed": 1640,
+    "skipped": 137
+  },
+  "browser": {
+    "passed": 100,
+    "skipped": 6
+  },
+  "admin_browser": {
+    "passed": 2
+  },
+  "deployment": "pending explicit approval"
+}
