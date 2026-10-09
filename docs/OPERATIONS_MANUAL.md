@@ -624,6 +624,24 @@ global-search results, analytics, and overdue reporting where applicable.
   ceiling, verified at mobile, standard desktop, and 2560-pixel-wide desktop
   viewports.
 
+<a id="section-feature_catalog--rack-location-on-tickets"></a>
+#### Rack location on tickets
+
+- When a ticket's configuration item has a rack placement, agents see its
+  location under **Configuration item** (for example "Rack B4-12 · Tokyo DC1 ·
+  U22, front"); the link opens the **Affected CIs** tab.
+- Each rack-mounted CI in **Affected CIs** shows its rack and U position, and
+  the tab shows the same **Rack & network placement** card as the CI page:
+  the compact front/rear elevation with the device highlighted, and **Open full
+  rack view**. Further rack-mounted CIs are listed below the card.
+- Set a team's **Group type** to **Data Center** (Administration → Groups) to
+  make its incidents, requests and changes open on the **Affected CIs** tab.
+  Data Center teams have the same ticket access as IT Fulfillment teams. Fill
+  **Map to AD/LDAP groups** (for example `gg_dcm`) so directory users join the
+  team when they sign in.
+- Requesters never see rack locations, and the location is hidden for roles
+  that cannot read the CI's class.
+
 <a id="section-feature_catalog--rack-equipment-images-and-identification"></a>
 #### Rack equipment images and identification
 
