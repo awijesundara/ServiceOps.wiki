@@ -179,11 +179,12 @@ or request individually. A sidebar badge tells you when something's there.
 
 Approvers can be people or groups. Under **Service configuration**:
 
-- **CCB**: grant individual users CCB authority, and tick **CCB approver
-  groups** so every active member of those teams is also a CCB approver.
+- **CCB**: grant individual users CCB authority, and add teams under **CCB
+  approver groups** (choose a team in the dropdown, then **Add group**; ✕
+  removes one) so every active member is also a CCB approver.
   Any one CCB approver authorizes a change.
-- **Executive approval**: choose executive users and **Executive approver
-  groups**; the approval rule (every one, or any one) covers everyone
+- **Executive approval**: choose executive users and add **Executive approver
+  groups** the same way; the approval rule (every one, or any one) covers everyone
   selected.
 - **Team managers**: each team's change assessment goes to its manager or,
   when an **Approval group** is set, to the manager or any active member of
