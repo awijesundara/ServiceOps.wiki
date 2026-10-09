@@ -1,0 +1,17 @@
+.....................................................                    [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/ldap3/utils/asn1.py:50
+  /Volumes/project/ServiceOps/.venv/lib/python3.12/site-packages/ldap3/utils/asn1.py:50: DeprecationWarning: tagMap is deprecated. Please use TAG_MAP instead.
+    from pyasn1.codec.ber.encoder import tagMap, typeMap, AbstractItemEncoder
+
+.venv/lib/python3.12/site-packages/ldap3/utils/asn1.py:50
+  /Volumes/project/ServiceOps/.venv/lib/python3.12/site-packages/ldap3/utils/asn1.py:50: DeprecationWarning: typeMap is deprecated. Please use TYPE_MAP instead.
+    from pyasn1.codec.ber.encoder import tagMap, typeMap, AbstractItemEncoder
+
+tests/test_localization_runtime.py::test_every_template_string_is_routed_through_tr
+tests/test_localization_runtime.py::test_extracted_source_messages_are_current
+  /Volumes/project/ServiceOps/.venv/lib/python3.12/site-packages/jinja2/lexer.py:654: DeprecationWarning: invalid escape sequence '\.'
+    .decode("unicode-escape")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+53 passed, 4 warnings in 76.08s (0:01:16)

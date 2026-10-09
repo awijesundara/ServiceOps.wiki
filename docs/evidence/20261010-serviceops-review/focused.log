@@ -1,0 +1,12 @@
+.......................................................ss.........       [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/ldap3/utils/asn1.py:50
+  /Volumes/project/ServiceOps/.venv/lib/python3.12/site-packages/ldap3/utils/asn1.py:50: DeprecationWarning: tagMap is deprecated. Please use TAG_MAP instead.
+    from pyasn1.codec.ber.encoder import tagMap, typeMap, AbstractItemEncoder
+
+.venv/lib/python3.12/site-packages/ldap3/utils/asn1.py:50
+  /Volumes/project/ServiceOps/.venv/lib/python3.12/site-packages/ldap3/utils/asn1.py:50: DeprecationWarning: typeMap is deprecated. Please use TYPE_MAP instead.
+    from pyasn1.codec.ber.encoder import tagMap, typeMap, AbstractItemEncoder
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+64 passed, 2 skipped, 2 warnings in 74.03s (0:01:14)
