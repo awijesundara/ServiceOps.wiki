@@ -287,7 +287,7 @@
     "source": "ServiceOps/README.md",
     "target": "Project-Overview.md",
     "source_sha256": "c29caa116ee9c0b3fa60ff797ae1012d8206df3ea538702007731076492833c0",
-    "sha256": "ea73ab0de60ef81bd8a54d12ec33388953bf18a3873ab85e6825926cd02d8353"
+    "sha256": "ec9906a492e8ec9c1171a8f27b748d9985fc9d8a951dee0fea1359867fb1a541"
   },
   {
     "source": "ServiceOps/SECURITY.md",
@@ -333,7 +333,7 @@
   {
     "source": "migration supporting file",
     "target": "Wiki-Maintenance.md",
-    "sha256": "91e7238cae94b3779644125358101170b941aa5cb0c47ebf8769e5a1658c841f"
+    "sha256": "766faae6160677b9e3cf5fc5c8f0c34ec7abc55315e2792303f284b35e776d5a"
   },
   {
     "source": "migration supporting file",
@@ -363,7 +363,7 @@
   {
     "source": "migration supporting file",
     "target": "tools/check_wiki_links.py",
-    "sha256": "7d02c7958b088826e425be4c81817a4821e768922dedb9129a90127080f60ca7"
+    "sha256": "8fdd2a021570ecbac8c3fd148aea318f74753434025fb0f90af8858b3fee52ba"
   },
   {
     "source": "migration supporting file",

@@ -16,12 +16,12 @@ infrastructure.
 
 <table>
 <tr>
-<td width="50%"><img src="docs/readme/dashboard.png" alt="Dashboard"><br><sub>Dashboard</sub></td>
-<td width="50%"><img src="docs/readme/incident_detail.png" alt="Incident detail"><br><sub>Incident detail</sub></td>
+<td width="50%"><img src="https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/readme/dashboard.png" alt="Dashboard"><br><sub>Dashboard</sub></td>
+<td width="50%"><img src="https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/readme/incident_detail.png" alt="Incident detail"><br><sub>Incident detail</sub></td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/readme/task_board.png" alt="Task board"><br><sub>Task board</sub></td>
-<td width="50%"><img src="docs/readme/catalog.png" alt="Service catalog"><br><sub>Service catalog</sub></td>
+<td width="50%"><img src="https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/readme/task_board.png" alt="Task board"><br><sub>Task board</sub></td>
+<td width="50%"><img src="https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/readme/catalog.png" alt="Service catalog"><br><sub>Service catalog</sub></td>
 </tr>
 </table>
 

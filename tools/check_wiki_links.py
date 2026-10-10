@@ -25,6 +25,7 @@ def main():
             prose = re.sub(r'```.*?```', '', p.read_text(), flags=re.S)
             prose = re.sub(r'`[^`\n]*`', '', prose)
             targets = LINK.findall(prose)
+            targets += re.findall(r'(?:src|href)="([^\"]+)"', prose)
             targets += [x.split('|')[-1] for x in re.findall(r'\[\[([^\]]+)\]\]', prose)]
             for target in targets:
                 if target.startswith(RAW):
