@@ -64,9 +64,9 @@ Use verified backups, migration gates and health checks for upgrades. [Deploymen
 
 ## Choose your workspace theme
 
-Open **Preferences (gear icon) → General → Theme**, select a preview card and choose **Save preferences**. The selection belongs to your account and follows you across devices.
+Open **Preferences (gear icon) → General → Theme** and select a card to preview the whole interface immediately. **Reset preview** restores your saved choice. Choose **Save preferences** to keep it across devices; leaving or reloading without saving discards the preview.
 
-Choose Classic Light, Executive Navy, Slate, Forest or Dark. **Match system** switches automatically with your device. High contrast, reduced motion and font sizing remain separate preferences.
+Choose Classic Light, Executive Navy, Slate, Forest, Ocean, Indigo, Sandstone, Dark, Graphite or Midnight. **Match system** switches automatically with your device. High contrast, reduced motion and font sizing remain separate preferences. See the [theme and interface review](Theme-and-Interface-Review).
 
 ![Executive Navy theme selection, verified in a desktop browser with test data](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/evidence/20261010-serviceops-review/web-theme-navy.png)
 

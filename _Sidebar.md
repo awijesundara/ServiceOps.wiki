@@ -4,6 +4,8 @@
 
 [[Visual app guide|App-Guide]]
 
+[[Themes and interface review|Theme-and-Interface-Review]]
+
 ### Product and operations
 
 [[Operations manual|Operations-Manual]]
