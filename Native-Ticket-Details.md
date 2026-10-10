@@ -25,3 +25,7 @@ Older ticket responses still decode. Their missing detail capability is explaine
 ## Validation
 
 Backend regression and MicroK8s acceptance evidence is recorded with [the implementation plan](Implementation-Plan). Simulator builds and decoder checks do not establish physical-device acceptance.
+
+Ticket comments from `GET /api/v1/tickets/{number}/comments` include `deleted_attachments`: filename, reason, deletion time and actor. The original comment body stays intact.
+
+New comments expose `source_platform` (`iOS` for an authenticated iOS mobile session) and `ai_assisted` separately. Event history exposes a Source field. Web request headers alone cannot set a mobile origin.

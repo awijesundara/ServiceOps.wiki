@@ -1,6 +1,6 @@
 # ServiceOps current backlog
 
-Updated 2026-10-10 (Asia/Tokyo). This register separates current work from historical evidence.
+Updated 2026-10-11 (Asia/Tokyo). This register separates current work from historical evidence.
 Implementation and verification are separate states; an older “Verified” entry does not prove the current deployment or every external dependency.
 
 - [Current implementation plan](Implementation-Plan)
@@ -10,19 +10,22 @@ Implementation and verification are separate states; an older “Verified” ent
 
 ## Current delivery
 
-Current runtime: **v1.113.25**, MicroK8s Helm revision **175**, verified 2026-10-10. Professional themes and the mobile rack API are included. [Verified release/deployment evidence](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/evidence/20261010-serviceops-review/web-themes-v1.113.25.json). Earlier rollout results remain historical.
+Current runtime: **v1.113.29**, MicroK8s Helm revision **178**, verified 2026-10-11. Ticket API parity, attachment deletion reasons/notices, complete AI drafts with correct CI selection and iOS activity attribution are included. [Verified delivery evidence](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/evidence/20261011-serviceops-delivery.json). Earlier rollout results remain historical.
 
 | ID | Priority | Status | Work / acceptance |
 |---|---|---|---|
 | B-416 | P1 | Verified: v1.113.13 deployed, Helm 167 | Preserve supplier/owner/CI selections outside picker limits; filter contracts before the display limit; retry notices when no recipient exists. |
 | B-417 | P2 | Verified: v1.113.13 deployed, Helm 167 | CCB/executive assigned-user lists and searchable Add user dropdowns; per-user removal; validated same-page returns; open group retention and visible save confirmation. |
 | B-418 | P2 | Complete | Consolidate this register and implementation plan, retain historical evidence, remove verified disposable artifacts, and record the administration UI convention. |
-| B-424 | P1 | Source published; local acceptance 176 passed; governed release pending | Ticket API and iOS expose authorized Web UI information, CI/rack links and expandable detail sections. 31 backend regressions, simulator build and legacy/rich decoder checks passed. INC0010559 verified through the public API. Physical-device/VoiceOver acceptance remains pending. [Guide](Native-Ticket-Details). |
+| B-427 | P1 | Verified: v1.113.29 deployed, Helm 178 | Complete AI change drafts carry dates, full plans, eligible team and supplied CI evidence to the review form. Profile timezone is respected; incomplete drafts are flagged. 1,700 local tests and desktop/mobile review-and-submit checks passed. Live Gemini selected the correct CI/team and complete fields; the real review form retained them, without ticket creation. |
+| B-426 | P2 | Verified: v1.113.29 deployed, Helm 178 | Persist authenticated iOS origin on comments and activity; display alongside AI-assisted badges. Additive migration 20261011_0118 preserves existing rows. |
+| B-425 | P2 | Verified: v1.113.29 deployed, Helm 178 | Attachment deletion requires a reason; append-only ticket history retains it and linked comments show a deleted notice. Web and comments API retain filename/status; no schema change. Permissions, rollback, escaping and desktop/mobile browser checks covered. |
+| B-424 | P1 | Verified backend: v1.113.29 deployed, Helm 178 | Ticket API and iOS expose authorized Web UI information, CI/rack links and expandable detail sections. 31 backend regressions, simulator build and legacy/rich decoder checks passed. INC0010559 verified through the public API. Physical-device/VoiceOver acceptance remains pending. [Guide](Native-Ticket-Details). |
 | B-419 | P2 | Implemented; backend acceptance and iOS build passed | Grouped mobile workspace; asset location/rack/hardware/ownership/lifecycle details; ServiceOps connection information. 25 backend tests passed. Visual/device acceptance remains pending. |
 
 | B-420 | P2 | Implemented; backend, build and component rendering verified | Front/rear server rack view, real U capacity, selected asset highlight, permission-scoped devices and placement warnings. 26 backend tests passed; Helm 171 healthy. Physical-device acceptance pending. |
 
-| B-421 | P2 | Verified locally; acceptance image (Helm 172) replaced by release v1.113.24 at Helm 173 — redeploy after release | Professional web theme cards: Classic Light, Executive Navy, Slate, Forest, Dark and Match system. Per-account persistence, keyboard selection, responsive layout and text contrast verified. |
+| B-421 | P2 | Verified: governed v1.113.25; retained in v1.113.29, Helm 178 | Professional web theme cards: Classic Light, Executive Navy, Slate, Forest, Dark and Match system. Per-account persistence, keyboard selection, responsive layout and text contrast verified. |
 | B-422 | P1 | Verified: v1.113.24 deployed, Helm 173 | Task board builds only shown cards (120 → 19 ms at 10,000 tickets); task board, analytics, manager portal and user admin no longer bind unbounded id lists (PostgreSQL 65,535-parameter limit); malformed impact/urgency/assignee return 400 instead of 500; MFA backup codes Argon2id; CodeQL findings resolved (0 open). |
 | B-423 | P1 | Open: capacity below target | Production load test saturated at ~450 concurrent users during sign-in (1 web pod, 1 CPU, 8 slots) and became unready for ~2 minutes. Scale web replicas/CPU, load-tolerant probes, static offload, then re-run. [Results](Performance-Load-Test). |
 

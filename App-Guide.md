@@ -69,3 +69,13 @@ Open **Preferences (gear icon) → General → Theme**, select a preview card an
 Choose Classic Light, Executive Navy, Slate, Forest or Dark. **Match system** switches automatically with your device. High contrast, reduced motion and font sizing remain separate preferences.
 
 ![Executive Navy theme selection, verified in a desktop browser with test data](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/evidence/20261010-serviceops-review/web-theme-navy.png)
+
+### Attachment deletion
+
+Expand **Delete** beside a ticket attachment, enter a reason (up to 1,000 characters), and confirm deletion. The original comment keeps the filename and an **Attachment deleted** notice; ticket event history records the reason, actor and time. Deleted files cannot be downloaded. Existing deletion permissions and closed-ticket restrictions still apply. Older deletion events without a stored comment link cannot reconstruct a comment notice.
+
+### Complete AI change drafts
+
+Ask for a change and specify the affected system and planned window. **Review and create** opens a draft with the supplied CI, an eligible owning team, planned dates and separate implementation, test and backout plans. Times are interpreted in your profile timezone and shown in UTC on the change form. Missing facts are listed for you to complete; risk stays server-calculated. Review all procedures before submitting: the assistant never creates the change by itself.
+
+New comments and record events posted through the authenticated iOS app carry an **iOS** badge. It can appear alongside **AI-assisted**. Older activity keeps its existing attribution.

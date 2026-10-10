@@ -1,0 +1,66 @@
+{
+  "date": "2026-10-11",
+  "release": "v1.113.28",
+  "release_commit": "53e869b7f2483800b4538ed4b404e967b10ea02a",
+  "source_commits": [
+    "b869d69979c8dfb8f6041645ed89c6abbbabc62f",
+    "67a4cd9458aa429d3fd2fcaaafb1491010e5ba6b",
+    "958e19d100f523d585c036d5de9e79137cd2934b",
+    "e94b96e895ada2ace234496b68c35e784ce3cc03"
+  ],
+  "governed_run": {
+    "id": 38068277739,
+    "conclusion": "success"
+  },
+  "validation": {
+    "local_application_passed": 1699,
+    "local_application_skipped": 141,
+    "attachment_browser_passed": 2,
+    "ai_review_browser_passed": 2,
+    "rpm_targets": [
+      "EL8",
+      "EL9",
+      "EL10",
+      "Fedora43",
+      "Fedora44"
+    ],
+    "all_five_rpm_checksums_independently_verified": true,
+    "independent_image_provenance_verified": true
+  },
+  "image": "ghcr.io/awijesundara/serviceops-server@sha256:2a3b32c1f2407acc7c9b57da10678a982898a68353f41c5e86e2420ed5ae4f30",
+  "deployment": {
+    "helm_revision": 177,
+    "matching_chart": "v1.113.28",
+    "migration_head": "20261011_0118",
+    "health": 200,
+    "ready": 200,
+    "helm_test": "Succeeded",
+    "web_outbox_ai_workers": "ready; zero restarts; matching immutable image digest",
+    "public_auth_ticket_details_rack": 200,
+    "public_anonymous_api": 401,
+    "public_website_access": 302,
+    "pvc_identities_preserved": true,
+    "recent_logs": "No ERROR, CRITICAL or Traceback lines",
+    "backup_reference": "serviceops-backup-release28-20261011:/backups/serviceops-20261010T163516Z.dump",
+    "backup_restored": {
+      "tables": 131,
+      "tickets": 321,
+      "migration_head": "20261009_0117"
+    },
+    "scratch_restore_database_removed": true
+  },
+  "live_provider_acceptance": {
+    "status": "follow-up required",
+    "approved_destination": "generativelanguage.googleapis.com",
+    "finding": "Generic inventory matches displaced the explicitly named CI; provider selected an unrelated supplied CI.",
+    "temporary_conversations_removed": true,
+    "tickets_created": 0,
+    "followup_commit": "a7eedb919c33fb5d059bd354b52f99cd13939f53",
+    "followup_local_application_passed": 1700,
+    "followup_browser_passed": 2
+  },
+  "limitations": [
+    "Physical iOS device and VoiceOver acceptance not repeated.",
+    "Older deleted attachment events without comment references cannot reconstruct comment notices."
+  ]
+}
