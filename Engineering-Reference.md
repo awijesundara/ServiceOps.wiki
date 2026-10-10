@@ -1,6 +1,6 @@
 # ServiceOps engineering and governance
 
-Use the [documentation index](../README.md) to navigate the six maintained documents. Update this document directly; there is no generated master copy.
+Use the [documentation index](Home) to navigate the six maintained documents. Update this document directly; there is no generated master copy.
 
 ## Contents
 
@@ -48,7 +48,7 @@ tests in the traceability matrix.
    tested recovery.
 7. LDAP/Keycloak, Kubernetes, restore, load, and security claims require tests
    against representative external systems. Static configuration is not proof.
-8. Product changes update `BACKLOG.md`, [TRACEABILITY_MATRIX.md](BACKLOG_HISTORY_20261009.md#section-traceability_matrix), the decision
+8. Product changes update `BACKLOG.md`, [TRACEABILITY_MATRIX.md](Backlog-History-2026-10-09#section-traceability_matrix), the decision
    log below when applicable, and the relevant manual in the same change.
 
 <a id="section-governance--change-gate"></a>
@@ -125,9 +125,9 @@ warning banner, and must be destroyed before any production assessment.
 
 Reference material supplied by the product owner, preserved verbatim for future
 implementation decisions. ServiceOps is inspired by these patterns but does not
-claim full ServiceNow compatibility (see [GOVERNANCE.md](ENGINEERING_REFERENCE.md#section-governance)). Where ServiceOps'
+claim full ServiceNow compatibility (see [GOVERNANCE.md](Engineering-Reference#section-governance)). Where ServiceOps'
 current data model or state machine differs from what is described here, that
-divergence is deliberate and documented in [TRACEABILITY_MATRIX.md](BACKLOG_HISTORY_20261009.md#section-traceability_matrix); this file
+divergence is deliberate and documented in [TRACEABILITY_MATRIX.md](Backlog-History-2026-10-09#section-traceability_matrix); this file
 is the design reference, not a claim of current implementation status.
 
 <a id="section-itil_ticket_hierarchy--governing-principle-implemented-in-serviceops-2026-07-29"></a>
@@ -797,7 +797,7 @@ Every capability described as implemented must have a working route or UI, persi
 
 This directory is the private source-of-truth register for supplied product
 blueprints. A blueprint is an input specification, not evidence that a feature
-is implemented. Delivery status is controlled through [BLUEPRINT_TRACEABILITY.md](ENGINEERING_REFERENCE.md#section-blueprints-blueprint_traceability),
+is implemented. Delivery status is controlled through [BLUEPRINT_TRACEABILITY.md](Engineering-Reference#section-blueprints-blueprint_traceability),
 `../BACKLOG.md`, tests, and release evidence.
 
 <a id="section-blueprints-blueprint_registry--registered-sources"></a>
@@ -910,7 +910,7 @@ cannot be certified using mocks alone.
 
 ## ServiceOps AI implementation plan
 
-Historical plan and evidence follow. Current delivery status and sequence are maintained in [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) and [BACKLOG.md](BACKLOG.md).
+Historical plan and evidence follow. Current delivery status and sequence are maintained in [IMPLEMENTATION_PLAN.md](Implementation-Plan) and [BACKLOG.md](Backlog).
 
 <a id="section-ai_implementation_plan--serviceops-ai-implementation-plan"></a>
 
@@ -965,7 +965,7 @@ Not yet verified: live model evaluation (groundedness, missing evidence, malicio
 <a id="section-ai_implementation_plan--ai-20-delivery-record-1931"></a>
 ### AI 2.0 delivery record (1.93.1)
 
-Scope: streaming answers, visible reasoning, private role-scoped chat. Migration `20260921_0096`. Design and controls are documented in [AI_OPERATIONS.md](OPERATIONS_MANUAL.md#section-ai_operations); backlog entry B-366.
+Scope: streaming answers, visible reasoning, private role-scoped chat. Migration `20260921_0096`. Design and controls are documented in [AI_OPERATIONS.md](Operations-Manual#section-ai_operations); backlog entry B-366.
 
 | Check | Result |
 |---|---|
@@ -1056,9 +1056,9 @@ The architecture record for engineers and AI agents working on this codebase:
 governance and non-deviation policy, the requirements traceability matrix, the
 ITIL ticket-hierarchy design reference, the supplied UX-source capability
 mapping, and the controlled blueprint register. For product usage see
-[OPERATIONS_MANUAL.md](OPERATIONS_MANUAL.md#section-operations_manual); for deployment see
-[DEPLOYMENT.md](DEPLOYMENT.md#section-deployment); for open/completed work see
-[BACKLOG.md](BACKLOG.md#section-backlog).
+[OPERATIONS_MANUAL.md](Operations-Manual#section-operations_manual); for deployment see
+[DEPLOYMENT.md](Deployment-and-Recovery#section-deployment); for open/completed work see
+[BACKLOG.md](Backlog#section-backlog).
 
 **In this document:**
 

@@ -1,6 +1,6 @@
 # ServiceOps deployment and recovery
 
-Use the [documentation index](../README.md) to navigate the six maintained documents. Update this document directly; there is no generated master copy.
+Use the [documentation index](Home) to navigate the six maintained documents. Update this document directly; there is no generated master copy.
 
 ## Contents
 
@@ -24,7 +24,7 @@ Use the [documentation index](../README.md) to navigate the six maintained docum
 > For the full user, administrator, identity, Kubernetes, security,
 > monitoring, backup, recovery, upgrade, rollback, and incident-response
 > runbook with diagrams and screenshots, see the
-> [complete platform manual](OPERATIONS_MANUAL.md#section-operations_manual).
+> [complete platform manual](Operations-Manual#section-operations_manual).
 
 <a id="section-deployment--contents"></a>
 ### Contents
@@ -106,7 +106,7 @@ but not a real Apple passkey ceremony.
 
 For the full user, administrator, identity, Kubernetes, security, monitoring,
 backup, recovery, upgrade, rollback, and incident-response runbook, use the
-[complete platform manual](OPERATIONS_MANUAL.md#section-operations_manual).
+[complete platform manual](Operations-Manual#section-operations_manual).
 
 <a id="section-deployment--mandatory-browser-quality-gate"></a>
 ### Mandatory browser quality gate
@@ -1031,7 +1031,7 @@ The current Docker Compose deployment is designed for a highly reliable single a
 <a id="section-deployment--optional-ai-worker"></a>
 ### Optional AI worker
 
-The local 1.92.0 candidate adds tenant-administrator-controlled, disabled-by-default AI incident investigations with self-hosted and external OpenAI provider modes. See [AI operations](OPERATIONS_MANUAL.md#section-ai_operations) for setup, permissions, job lifecycle and explicit limitations, and [AI implementation plan](ENGINEERING_REFERENCE.md#section-ai_implementation_plan) for the timeline and current validation evidence. The initial release produces read-only drafts; approved actions and real-model quality acceptance remain pending.
+The local 1.92.0 candidate adds tenant-administrator-controlled, disabled-by-default AI incident investigations with self-hosted and external OpenAI provider modes. See [AI operations](Operations-Manual#section-ai_operations) for setup, permissions, job lifecycle and explicit limitations, and [AI implementation plan](Engineering-Reference#section-ai_implementation_plan) for the timeline and current validation evidence. The initial release produces read-only drafts; approved actions and real-model quality acceptance remain pending.
 
 ---
 
@@ -1156,7 +1156,7 @@ isolation/security review, and a documented Kubo backup/restore rehearsal.
 
 <a id="section-ai_self_hosted_server--running-a-model-server-for-serviceops-llamacpp-appleamd-gpu-example"></a>
 
-ServiceOps talks to any OpenAI-compatible server. This page records the working reference setup used for testing: a 2019 MacBook Pro (Intel Core i9, AMD Radeon Pro 5500M with 8 GB VRAM) running llama.cpp's `llama-server` through Vulkan (MoltenVK). Any other server (Ollama, vLLM, LM Studio) works the same way from ServiceOps' side; see [AI_OPERATIONS.md](OPERATIONS_MANUAL.md#section-ai_operations).
+ServiceOps talks to any OpenAI-compatible server. This page records the working reference setup used for testing: a 2019 MacBook Pro (Intel Core i9, AMD Radeon Pro 5500M with 8 GB VRAM) running llama.cpp's `llama-server` through Vulkan (MoltenVK). Any other server (Ollama, vLLM, LM Studio) works the same way from ServiceOps' side; see [AI_OPERATIONS.md](Operations-Manual#section-ai_operations).
 
 <a id="section-ai_self_hosted_server--what-was-measured"></a>
 ### What was measured
@@ -1368,7 +1368,7 @@ checkpoint and its remediation plan are below for record only.
 ServiceOps 1.38.2 improved release consistency, CI quality checks, one
 redirect boundary, and shared accessibility semantics. It did not close any
 gate in the table above. Scope and evidence are in
-[REMEDIATION_PLAN_1.38.2.md](BACKLOG_HISTORY_20261009.md#section-remediation_plan_1.38.2) (now superseded; see that file).
+[REMEDIATION_PLAN_1.38.2.md](Backlog-History-2026-10-09#section-remediation_plan_1.38.2) (now superseded; see that file).
 
 ### Syslog receiver network access
 

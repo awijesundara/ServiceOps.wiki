@@ -1,0 +1,25 @@
+## ServiceOps
+
+[[Documentation home|Home]]
+
+### Product and operations
+
+[[Operations manual|Operations-Manual]]
+
+[[Deployment and recovery|Deployment-and-Recovery]]
+
+[[REST API|REST-API-Reference]]
+
+[[Security and compliance|Security-and-Compliance]]
+
+### Engineering and delivery
+
+[[Engineering reference|Engineering-Reference]]
+
+[[Implementation plan|Implementation-Plan]]
+
+[[Current backlog|Backlog]]
+
+[[Backlog history|Backlog-History-2026-10-09]]
+
+[[Wiki maintenance|Wiki-Maintenance]]

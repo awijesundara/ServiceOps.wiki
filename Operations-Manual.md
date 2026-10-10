@@ -1,6 +1,6 @@
 # ServiceOps operations and capabilities
 
-Use the [documentation index](../README.md) to navigate the six maintained documents. Update this document directly; there is no generated master copy.
+Use the [documentation index](Home) to navigate the six maintained documents. Update this document directly; there is no generated master copy.
 
 ## Contents
 
@@ -26,7 +26,7 @@ security hardening, and upgrade procedures are covered separately in the
 deployment guide — this manual is for people using the
 product, not installing it.
 
-![System architecture: browser and iOS clients call the stateless Flask application over HTTPS; the application reads and writes PostgreSQL and the uploads store, and hands scheduled/event work to a worker process that delivers notifications, SLA breaches, and workflow automation, with AD/LDAP, Keycloak, SMTP, webhooks, and chat integrations as optional adapters.](diagrams/architecture.png)
+![System architecture: browser and iOS clients call the stateless Flask application over HTTPS; the application reads and writes PostgreSQL and the uploads store, and hands scheduled/event work to a worker process that delivers notifications, SLA breaches, and workflow automation, with AD/LDAP, Keycloak, SMTP, webhooks, and chat integrations as optional adapters.](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/diagrams/architecture.png)
 
 <a id="section-operations_manual--who-does-what"></a>
 ### Who does what
@@ -72,7 +72,7 @@ role (if you have more than one), or sign out.
 <a id="section-operations_manual--the-dashboard"></a>
 ### The dashboard
 
-![The ServiceOps dashboard: stat tiles for Incidents, Requests, Changes and Open work across the top, followed by Assigned to me, SLA breached, SLA at risk and Recently updated panels.](screenshots/dashboard.png)
+![The ServiceOps dashboard: stat tiles for Incidents, Requests, Changes and Open work across the top, followed by Assigned to me, SLA breached, SLA at risk and Recently updated panels.](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/screenshots/dashboard.png)
 
 The dashboard is your landing page after sign-in. The stat tiles across the
 top link straight into the matching filtered list, and the Incidents tile
@@ -82,7 +82,7 @@ breached**/**SLA at risk** only show up when something needs attention, and
 **Recently updated** shows the last records touched across everything you
 can see — handy for picking back up after a context switch.
 
-![My Workspace: a per-user, drag-configurable landing page built from widgets -- ticket stats, my open tickets, recent tickets, SLA-at-risk, approvals awaiting me, favorites, recently viewed, and notifications.](screenshots/my_workspace.png)
+![My Workspace: a per-user, drag-configurable landing page built from widgets -- ticket stats, my open tickets, recent tickets, SLA-at-risk, approvals awaiting me, favorites, recently viewed, and notifications.](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/screenshots/my_workspace.png)
 
 **My Workspace** (`/workspace`) is a personal alternative to the shared
 dashboard — pick which widgets you want and lay them out however suits you.
@@ -99,14 +99,14 @@ dashboard — pick which widgets you want and lay them out however suits you.
 4. An agent from that team sets it `In Progress` and works the issue — comments, attachments, and CI links all land in the Event history as they happen. The configuration item chosen on the form appears first in **Affected CIs** as the **Primary CI**. To attach files, drop or paste them anywhere on the ticket, or use **Add attachments**; review the list, then **Upload**. A note can carry its own file through **Attach file** under the note box.
 5. Once service is restored, the agent sets it `Resolved`; it moves to `Closed` once confirmed with the caller.
 
-![The Incidents list workspace: a searchable, filterable, paginated table with Number, Opened, Short description, Caller, Priority, State, Category, Assignment group, Assigned to and Updated columns.](screenshots/incidents_list.png)
+![The Incidents list workspace: a searchable, filterable, paginated table with Number, Opened, Short description, Caller, Priority, State, Category, Assignment group, Assigned to and Updated columns.](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/screenshots/incidents_list.png)
 
 Every ticket list (Incidents, Changes, Requests) works the same way: a
 **New** button, a state filter, free-text search, and pagination. Rows are
 sorted newest-updated first, with a small dot marking priority (red for P1,
 amber for P2). Click any row to open it.
 
-![An open incident record: a lifecycle stepper (New → In Progress → Pending → Resolved → Closed) across the top, a two-column form with State, Priority, Category, Assignment group and Assigned to fields, and an Event history timeline below.](screenshots/incident_detail.png)
+![An open incident record: a lifecycle stepper (New → In Progress → Pending → Resolved → Closed) across the top, a two-column form with State, Priority, Category, Assignment group and Assigned to fields, and an Event history timeline below.](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/screenshots/incident_detail.png)
 
 Every record type uses this same layout: a lifecycle stepper showing where
 it is, a two-column form for its fields, and an Event history below
@@ -120,29 +120,29 @@ recording every change with who made it and when.
 3. Submit — the change enters `Awaiting Approval` and routes to the relevant manager and CCB.
 4. Once every required approval is in, the change moves to `Approved` and can be scheduled and implemented.
 
-![Normal change governance flow: Draft, then Team or manager approval, then CCB approval, then Approved, then Implementation with change tasks, then Post-implementation review. A material change made after Approved -- to scope, plan, risk, affected CIs, schedule, or assignment group -- invalidates the current approval chain and restarts the record at Draft.](diagrams/change_governance.png)
+![Normal change governance flow: Draft, then Team or manager approval, then CCB approval, then Approved, then Implementation with change tasks, then Post-implementation review. A material change made after Approved -- to scope, plan, risk, affected CIs, schedule, or assignment group -- invalidates the current approval chain and restarts the record at Draft.](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/diagrams/change_governance.png)
 
 Editing an already-approved change's scope, plan, risk, or affected systems
 resets it to `Draft` and starts a new approval cycle — this keeps the
 approved record honest, so approving a change always means approving what
 actually gets implemented.
 
-![The Changes list workspace, filtered to a specific state, showing CHG-numbered records with their risk-bearing priority and assignment group columns.](screenshots/changes_list.png)
+![The Changes list workspace, filtered to a specific state, showing CHG-numbered records with their risk-bearing priority and assignment group columns.](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/screenshots/changes_list.png)
 
 <a id="section-operations_manual--order-something-from-the-catalog"></a>
 #### Order something from the catalog
 
-![The service catalog: a grid of orderable catalog items (Laptop Request, Software Request) each with a description, estimated delivery time, approval requirement and fulfilling team, and a "Request" button.](screenshots/catalog.png)
+![The service catalog: a grid of orderable catalog items (Laptop Request, Software Request) each with a description, estimated delivery time, approval requirement and fulfilling team, and a "Request" button.](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/screenshots/catalog.png)
 
 Browse the **Service catalog**, pick an item — each card shows up front
 whether it needs approval and who fulfills it — fill in the form, and
 submit. That creates a REQ (the order) and one RITM per item ordered.
 
-![The Requests & RITMs list: REQ-numbered containers with Requested for, Items, State and Opened columns.](screenshots/requests_list.png)
+![The Requests & RITMs list: REQ-numbered containers with Requested for, Items, State and Opened columns.](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/screenshots/requests_list.png)
 
 Track your order afterward from **Requests & RITMs**.
 
-![A RITM detail page showing its lifecycle stepper (Awaiting Approval → Open → Closed Complete), Opened/Opened by fields, and a Fulfillment tasks (SCTASK) panel below.](screenshots/ritm_detail.png)
+![A RITM detail page showing its lifecycle stepper (Awaiting Approval → Open → Closed Complete), Opened/Opened by fields, and a Fulfillment tasks (SCTASK) panel below.](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/screenshots/ritm_detail.png)
 
 Opening a RITM shows its own approval → fulfillment → completion journey,
 plus every fulfillment task (SCTASK) needed to actually deliver it — the
@@ -151,18 +151,18 @@ RITM only completes once all of those do.
 <a id="section-operations_manual--everything-outstanding-in-one-place"></a>
 #### Everything outstanding, in one place
 
-![The Open work page: every incident, change and service request across the tenant that isn't resolved or closed yet, in one combined view.](screenshots/open_work.png)
+![The Open work page: every incident, change and service request across the tenant that isn't resolved or closed yet, in one combined view.](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/screenshots/open_work.png)
 
 **Open work** combines every unfinished incident, change, and request into
 one list instead of three.
 
-![The My tasks page: a queue of operational tasks and catalog fulfillment tasks assigned to the signed-in user, plus a secondary list of unassigned team work.](screenshots/my_tasks.png)
+![The My tasks page: a queue of operational tasks and catalog fulfillment tasks assigned to the signed-in user, plus a secondary list of unassigned team work.](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/screenshots/my_tasks.png)
 
 **My tasks** is your personal queue — everything assigned to you, plus a
 second list of unclaimed team work you can pick up next. The sidebar link
 shows a badge whenever something's waiting.
 
-![A Kanban-style visual task board with New, In Progress, Pending, Resolved and Closed lanes, each containing draggable ticket cards.](screenshots/task_board.png)
+![A Kanban-style visual task board with New, In Progress, Pending, Resolved and Closed lanes, each containing draggable ticket cards.](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/screenshots/task_board.png)
 
 The **task board** gives the same tickets a Kanban view — dragging a card
 between lanes changes its state the same way editing the form would, so an
@@ -171,7 +171,7 @@ invalid move (like skipping a required approval) is rejected the same way.
 <a id="section-operations_manual--approvals"></a>
 #### Approvals
 
-![The My approvals page: pending approval chains grouped by target record, each showing its gates, the votes already cast, and inline approve/reject controls for the ones waiting on the signed-in user.](screenshots/approval_chains.png)
+![The My approvals page: pending approval chains grouped by target record, each showing its gates, the votes already cast, and inline approve/reject controls for the ones waiting on the signed-in user.](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/screenshots/approval_chains.png)
 
 If you're a manager or CCB member, **My approvals** lists everything waiting
 on your decision in one place, instead of you having to check every change
@@ -201,14 +201,14 @@ changes affect only new approvals, never an open one.
 <a id="section-operations_manual--review-team-performance-as-a-manager"></a>
 #### Review team performance as a manager
 
-![The manager portal: one panel per team showing team-level open incident/change/task counts and SLA-breach totals, followed by a per-member table with status, workload and SLA columns.](screenshots/manager_portal.png)
+![The manager portal: one panel per team showing team-level open incident/change/task counts and SLA-breach totals, followed by a per-member table with status, workload and SLA columns.](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/screenshots/manager_portal.png)
 
 Each team you manage gets its own panel in the **manager portal**: who's
 active, how much is open against them, what they've resolved in the last 30
 days, and their SLA performance. **Export CSV** and **Print / Save as PDF**
 turn this straight into a report for a status meeting.
 
-![A vertically indented org chart showing manager-to-report reporting lines, with each person's name, title, department and a role badge.](screenshots/org_chart.png)
+![A vertically indented org chart showing manager-to-report reporting lines, with each person's name, title, department and a role badge.](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/screenshots/org_chart.png)
 
 The **org chart** is generated automatically from everyone's manager field —
 no separate data entry required.
@@ -216,7 +216,7 @@ no separate data entry required.
 <a id="section-operations_manual--analytics"></a>
 #### Analytics
 
-![The analytics page: SLA compliance and breach/at-risk stat tiles, a 14-day created-vs-resolved trend chart, backlog aging buckets, mean-time-to-resolve by priority, change success rate, priority/state distribution bars, and a busiest-teams ranking.](screenshots/analytics.png)
+![The analytics page: SLA compliance and breach/at-risk stat tiles, a 14-day created-vs-resolved trend chart, backlog aging buckets, mean-time-to-resolve by priority, change success rate, priority/state distribution bars, and a busiest-teams ranking.](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/screenshots/analytics.png)
 
 This is the tenant-wide performance view. The trend chart is the fastest way
 to see if the backlog is growing or shrinking; backlog aging often catches
@@ -226,7 +226,7 @@ by priority is the number most worth tracking week over week.
 <a id="section-operations_manual--notifications"></a>
 #### Notifications
 
-![The notifications inbox: a list of system notifications with unread items visually distinguished by a colored left border and accent dot.](screenshots/notifications.png)
+![The notifications inbox: a list of system notifications with unread items visually distinguished by a colored left border and accent dot.](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/screenshots/notifications.png)
 
 You're notified for things worth reacting to — an SLA breach on your
 ticket, a new approval request, a comment on something you're following.
@@ -235,7 +235,7 @@ Unread items stay visually marked until you open the record they refer to.
 <a id="section-operations_manual--knowledge-base"></a>
 #### Knowledge base
 
-![The knowledge base: a card grid of published articles with title, summary and category.](screenshots/knowledge.png)
+![The knowledge base: a card grid of published articles with title, summary and category.](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/screenshots/knowledge.png)
 
 Search here before opening a ticket — a known-error article or workaround
 can solve the problem immediately.
@@ -243,7 +243,7 @@ can solve the problem immediately.
 <a id="section-operations_manual--cmdb-and-service-map"></a>
 #### CMDB and service map
 
-![The CMDB page: a table of configuration items with Name, Class, Environment, Status, Lifecycle, Criticality, Location, Owning team and Owner columns, followed by a list of CI-to-CI relationships.](screenshots/cmdb.png)
+![The CMDB page: a table of configuration items with Name, Class, Environment, Status, Lifecycle, Criticality, Location, Owning team and Owner columns, followed by a list of CI-to-CI relationships.](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/screenshots/cmdb.png)
 
 The CMDB tracks every server, application, and service, and how they depend
 on each other. Every configuration-item picker (on incidents, changes,
@@ -256,44 +256,44 @@ a warning before approval.
 <a id="section-operations_manual--for-administrators"></a>
 ### For administrators
 
-![The Platform settings page: tenant-wide configuration divided into identity and experience, protection and behavior, connections, and deployment groups; each field is marked Live or Restart required.](screenshots/admin_settings.png)
+![The Platform settings page: tenant-wide configuration divided into identity and experience, protection and behavior, connections, and deployment groups; each field is marked Live or Restart required.](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/screenshots/admin_settings.png)
 
 **Administration → Platform settings** is where tenant-wide configuration
 lives: branding, security limits, SLA windows, LDAP/Keycloak, and more. Each
 field shows whether a change applies immediately (**Live**) or needs a
 restart to reach every running instance (**Restart required**).
 
-![The Users & roles administration page: a searchable table of every user with username, name, role, department, active state and team membership, and a link into each user's editable record.](screenshots/users_roles.png)
+![The Users & roles administration page: a searchable table of every user with username, name, role, department, active state and team membership, and a link into each user's editable record.](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/screenshots/users_roles.png)
 
 **Users & roles** manages accounts, roles, and team membership. Directory
 (AD/LDAP) accounts keep reconciling their team membership automatically on
 every login — editing membership here only sticks for locally-managed
 accounts.
 
-![The audit log: a chronological, tamper-evident table of every recorded action across the tenant — actor, action, target and timestamp.](screenshots/audit_log.png)
+![The audit log: a chronological, tamper-evident table of every recorded action across the tenant — actor, action, target and timestamp.](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/screenshots/audit_log.png)
 
 The **audit log** records every create, update, and approval decision,
 cryptographically chained so tampering would be detectable — the first
 thing an auditor or incident responder would ask for.
 
-![The Service delivery and governance page: operational records for catalog routing, people and teams, change governance, service mapping, calendars, and commitments.](screenshots/itil_admin.png)
+![The Service delivery and governance page: operational records for catalog routing, people and teams, change governance, service mapping, calendars, and commitments.](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/screenshots/itil_admin.png)
 
 **Service delivery and governance** is where the process framework itself
 is configured: default catalog routing, SLA targets, business calendars,
 and CCB membership. Changes here govern future tickets, not ones already in
 flight.
 
-![Guided tours administration: a list of admin-authored, versioned tours with ordered steps and role targeting, plus the tour-creation form.](screenshots/guided_tours_admin.png)
+![Guided tours administration: a list of admin-authored, versioned tours with ordered steps and role targeting, plus the tour-creation form.](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/screenshots/guided_tours_admin.png)
 
 **Guided tours** lets you author step-by-step onboarding walkthroughs,
 scoped to specific roles, that new users see as an on-page overlay.
 
-![Data governance administration: retention policies, legal holds, and data classification, plus a queue for reviewing GDPR-style export/erasure requests.](screenshots/data_governance_admin.png)
+![Data governance administration: retention policies, legal holds, and data classification, plus a queue for reviewing GDPR-style export/erasure requests.](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/screenshots/data_governance_admin.png)
 
 **Data governance** manages retention policies, legal holds, and
 export/erasure requests for client contacts.
 
-![Client support mailbox administration: a list of configured IMAP/SMTP-polled inboxes with active/inactive toggles, and the mailbox-creation form.](screenshots/client_mailboxes_admin.png)
+![Client support mailbox administration: a list of configured IMAP/SMTP-polled inboxes with active/inactive toggles, and the mailbox-creation form.](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/screenshots/client_mailboxes_admin.png)
 
 **Client support mailboxes** turns a real inbox into Client tickets —
 inbound mail is threaded onto existing tickets or creates a new one; agent
@@ -317,7 +317,7 @@ checklist, and incident-response procedure.
 <a id="section-operations_manual--ai-incident-investigations"></a>
 ### AI incident investigations
 
-The local 1.92.0 candidate adds tenant-administrator-controlled, disabled-by-default AI incident investigations with self-hosted and external OpenAI provider modes. See [AI operations](#section-ai_operations) for setup, permissions, job lifecycle and explicit limitations, and [AI implementation plan](ENGINEERING_REFERENCE.md#section-ai_implementation_plan) for the timeline and current validation evidence. The initial release produces read-only drafts; approved actions and real-model quality acceptance remain pending.
+The local 1.92.0 candidate adds tenant-administrator-controlled, disabled-by-default AI incident investigations with self-hosted and external OpenAI provider modes. See [AI operations](#section-ai_operations) for setup, permissions, job lifecycle and explicit limitations, and [AI implementation plan](Engineering-Reference#section-ai_implementation_plan) for the timeline and current validation evidence. The initial release produces read-only drafts; approved actions and real-model quality acceptance remain pending.
 
 ---
 
@@ -341,7 +341,7 @@ The local 1.92.0 candidate adds tenant-administrator-controlled, disabled-by-def
 - Coalesced checkpoint creation and retrying asynchronous IPNS publication,
   with pending durability visible in `/ready`.
 - Single-process integrated scheduled worker to avoid divergent IPNS writers.
-- See [IPFS_STORAGE_MODE.md](DEPLOYMENT.md#section-ipfs_storage_mode) for deployment and the
+- See [IPFS_STORAGE_MODE.md](Deployment-and-Recovery#section-ipfs_storage_mode) for deployment and the
   explicit scale/durability boundary.
 
 **Catalogue baseline:** ServiceOps 1.73.0<br>
@@ -827,7 +827,7 @@ global-search results, analytics, and overdue reporting where applicable.
   unsupported operations/paths and malformed payloads return SCIM 400 errors
   before any account changes. Email conflicts return SCIM 409 `uniqueness`
   errors, including database-enforced concurrent conflicts. See
-  [SCIM correction evidence](BACKLOG_HISTORY_20261009.md#section-scim_fix_verification_2026-10-02).
+  [SCIM correction evidence](Backlog-History-2026-10-09#section-scim_fix_verification_2026-10-02).
 
 <a id="section-feature_catalog--durable-integrations-and-external-adapters"></a>
 #### Durable integrations and external adapters
@@ -1010,7 +1010,7 @@ reporting credential and recovery objective remain unchanged.
   migrations, installer, release versioning, and security hardening.
 
 <a id="section-feature_catalog--23a-guided-tours-and-contextual-help-b-120"></a>
-### 23a. Guided tours and contextual help ([[B-120]])
+### 23a. Guided tours and contextual help ([B-120](Backlog-History-2026-10-09#b-120))
 
 - Admin-authored guided tours (`GuidedTour`/`GuidedTourStep` models) with
   ordered steps, versioning, and role targeting.
@@ -1020,7 +1020,7 @@ reporting credential and recovery objective remain unchanged.
 - Admin authoring UI at `/admin/guided-tours`.
 
 <a id="section-feature_catalog--23b-configurable-personal-workspace-my-workspace-b-121"></a>
-### 23b. Configurable personal workspace ("My Workspace", [[B-121]])
+### 23b. Configurable personal workspace ("My Workspace", [B-121](Backlog-History-2026-10-09#b-121))
 
 - Per-user, drag-configurable landing page (`/workspace`) built from a
   closed, code-defined widget catalog (`WORKSPACE_WIDGET_REGISTRY`: ticket
@@ -1031,7 +1031,7 @@ reporting credential and recovery objective remain unchanged.
 - **Not** a general-purpose page/metadata-runtime designer — see §24.
 
 <a id="section-feature_catalog--23c-data-classification-retention-and-privacy-b-090"></a>
-### 23c. Data classification, retention, and privacy ([[B-090]])
+### 23c. Data classification, retention, and privacy ([B-090](Backlog-History-2026-10-09#b-090))
 
 - `DataRetentionPolicy` and `RecordLegalHold` models governing retention and
   legal-hold state.
@@ -1040,7 +1040,7 @@ reporting credential and recovery objective remain unchanged.
   an admin UI for reviewing/actioning requests.
 
 <a id="section-feature_catalog--23d-client-support-mailbox-email-to-ticket-b-052-adjacent"></a>
-### 23d. Client support mailbox (email-to-ticket, [[B-052]] adjacent)
+### 23d. Client support mailbox (email-to-ticket, [B-052](Backlog-History-2026-10-09#b-052) adjacent)
 
 - Client Management support mailbox admin page for configuring an
   IMAP/SMTP-polled inbox.
@@ -1054,7 +1054,7 @@ reporting credential and recovery objective remain unchanged.
   defenses.
 
 <a id="section-feature_catalog--23e-native-ios-operations-workspace-and-push-notifications-b-327"></a>
-### 23e. Native iOS operations workspace and push notifications ([[B-327]])
+### 23e. Native iOS operations workspace and push notifications ([B-327](Backlog-History-2026-10-09#b-327))
 
 - User-authenticated iOS 1.3 workspace with local/LDAP, MFA, biometric lock,
   passkeys, rotating mobile sessions, and authoritative username/app/device
@@ -1103,9 +1103,9 @@ ServiceOps does **not** claim these as complete built-in capabilities:
   rollback exercises. Rehearsal tooling exists; acceptance evidence is
   external.
 
-See [BACKLOG.md](BACKLOG.md#section-backlog),
-[PRODUCTION_READINESS_PLAN.md](DEPLOYMENT.md#section-production_readiness_plan), and
-[TRACEABILITY_MATRIX.md](BACKLOG_HISTORY_20261009.md#section-traceability_matrix) for evidence status and open
+See [BACKLOG.md](Backlog#section-backlog),
+[PRODUCTION_READINESS_PLAN.md](Deployment-and-Recovery#section-production_readiness_plan), and
+[TRACEABILITY_MATRIX.md](Backlog-History-2026-10-09#section-traceability_matrix) for evidence status and open
 acceptance boundaries.
 
 <a id="section-feature_catalog--25-maintenance-rule"></a>
@@ -1122,7 +1122,7 @@ recorded runtime evidence.
 <a id="section-feature_catalog--optional-ai-incident-assistance"></a>
 ### Optional AI incident assistance
 
-The local 1.92.0 candidate adds tenant-administrator-controlled, disabled-by-default AI incident investigations with self-hosted and external OpenAI provider modes. See [AI operations](#section-ai_operations) for setup, permissions, job lifecycle and explicit limitations, and [AI implementation plan](ENGINEERING_REFERENCE.md#section-ai_implementation_plan) for the timeline and current validation evidence. The initial release produces read-only drafts; approved actions and real-model quality acceptance remain pending.
+The local 1.92.0 candidate adds tenant-administrator-controlled, disabled-by-default AI incident investigations with self-hosted and external OpenAI provider modes. See [AI operations](#section-ai_operations) for setup, permissions, job lifecycle and explicit limitations, and [AI implementation plan](Engineering-Reference#section-ai_implementation_plan) for the timeline and current validation evidence. The initial release produces read-only drafts; approved actions and real-model quality acceptance remain pending.
 
 ---
 
@@ -1344,7 +1344,7 @@ authentication-bypass path ships in source.
 
 <a id="section-ai_operations--ai-assistance-administration-and-operations"></a>
 
-Introduced in the local 1.92.0 candidate, migration `20260920_0095`. See [implementation plan](ENGINEERING_REFERENCE.md#section-ai_implementation_plan) and its validation record for delivery status. No model service or paid account is provisioned automatically.
+Introduced in the local 1.92.0 candidate, migration `20260920_0095`. See [implementation plan](Engineering-Reference#section-ai_implementation_plan) and its validation record for delivery status. No model service or paid account is provisioned automatically.
 
 <a id="section-ai_operations--administrator-setup"></a>
 ### Administrator setup

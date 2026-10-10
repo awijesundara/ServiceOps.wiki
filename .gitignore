@@ -53,5 +53,4 @@ AGENTS.md
 .claude/
 .codex/
 
-# Local documentation tooling (manual, screenshots, diagrams, API mirror).
-tools/
+# Documentation tooling is maintained alongside the wiki pages.

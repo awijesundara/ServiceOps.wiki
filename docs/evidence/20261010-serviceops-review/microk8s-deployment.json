@@ -1,0 +1,38 @@
+{
+  "version": "1.113.13",
+  "helm_revision": 167,
+  "migration": "20261009_0117",
+  "backup": "serviceops-backup-pre-11313-20261010:/backups/serviceops-20261009T225640Z.dump",
+  "backup_restore_verified": true,
+  "tickets": 21,
+  "users": 8,
+  "health": 200,
+  "ready": 200,
+  "helm_test": "Succeeded",
+  "cloudflare_access": 302,
+  "pvc_uids": {
+    "serviceops-postgresql": "98d163e8-3b67-4493-8ea8-ff93a98c8b91",
+    "serviceops-uploads": "9b769f9f-d117-4303-81c2-2e6fe2dc029e",
+    "serviceops-backups": "8c141535-0b99-423e-a795-41a493038cc0"
+  },
+  "pods": [
+    {
+      "pod": "serviceops-5495b7b7b-hqhsn",
+      "image": "ghcr.io/awijesundara/serviceops-server@sha256:40c8c8f4445bfcbc8b4e6c9919d4bd90f85061b58b5933e44e8aeecaaebfe570",
+      "restart_count": 0,
+      "error_log_matches": 0
+    },
+    {
+      "pod": "serviceops-ai-worker-57cf995945-pbwg2",
+      "image": "ghcr.io/awijesundara/serviceops-server@sha256:40c8c8f4445bfcbc8b4e6c9919d4bd90f85061b58b5933e44e8aeecaaebfe570",
+      "restart_count": 0,
+      "error_log_matches": 0
+    },
+    {
+      "pod": "serviceops-worker-8645899d94-qqvhr",
+      "image": "ghcr.io/awijesundara/serviceops-server@sha256:40c8c8f4445bfcbc8b4e6c9919d4bd90f85061b58b5933e44e8aeecaaebfe570",
+      "restart_count": 0,
+      "error_log_matches": 0
+    }
+  ]
+}

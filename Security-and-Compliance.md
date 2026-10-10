@@ -1,6 +1,6 @@
 # ServiceOps privacy and security controls
 
-Use the [documentation index](../README.md) to navigate the six maintained documents. Update this document directly; there is no generated master copy.
+Use the [documentation index](Home) to navigate the six maintained documents. Update this document directly; there is no generated master copy.
 
 These policies, templates, assessments and control mappings retain their original scope, dates and evidence limitations. Drafts and historical gaps do not establish legal compliance or ISO certification; confirm current implementation and controller details before relying on them.
 
@@ -28,7 +28,7 @@ Status: grounded in current `ServiceOps` schema as read from `app.py` (SQLAlchem
 models) on 2026-08-02. Field lists below are the actual columns found, not an
 idealized model. Where a technical erasure/export implementation is in
 progress concurrently, affected rows are marked **pending technical
-verification** — see [DATA_SUBJECT_RIGHTS.md](COMPLIANCE.md#section-gdpr-data_subject_rights).
+verification** — see [DATA_SUBJECT_RIGHTS.md](Security-and-Compliance#section-gdpr-data_subject_rights).
 
 <a id="section-gdpr-ropa--deployment-model-and-roles"></a>
 ### Deployment model and roles
@@ -44,7 +44,7 @@ deployment with no vendor access to the running system or its database, the
 vendor is not a processor of that instance's personal data at all — it is a
 software supplier. This document assumes the general case (self-hosted,
 controller-operated) and flags the SaaS/managed variant where relevant. See
-[DPA_TEMPLATE.md](COMPLIANCE.md#section-gdpr-dpa_template) for how the processor relationship is documented when it
+[DPA_TEMPLATE.md](Security-and-Compliance#section-gdpr-dpa_template) for how the processor relationship is documented when it
 does apply.
 
 <a id="section-gdpr-ropa--processing-activity-1-useridentity-administration-accounts-auth-org-data"></a>
@@ -83,7 +83,7 @@ does apply.
   — ServiceOps reads attributes from it at sync/login); the customer's SMTP
   relay (notifications carry name/email); any configured outbound webhook
   destinations (see Processing activity 5).
-- **Retention**: see [RETENTION_POLICY.md](COMPLIANCE.md#section-gdpr-retention_policy). Accounts are not hard-deleted by
+- **Retention**: see [RETENTION_POLICY.md](Security-and-Compliance#section-gdpr-retention_policy). Accounts are not hard-deleted by
   default (see `user_erase()`, `app.py` ~line 2256) — deactivation + erasure
   scrub identifying fields but preserve the row and a tombstoned
   `username` (e.g. `erased-user-<id>`) so audit/approval/ticket foreign keys
@@ -118,7 +118,7 @@ does apply.
 - **Recipients**: assigned fulfillment team/agents (tenant- and
   team-scoped), any notification recipients, any configured webhook
   subscribed to ticket events.
-- **Retention**: see [RETENTION_POLICY.md](COMPLIANCE.md#section-gdpr-retention_policy). `Ticket.deleted_at` is a
+- **Retention**: see [RETENTION_POLICY.md](Security-and-Compliance#section-gdpr-retention_policy). `Ticket.deleted_at` is a
   soft-delete marker, not a physical delete — records persist for ITIL
   history/reporting.
 - **Cross-border transfer**: none beyond what applies to Processing activity 1.
@@ -141,7 +141,7 @@ does apply.
   scanning/quarantine adapter if configured (per `ServiceOps/CLAUDE.md`
   security requirements) — a further internal recipient of file content.
 - **Retention**: tied to parent ticket/comment/enterprise-record retention;
-  see [RETENTION_POLICY.md](COMPLIANCE.md#section-gdpr-retention_policy).
+  see [RETENTION_POLICY.md](Security-and-Compliance#section-gdpr-retention_policy).
 - **Cross-border transfer**: none for local/customer-controlled storage; a
   transfer consideration arises only if the customer configures a
   cloud object-storage backend in another jurisdiction — controller
@@ -172,7 +172,7 @@ does apply.
 - **Retention**: governed by `AuditRetentionPolicy.retention_days`
   (2555–36500 days, i.e. minimum 7 years, admin-configurable upward, with a
   `legal_hold` override). This is deliberately long and is the central
-  tension documented in [DATA_SUBJECT_RIGHTS.md](COMPLIANCE.md#section-gdpr-data_subject_rights) and [DPIA.md](COMPLIANCE.md#section-gdpr-dpia): an
+  tension documented in [DATA_SUBJECT_RIGHTS.md](Security-and-Compliance#section-gdpr-data_subject_rights) and [DPIA.md](Security-and-Compliance#section-gdpr-dpia): an
   immutable, hash-chained audit trail is a security control that resists
   erasure by design.
 - **Cross-border transfer**: none beyond the controller's own infrastructure
@@ -196,7 +196,7 @@ does apply.
 - **Recipients**: the controller's own SMTP relay/mail provider; any
   administrator-configured webhook destination (third party, potentially
   outside the controller's jurisdiction); Microsoft (Teams), if configured.
-- **Retention**: `Notification` rows persist per [RETENTION_POLICY.md](COMPLIANCE.md#section-gdpr-retention_policy);
+- **Retention**: `Notification` rows persist per [RETENTION_POLICY.md](Security-and-Compliance#section-gdpr-retention_policy);
   SMTP/webhook transmissions themselves are not stored by ServiceOps beyond
   delivery-attempt bookkeeping (`OutboxEvent`).
 - **Cross-border transfer**: **this is the most likely real transfer path**
@@ -246,7 +246,7 @@ does apply.
   are contract/legitimate-interest, not consent, which is normal for
   internal ITSM).
 - No explicit sub-processor registry in the codebase; that is a
-  documentation artifact ([DPA_TEMPLATE.md](COMPLIANCE.md#section-gdpr-dpa_template)), not a runtime feature.
+  documentation artifact ([DPA_TEMPLATE.md](Security-and-Compliance#section-gdpr-dpa_template)), not a runtime feature.
 
 ---
 
@@ -257,7 +257,7 @@ does apply.
 <a id="section-gdpr-dpia--data-protection-impact-assessment-art-35-gdpr"></a>
 
 Scope: the three highest-risk processing activities identified in
-[ROPA.md](COMPLIANCE.md#section-gdpr-ropa) — (A) the immutable audit log (IP addresses + full activity
+[ROPA.md](Security-and-Compliance#section-gdpr-ropa) — (A) the immutable audit log (IP addresses + full activity
 trail), (B) attachment storage (arbitrary file content), and (C)
 LDAP/AD directory sync (bulk identity ingestion). This assessment is written
 from the product's perspective (what ServiceOps as software does and does
@@ -314,7 +314,7 @@ can be configured up to 36500 days (100 years), with an independent
 
 **Risk 3 — erasure vs. audit-immutability conflict.** This is the central
 tension of the whole DPIA and is treated at length in
-[DATA_SUBJECT_RIGHTS.md](COMPLIANCE.md#section-gdpr-data_subject_rights): a hash-chained audit log is *designed* to resist
+[DATA_SUBJECT_RIGHTS.md](Security-and-Compliance#section-gdpr-data_subject_rights): a hash-chained audit log is *designed* to resist
 after-the-fact modification, which is in direct tension with an Art. 17
 erasure request that would otherwise want to remove or alter a user's
 `source_ip`/`user_id`-linked history. The product's answer (tombstone the
@@ -425,9 +425,9 @@ engineering attention are: (1) confirm automated audit-retention
 enforcement exists, (2) confirm attachment file deletion is coupled to DB
 row deletion, (3) confirm LDAP sync scoping and disable-propagation, (4)
 decide and document, per deployment, the audit-immutability vs.
-erasure-request balancing (see [DATA_SUBJECT_RIGHTS.md](COMPLIANCE.md#section-gdpr-data_subject_rights)). None of these
+erasure-request balancing (see [DATA_SUBJECT_RIGHTS.md](Security-and-Compliance#section-gdpr-data_subject_rights)). None of these
 block using the product, but all four should be tracked in
-`serviceops-notes/docs/BACKLOG.md` and [TRACEABILITY_MATRIX.md](BACKLOG_HISTORY_20261009.md#section-traceability_matrix) if not
+`serviceops-notes/docs/BACKLOG.md` and [TRACEABILITY_MATRIX.md](Backlog-History-2026-10-09#section-traceability_matrix) if not
 already present.
 
 ---
@@ -439,7 +439,7 @@ already present.
 <a id="section-gdpr-data_subject_rights--data-subject-rights-procedures-art-15-16-17-18-20-21-gdpr"></a>
 
 This document describes how each right maps onto ServiceOps' actual data
-model (per [ROPA.md](COMPLIANCE.md#section-gdpr-ropa)) and existing/expected code (`app.py`). A separate,
+model (per [ROPA.md](Security-and-Compliance#section-gdpr-ropa)) and existing/expected code (`app.py`). A separate,
 concurrent engineering effort is implementing the Art. 17 erasure and Art.
 15/20 export HTTP routes in `serviceops_core`/`app.py`. Everything below
 marked **pending technical verification** must be checked against that
@@ -494,7 +494,7 @@ regulator or data subject; silent non-deletion is not.
 <a id="section-gdpr-data_subject_rights--art-15--right-of-access"></a>
 ### Art. 15 — Right of access
 
-**What a complete response must include**, per [ROPA.md](COMPLIANCE.md#section-gdpr-ropa)'s data
+**What a complete response must include**, per [ROPA.md](Security-and-Compliance#section-gdpr-ropa)'s data
 categories: `User` row (all non-erased fields), `ExternalIdentity` rows
 (provider + subject, i.e. confirm which directory identity is linked —
 do not return the raw external subject if it's a sensitive internal ID
@@ -597,7 +597,7 @@ complete Art. 17 flow**:
 4. **`Notification` rows.** Contain `title`/`body` that may reference the
    erased user by name (e.g. "Ticket assigned to John Smith") — not
    scrubbed by `user_erase()`. Lower urgency (notifications are typically
-   short-lived/read-once) but should be covered by [RETENTION_POLICY.md](COMPLIANCE.md#section-gdpr-retention_policy)'s
+   short-lived/read-once) but should be covered by [RETENTION_POLICY.md](Security-and-Compliance#section-gdpr-retention_policy)'s
    notification retention window rather than left indefinitely.
 5. **`ExternalIdentity` row.** Not removed by `user_erase()` — the
    provider/subject link technically remains, pointing at a now-tombstoned
@@ -663,7 +663,7 @@ API").
 ### Art. 21 — Right to object
 
 Applies primarily where processing is based on Art. 6(1)(f) legitimate
-interest (much of [ROPA.md](COMPLIANCE.md#section-gdpr-ropa)'s basis for ticket/CMDB/notification
+interest (much of [ROPA.md](Security-and-Compliance#section-gdpr-ropa)'s basis for ticket/CMDB/notification
 processing). In an internal-employee-ITSM context, objection is unusual
 (the processing is generally necessary to the employment/service
 relationship, which typically overrides objection under Art. 21(1)'s
@@ -714,11 +714,11 @@ this is ServiceOps' default posture, not a universal mandate.
 | Active user account | `User` | Indefinite while `active=True` | Deactivation on directory removal (LDAP sync) or admin action | Implemented (`active` flag) |
 | Deactivated, un-erased account | `User` (`active=False`, `erased_at` null) | Recommended: erase within 90 days of confirmed departure unless legal hold | Admin/HR-triggered erasure workflow calling `user_erase()` | **Recommended, not yet enforced** — no automatic timer found; erasure is presently a manual action |
 | Erased (tombstoned) account | `User` (`erased_at` set) | Indefinite (tombstone row itself, minus scrubbed fields) | N/A — tombstone is the terminal state, kept for FK/history integrity | Implemented |
-| `ExternalIdentity` link | `ExternalIdentity` | Should not outlive account erasure | Delete on `user_erase()` | **Gap** — not currently deleted by `user_erase()`; see [DATA_SUBJECT_RIGHTS.md](COMPLIANCE.md#section-gdpr-data_subject_rights) item 5 |
+| `ExternalIdentity` link | `ExternalIdentity` | Should not outlive account erasure | Delete on `user_erase()` | **Gap** — not currently deleted by `user_erase()`; see [DATA_SUBJECT_RIGHTS.md](Security-and-Compliance#section-gdpr-data_subject_rights) item 5 |
 | Ticket content (open) | `Ticket`, `Comment`, `TaskNote`, `ChecklistItem` | Indefinite while ticket active/unresolved | N/A | N/A |
 | Ticket content (closed/resolved) | same | Recommended: 3-7 years post-closure for ITIL/audit trend value, then archive or anonymize narrative fields, per controller's own record-keeping obligations | No automated archival job found in this pass | **Recommended, not yet enforced** |
 | Soft-deleted ticket | `Ticket.deleted_at` set | Recommended: purge or hard-anonymize 30-90 days after soft-delete, unless referenced by active change/approval history | `deleted_at`/`deleted_by_id` exist; no purge job confirmed | **Gap — verify against `tools/outbox_worker.py` or scheduled jobs** |
-| Attachments | `FileAttachment` + file store | Tied to parent ticket/comment/enterprise-record retention | `cascade="all, delete-orphan"` removes DB rows when parent hard-deleted | DB-row cascade implemented; **on-disk/object-store file deletion coupling not verified** (see [DPIA.md](COMPLIANCE.md#section-gdpr-dpia) Risk B.2) |
+| Attachments | `FileAttachment` + file store | Tied to parent ticket/comment/enterprise-record retention | `cascade="all, delete-orphan"` removes DB rows when parent hard-deleted | DB-row cascade implemented; **on-disk/object-store file deletion coupling not verified** (see [DPIA.md](Security-and-Compliance#section-gdpr-dpia) Risk B.2) |
 | Audit log | `Audit` | Minimum 2555 days (7 years), configurable up to 36500 days (100 years); `legal_hold` can suspend deletion entirely | `AuditRetentionPolicy.retention_days`, admin-configurable at `/admin/audit/retention` | Policy field implemented; **automated purge-on-expiry job not confirmed in this pass — flag as gap pending verification** |
 | Audit integrity keys | `AuditIntegrityKey` | Retain for the life of any audit rows signed with that key (retiring a key must not invalidate historical hash verification) | `active`/`retired_at` fields | Implemented (rotation-aware) |
 | Session data | Flask session cookie (server-side session data, if any) | `PERMANENT_SESSION_LIFETIME` (see `app.py` ~line 4392) | Cookie expiry; `SESSION_COOKIE_SECURE`/`HttpOnly`/`SameSite=Lax` enforced | Implemented (exact lifetime value depends on deployment config — not hardcoded in this doc) |
@@ -751,15 +751,15 @@ job.
   appropriate for `User` (already implemented via `user_erase()`), and
   should extend to `FileAttachment.original_name`/`Ticket.description`/
   `Comment.body` text where a specific erasure request targets narrative
-  content (manual/escalated process — see [DATA_SUBJECT_RIGHTS.md](COMPLIANCE.md#section-gdpr-data_subject_rights)).
+  content (manual/escalated process — see [DATA_SUBJECT_RIGHTS.md](Security-and-Compliance#section-gdpr-data_subject_rights)).
 - **Never delete / append-only** (row retained regardless of subject
   requests, per Art. 17(3)(b)/(e)): `Audit` rows themselves, for the
   retention window set by `AuditRetentionPolicy` — the identifying `user_id`
   reference survives as a tombstoned-user FK, not as directly identifying
-  data, which is the resolution documented in [DATA_SUBJECT_RIGHTS.md](COMPLIANCE.md#section-gdpr-data_subject_rights).
+  data, which is the resolution documented in [DATA_SUBJECT_RIGHTS.md](Security-and-Compliance#section-gdpr-data_subject_rights).
 
 <a id="section-gdpr-retention_policy--open-items-for-backlogmd--traceability_matrixmd"></a>
-### Open items for `BACKLOG.md` / [TRACEABILITY_MATRIX.md](BACKLOG_HISTORY_20261009.md#section-traceability_matrix)
+### Open items for `BACKLOG.md` / [TRACEABILITY_MATRIX.md](Backlog-History-2026-10-09#section-traceability_matrix)
 
 The following retention-adjacent gaps identified while writing this policy
 should be tracked as backlog items if not already present (not verified
@@ -783,7 +783,7 @@ duplicates):
 
 This procedure applies to the operating **controller** (the customer
 organization running a self-hosted ServiceOps instance). Where ServiceOps
-acts as processor (a managed/SaaS deployment — see [DPA_TEMPLATE.md](COMPLIANCE.md#section-gdpr-dpa_template)), the
+acts as processor (a managed/SaaS deployment — see [DPA_TEMPLATE.md](Security-and-Compliance#section-gdpr-dpa_template)), the
 processor-to-controller notification SLA in that template feeds into step 2
 below.
 
@@ -840,7 +840,7 @@ exists in code today:
      just assuming it) is itself part of triage — check for any
      cross-tenant query anomalies in the audit trail.
    - **What data categories** were exposed — cross-reference against
-     [ROPA.md](COMPLIANCE.md#section-gdpr-ropa)'s six processing activities. An attachment-store breach
+     [ROPA.md](Security-and-Compliance#section-gdpr-ropa)'s six processing activities. An attachment-store breach
      (file content) is qualitatively different from a credential/session
      breach (access risk) or an audit-log breach (IP/activity trail
      exposure) — each drives different Art. 34 individual-notification
@@ -893,7 +893,7 @@ scenarios that likely cross that threshold:
 - Exposure sufficient to enable identity-linked profiling (e.g. a large
   `Audit`-table export correlating identity + IP + detailed activity).
 - Any exposure the controller's own risk assessment (informed by their
-  DPIA, [DPIA.md](COMPLIANCE.md#section-gdpr-dpia)) rates high.
+  DPIA, [DPIA.md](Security-and-Compliance#section-gdpr-dpia)) rates high.
 
 **Notification content**: plain-language description of the breach, the
 DPO/contact's details, likely consequences, and measures taken —
@@ -946,9 +946,9 @@ document the reasoning if relying on this).
    high-risk threshold met) — per step 4
 5. Engineering/admin -> containment actions (step 5), in parallel with 2-4,
    not sequential after them
-6. Post-incident: root-cause writeup, [TRACEABILITY_MATRIX.md](BACKLOG_HISTORY_20261009.md#section-traceability_matrix) update if a
+6. Post-incident: root-cause writeup, [TRACEABILITY_MATRIX.md](Backlog-History-2026-10-09#section-traceability_matrix) update if a
    product gap contributed, `BACKLOG.md` entry for any fix, and — if the
-   gap was one of the items flagged in [DPIA.md](COMPLIANCE.md#section-gdpr-dpia)/[RETENTION_POLICY.md](COMPLIANCE.md#section-gdpr-retention_policy) —
+   gap was one of the items flagged in [DPIA.md](Security-and-Compliance#section-gdpr-dpia)/[RETENTION_POLICY.md](Security-and-Compliance#section-gdpr-retention_policy) —
    cross-reference those documents so the same gap isn't independently
    rediscovered later.
 
@@ -969,7 +969,7 @@ document the reasoning if relying on this).
 <a id="section-gdpr-dpa_template--data-processing-agreement--template"></a>
 
 This is a template for use when ServiceOps (the vendor) acts as a **Data
-Processor** for a customer (the **Data Controller**). Per [ROPA.md](COMPLIANCE.md#section-gdpr-ropa), this
+Processor** for a customer (the **Data Controller**). Per [ROPA.md](Security-and-Compliance#section-gdpr-ropa), this
 applies when the vendor operates or has access to a customer's running
 instance/data (e.g. a managed-hosting or SaaS variant, or vendor-provided
 support requiring data access) — **not** to a purely self-hosted deployment
@@ -1011,7 +1011,7 @@ disclosure to any party not listed in Section 5.
 <a id="section-gdpr-dpa_template--3-categories-of-data-subjects-and-personal-data"></a>
 #### 3. Categories of data subjects and personal data
 
-Per [ROPA.md](COMPLIANCE.md#section-gdpr-ropa), processed under this instance:
+Per [ROPA.md](Security-and-Compliance#section-gdpr-ropa), processed under this instance:
 
 - **Data subjects**: Controller's employees, contractors, and any other
   individuals who use the ServiceOps instance as requesters, agents, or
@@ -1034,11 +1034,11 @@ Per [ROPA.md](COMPLIANCE.md#section-gdpr-ropa), processed under this instance:
 ensure data subjects are informed per Art. 13/14; configure the instance
 (retention settings, authentication providers, integrations) consistent
 with its own obligations; respond to or route data subject requests per
-[DATA_SUBJECT_RIGHTS.md](COMPLIANCE.md#section-gdpr-data_subject_rights), with Processor's support per Section 6 below;
+[DATA_SUBJECT_RIGHTS.md](Security-and-Compliance#section-gdpr-data_subject_rights), with Processor's support per Section 6 below;
 ensure any third-party integrations it configures (SMTP relay, webhook
 destinations, Teams, LDAP/OIDC provider) are themselves appropriately
 governed, since Controller — not Processor — selects and controls those
-destinations (see [ROPA.md](COMPLIANCE.md#section-gdpr-ropa) Processing activity 5).
+destinations (see [ROPA.md](Security-and-Compliance#section-gdpr-ropa) Processing activity 5).
 
 **Processor** shall: process Personal Data only on documented instructions
 from Controller (this DPA plus the underlying service agreement
@@ -1078,7 +1078,7 @@ data."
 Processor shall, upon Controller's request and within **[X business
 days]**, provide reasonable technical assistance for Controller to fulfill
 data subject requests under Art. 15-21, consistent with the mechanisms and
-known gaps documented in [DATA_SUBJECT_RIGHTS.md](COMPLIANCE.md#section-gdpr-data_subject_rights) (e.g. Processor will
+known gaps documented in [DATA_SUBJECT_RIGHTS.md](Security-and-Compliance#section-gdpr-data_subject_rights) (e.g. Processor will
 support Controller in retrieving a data-subject export bundle or executing
 an erasure request against the instance, using the product's built-in
 `user_erase()`-equivalent mechanism and any export routes provided).
@@ -1090,7 +1090,7 @@ lawful response to each request.
 #### 7. Retention and deletion at termination
 
 Processor retains Controller Personal Data only per Controller's
-configured retention settings ([RETENTION_POLICY.md](COMPLIANCE.md#section-gdpr-retention_policy)) during the term.
+configured retention settings ([RETENTION_POLICY.md](Security-and-Compliance#section-gdpr-retention_policy)) during the term.
 Upon termination, Processor shall, at Controller's election, **[return all
 Personal Data in a structured export format]** and/or **[delete all
 Personal Data, including backups, within [X days]]**, except where
@@ -1125,7 +1125,7 @@ Processor shall notify Controller **without undue delay, and in any event
 within [24-48] hours** of becoming aware of a Personal Data breach
 affecting Controller's instance, providing the information available at
 that time and supplementing it as the investigation per
-[BREACH_NOTIFICATION.md](COMPLIANCE.md#section-gdpr-breach_notification) progresses, so Controller can meet its own
+[BREACH_NOTIFICATION.md](Security-and-Compliance#section-gdpr-breach_notification) progresses, so Controller can meet its own
 Art. 33 72-hour supervisory-authority notification obligation.
 
 <a id="section-gdpr-dpa_template--10-audit-rights"></a>
@@ -1148,7 +1148,7 @@ purely self-hosted deployment where Controller's own infrastructure (and
 Controller-chosen SMTP/LDAP/webhook destinations) is the only place
 Personal Data is processed, this Section is not applicable to Processor
 (Controller remains responsible for its own third-party selections, per
-[ROPA.md](COMPLIANCE.md#section-gdpr-ropa) Processing activity 5).
+[ROPA.md](Security-and-Compliance#section-gdpr-ropa) Processing activity 5).
 
 <a id="section-gdpr-dpa_template--12-liability-and-indemnity"></a>
 #### 12. Liability and indemnity
@@ -1183,7 +1183,7 @@ shared-responsibility clauses beyond what the deployment model needs).
 
 Each policy names an owner placeholder, a review cadence, and references the
 concrete mechanisms already in the codebase where they exist, plus the gap
-they don't yet cover (cross-referenced to [GAP_ANALYSIS.md](COMPLIANCE.md#section-iso27001-gap_analysis)).
+they don't yet cover (cross-referenced to [GAP_ANALYSIS.md](Security-and-Compliance#section-iso27001-gap_analysis)).
 
 ---
 
@@ -1226,7 +1226,7 @@ DEPLOYMENT.md documents as required/recommended configuration.
 4. Every release is versioned, tagged, and its migrations reversible;
    security-relevant changes are recorded in `docs/BACKLOG.md` with
    evidence, per the existing traceability convention in this repo.
-5. Known gaps (see [GAP_ANALYSIS.md](COMPLIANCE.md#section-iso27001-gap_analysis)) are tracked to closure, not silently
+5. Known gaps (see [GAP_ANALYSIS.md](Security-and-Compliance#section-iso27001-gap_analysis)) are tracked to closure, not silently
    accepted — MFA, dependency scanning, and secret redaction are the current
    highest-priority open items.
 6. Management (the ISMS owner, once named) reviews this policy set and the
@@ -1295,7 +1295,7 @@ This policy covers **security incidents affecting ServiceOps itself**
 (e.g., a suspected tenant-isolation bypass, a leaked credential, a
 vulnerability report) — distinct from the product's own ITIL Incident (INC)
 ticket type, which handles customers' *service* incidents and is documented
-in [docs/ITIL_TICKET_HIERARCHY.md](ENGINEERING_REFERENCE.md#section-itil_ticket_hierarchy).
+in [docs/ITIL_TICKET_HIERARCHY.md](Engineering-Reference#section-itil_ticket_hierarchy).
 
 <a id="section-iso27001-isms_policies--reporting"></a>
 #### Reporting
@@ -1481,7 +1481,7 @@ customers grant it, ServiceOps support staff assisting a deployment).
 6. Development/test work must not use real customer data. Where production
    data is genuinely needed for debugging, it must be handled under the
    same confidentiality expectations as production (see A.8.33 gap in
-   [GAP_ANALYSIS.md](COMPLIANCE.md#section-iso27001-gap_analysis) — masking of production data used in test is not yet
+   [GAP_ANALYSIS.md](Security-and-Compliance#section-iso27001-gap_analysis) — masking of production data used in test is not yet
    formalized; treat production data as sensitive in test contexts in the
    meantime).
 
@@ -1496,7 +1496,7 @@ product control).
 <a id="section-iso27001-isms_policies--adoption-checklist"></a>
 ### Adoption checklist
 
-- [ ] ISMS owner named and recorded in [docs/GOVERNANCE.md](ENGINEERING_REFERENCE.md#section-governance) decision log.
+- [ ] ISMS owner named and recorded in [docs/GOVERNANCE.md](Engineering-Reference#section-governance) decision log.
 - [ ] Each policy above reviewed and formally approved (sign-off recorded).
 - [ ] RTO/RPO targets filled in for the Business Continuity/Backup Policy.
 - [ ] `SECURITY.md`/disclosure contact published per Incident Management
@@ -1534,23 +1534,23 @@ is organizational/procedural rather than technical, "evidence" refers to
 serviceops-notes docs (GOVERNANCE.md, DEPLOYMENT.md, OPERATIONS_MANUAL.md) or
 notes the absence of such a document.
 
-Every gap/partial item below is expanded with a remediation in [GAP_ANALYSIS.md](COMPLIANCE.md#section-iso27001-gap_analysis).
+Every gap/partial item below is expanded with a remediation in [GAP_ANALYSIS.md](Security-and-Compliance#section-iso27001-gap_analysis).
 
 <a id="section-iso27001-soa--a5-organizational-controls-37"></a>
 ### A.5 Organizational controls (37)
 
 | # | Control | Applicable | Status | Evidence / Notes |
 |---|---|---|---|---|
-| A.5.1 | Policies for information security | Yes | Gap | No ISMS policy set existed before this review. Drafted in [ISMS_POLICIES.md](COMPLIANCE.md#section-iso27001-isms_policies); needs owner sign-off and a review cadence to become "Implemented." |
+| A.5.1 | Policies for information security | Yes | Gap | No ISMS policy set existed before this review. Drafted in [ISMS_POLICIES.md](Security-and-Compliance#section-iso27001-isms_policies); needs owner sign-off and a review cadence to become "Implemented." |
 | A.5.2 | Information security roles and responsibilities | Yes | Gap | No named security officer/role in GOVERNANCE.md. Product has technical roles (admin, team manager, CCB) but no ISMS-level accountable owner defined. |
 | A.5.3 | Segregation of duties | Yes | Partially Implemented | App enforces role/team separation for ITIL workflows (CLAUDE.md change-governance rules, CCB approval chain) but no segregation defined for who can deploy migrations vs. approve them vs. administer prod secrets — that is left to the deploying customer. |
-| A.5.4 | Management responsibilities | Yes | Gap | No documented management commitment statement. Addressed in [ISMS_POLICIES.md](COMPLIANCE.md#section-iso27001-isms_policies) Information Security Policy. |
+| A.5.4 | Management responsibilities | Yes | Gap | No documented management commitment statement. Addressed in [ISMS_POLICIES.md](Security-and-Compliance#section-iso27001-isms_policies) Information Security Policy. |
 | A.5.5 | Contact with authorities | Yes | Not Started | Self-hosted product — each customer/operator is responsible for their own regulator contacts. No ServiceOps-side procedure documented. |
 | A.5.6 | Contact with special interest groups | Yes | Not Started | No documented subscription to CERT/vendor security advisories for the dependency stack (Flask, SQLAlchemy, psycopg, cryptography, etc.). |
 | A.5.7 | Threat intelligence | Yes | Gap | No process found for tracking CVEs against `requirements.txt` pinned versions. See gap analysis (dependency scanning). |
 | A.5.8 | Information security in project management | Yes | Partially Implemented | CLAUDE.md mandates production-grade standard and security-first prioritization for changes, which is a project-management control, but there's no formal security design-review gate before a feature merges. |
 | A.5.9 | Inventory of information and other associated assets | Yes | Partially Implemented | CMDB (Configuration Item) model exists in-product for customers' IT assets (OPERATIONS_MANUAL.md), but ServiceOps has no asset inventory of its *own* build/release assets (container images, Helm chart versions, signing keys). |
-| A.5.10 | Acceptable use of information and other associated assets | Yes | Gap | No AUP existed. Drafted in [ISMS_POLICIES.md](COMPLIANCE.md#section-iso27001-isms_policies). |
+| A.5.10 | Acceptable use of information and other associated assets | Yes | Gap | No AUP existed. Drafted in [ISMS_POLICIES.md](Security-and-Compliance#section-iso27001-isms_policies). |
 | A.5.11 | Return of assets | Yes | Not Started | No leaver/offboarding procedure documented for ServiceOps maintainers (e.g., revoking repo/signing access). Product itself supports disabling AD/LDAP users (see A.5.18 tenant note) but that's tenant-level, not ISMS-level. |
 | A.5.12 | Classification of information | Yes | Gap | No data classification scheme (e.g., public/internal/confidential/restricted) applied to ticket data, attachments, or audit records. |
 | A.5.13 | Labelling of information | Yes | Gap | Follows from A.5.12 — no labelling scheme exists. |
@@ -1559,12 +1559,12 @@ Every gap/partial item below is expanded with a remediation in [GAP_ANALYSIS.md]
 | A.5.16 | Identity management | Yes | Implemented | Three supported identity sources — local bootstrap admin (no default password, app.py:4164 requires explicit admin_password), AD/LDAP (`serviceops_core/ldap_sync.py`), Keycloak/OIDC. Tenant resolution fails closed per CLAUDE.md. |
 | A.5.17 | Authentication information | Yes | Partially Implemented | Passwords hashed with Werkzeug's `generate_password_hash` (PBKDF2-SHA256 by default in current Werkzeug, not bcrypt/Argon2id) — app.py:37,4164. Account lockout after configurable failed attempts (app.py:1802-1803, 5230-5272). No password complexity/rotation policy found in code. |
 | A.5.18 | Access rights | Yes | Implemented | AD group→team mapping with priority/conflict resolution, disabled/removed-user handling mandated in CLAUDE.md and reflected in `ldap_sync.py`; visibility vs. mutation permission separation enforced per ITIL record model. |
-| A.5.19 | Information security in supplier relationships | Yes | Gap | No Supplier/Vendor Security Policy existed. Drafted in [ISMS_POLICIES.md](COMPLIANCE.md#section-iso27001-isms_policies). Integrations (webhooks, Teams, SIEM, monitoring ingestion, NetBox/RT import) are customer-configured adapters; no vendor risk assessment process for the ServiceOps dependency supply chain itself. |
+| A.5.19 | Information security in supplier relationships | Yes | Gap | No Supplier/Vendor Security Policy existed. Drafted in [ISMS_POLICIES.md](Security-and-Compliance#section-iso27001-isms_policies). Integrations (webhooks, Teams, SIEM, monitoring ingestion, NetBox/RT import) are customer-configured adapters; no vendor risk assessment process for the ServiceOps dependency supply chain itself. |
 | A.5.20 | Addressing security within supplier agreements | Yes | Not Started | No standard security addendum/DPA template for customers integrating third-party systems via webhooks. |
 | A.5.21 | Managing security in the ICT supply chain | Yes | Gap | `requirements.txt` pins versions but no SBOM generation, no dependency-vulnerability scanning (no Trivy/Snyk/Dependabot config found in repo — confirmed absent by search). |
 | A.5.22 | Monitoring, review and change management of supplier services | Yes | Not Started | No process for reviewing third-party services (ClamAV daemon, LDAP/Keycloak servers, SMTP, monitoring ingestion) customers point at ServiceOps. |
 | A.5.23 | Information security for use of cloud services | Yes | Partially Implemented | Product is deployment-agnostic (Docker/K8s); DEPLOYMENT.md covers self-hosted and external-managed-DB models with guidance to rely on provider snapshots/PITR for externally managed Postgres, but no explicit cloud-shared-responsibility statement. |
-| A.5.24 | Information security incident management planning | Yes | Gap | No incident management policy/runbook existed at ISMS level (product has ITIL incident *tickets*, which is a different thing — this is about security incidents in ServiceOps itself). Drafted in [ISMS_POLICIES.md](COMPLIANCE.md#section-iso27001-isms_policies). |
+| A.5.24 | Information security incident management planning | Yes | Gap | No incident management policy/runbook existed at ISMS level (product has ITIL incident *tickets*, which is a different thing — this is about security incidents in ServiceOps itself). Drafted in [ISMS_POLICIES.md](Security-and-Compliance#section-iso27001-isms_policies). |
 | A.5.25 | Assessment and decision on information security events | Yes | Gap | Follows from A.5.24 — no triage/severity criteria documented for security events specifically (vs. ITSM incident severity, which exists). |
 | A.5.26 | Response to information security incidents | Yes | Gap | Same as above. |
 | A.5.27 | Learning from information security incidents | Yes | Gap | ITIL Problem/PIR process exists for service incidents; no equivalent post-incident-review requirement tied to security events. |
@@ -1675,7 +1675,7 @@ Annex A themes (Organizational 37, People 8, Physical 14, Technological 34 —
 
 <a id="section-iso27001-gap_analysis--isoiec-270012022-gap-analysis--serviceops"></a>
 
-Companion to [SOA.md](COMPLIANCE.md#section-iso27001-soa). Every control marked Gap or Partially Implemented
+Companion to [SOA.md](Security-and-Compliance#section-iso27001-soa). Every control marked Gap or Partially Implemented
 there gets a concrete remediation item here. Items are grouped by priority
 based on exploitability and blast radius for a multi-tenant ITSM platform
 handling customers' incident/change/CMDB data.
@@ -1786,7 +1786,7 @@ nothing defines how ServiceOps itself handles a *security* incident (e.g., a
 reported vulnerability, a suspected tenant-isolation breach, a leaked
 credential).
 **Remediation:** Adopt the Incident Management Policy drafted in
-[ISMS_POLICIES.md](COMPLIANCE.md#section-iso27001-isms_policies); add a `security.txt`/`SECURITY.md` at the ServiceOps repo
+[ISMS_POLICIES.md](Security-and-Compliance#section-iso27001-isms_policies); add a `security.txt`/`SECURITY.md` at the ServiceOps repo
 root (or its equivalent internal location) with a disclosure contact and
 target response times, referenced from GOVERNANCE.md.
 
@@ -1820,7 +1820,7 @@ events — surface them as metrics too).
 (DEPLOYMENT.md, `tools/recovery_verify.py`), but no RTO/RPO targets are
 defined and no drill/failover test is recorded.
 **Remediation:** Define RTO/RPO in the Business Continuity/Backup Policy
-(drafted in [ISMS_POLICIES.md](COMPLIANCE.md#section-iso27001-isms_policies)) and run (and record) at least one annual
+(drafted in [ISMS_POLICIES.md](Security-and-Compliance#section-iso27001-isms_policies)) and run (and record) at least one annual
 restore drill using `tools/recovery_verify.py` against a non-production
 environment, logging the measured recovery time against the target.
 
@@ -1890,7 +1890,7 @@ and background jobs (the three surfaces CLAUDE.md calls out by name).
 
 <a id="section-iso27001-gap_analysis--16-no-named-isms-owner--security-roles-a52-a51-a54"></a>
 #### 16. No named ISMS owner / security roles (A.5.2, A.5.1, A.5.4)
-**Gap.** Addressed procedurally by adopting [ISMS_POLICIES.md](COMPLIANCE.md#section-iso27001-isms_policies) and assigning
+**Gap.** Addressed procedurally by adopting [ISMS_POLICIES.md](Security-and-Compliance#section-iso27001-isms_policies) and assigning
 an accountable owner in GOVERNANCE.md's decision log — no code change
 needed.
 
@@ -1903,7 +1903,7 @@ live, kept in sync with the existing release-tagging policy in CLAUDE.md.
 <a id="section-iso27001-gap_analysis--18-no-vendorsupplier-security-review-process-a519a522"></a>
 #### 18. No vendor/supplier security review process (A.5.19–A.5.22)
 **Gap.** Addressed by the Supplier/Vendor Security Policy in
-[ISMS_POLICIES.md](COMPLIANCE.md#section-iso27001-isms_policies); no code change required, but customers integrating
+[ISMS_POLICIES.md](Security-and-Compliance#section-iso27001-isms_policies); no code change required, but customers integrating
 webhooks/Teams/SIEM should be pointed at a documented minimum-security
 baseline for those endpoints.
 

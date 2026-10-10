@@ -1,0 +1,383 @@
+[
+  {
+    "source": "serviceops-notes/docs/diagrams/architecture.png",
+    "target": "docs/diagrams/architecture.png",
+    "sha256": "efac225afec7132837965a4904c627ac17de33880ece2d087578738f48965480"
+  },
+  {
+    "source": "serviceops-notes/docs/diagrams/backup_upgrade_flow.png",
+    "target": "docs/diagrams/backup_upgrade_flow.png",
+    "sha256": "dc8dddee173898d0ccc17aec4cda99acd87034c16476ad7d293fb5175f6a6d27"
+  },
+  {
+    "source": "serviceops-notes/docs/diagrams/change_governance.png",
+    "target": "docs/diagrams/change_governance.png",
+    "sha256": "997e0380a8a4ea318064007857c056b186c8582b6f53208bfb9f3c5515a8aa23"
+  },
+  {
+    "source": "serviceops-notes/docs/diagrams/deployment_topology.png",
+    "target": "docs/diagrams/deployment_topology.png",
+    "sha256": "cf2dc71ea20b13884136d779bb207c669083ad0c8ee887d4488a3fbfd712fe3e"
+  },
+  {
+    "source": "serviceops-notes/docs/diagrams/identity_flow.png",
+    "target": "docs/diagrams/identity_flow.png",
+    "sha256": "1596ded8a3055662314c593f3885eb686bb8598d2b47117d4bc9a7d4ed32b6f3"
+  },
+  {
+    "source": "serviceops-notes/docs/evidence/20261010-serviceops-review/acceptance-image.json",
+    "target": "docs/evidence/20261010-serviceops-review/acceptance-image.json",
+    "sha256": "d29873cc961b8ae8d9cfbf71be91a9615e8d8ff04209f370f08bf7720e88dc94"
+  },
+  {
+    "source": "serviceops-notes/docs/evidence/20261010-serviceops-review/browser.log",
+    "target": "docs/evidence/20261010-serviceops-review/browser.log",
+    "sha256": "4a3255de9c4371ccb695b6500e9e7cf524a23105a4aaff9e2e880a921761a5ea"
+  },
+  {
+    "source": "serviceops-notes/docs/evidence/20261010-serviceops-review/focused.log",
+    "target": "docs/evidence/20261010-serviceops-review/focused.log",
+    "sha256": "e28bec4f7904b591c6378d1de9b5d61127d01d59d205d459c61b07ac79c0bc01"
+  },
+  {
+    "source": "serviceops-notes/docs/evidence/20261010-serviceops-review/governed-release.json",
+    "target": "docs/evidence/20261010-serviceops-review/governed-release.json",
+    "sha256": "452d775df830db2e82e5bc054084afad7a73d974aa2870edc48dfbe2e66717c9"
+  },
+  {
+    "source": "serviceops-notes/docs/evidence/20261010-serviceops-review/localization.log",
+    "target": "docs/evidence/20261010-serviceops-review/localization.log",
+    "sha256": "eeb2d40ddcaad98a1a279afa53eefe50f7c6e2e94bb017406f6b5144b416bb51"
+  },
+  {
+    "source": "serviceops-notes/docs/evidence/20261010-serviceops-review/python314-suite.log",
+    "target": "docs/evidence/20261010-serviceops-review/python314-suite.log",
+    "sha256": "434e328fc31e14ee1fa235b97385a67e18e990459aeb1006c3e1c6a564ef2190"
+  },
+  {
+    "source": "serviceops-notes/docs/evidence/20261010-serviceops-review/release-artifact-checksums.json",
+    "target": "docs/evidence/20261010-serviceops-review/release-artifact-checksums.json",
+    "sha256": "4ffeaf536e21e9c52ab1536ceda25009d38fc43f314baca322ad1cf342c21bcb"
+  },
+  {
+    "source": "serviceops-notes/docs/readme/catalog.png",
+    "target": "docs/readme/catalog.png",
+    "sha256": "527fb33eb390f9fbb081564a6f47469e618a493467a5b2de7e8655bb467191c7"
+  },
+  {
+    "source": "serviceops-notes/docs/readme/dashboard.png",
+    "target": "docs/readme/dashboard.png",
+    "sha256": "1ad33ecc6186adee914c777e54c503b19a8d1ab8ce88b8802640e02366e42753"
+  },
+  {
+    "source": "serviceops-notes/docs/readme/incident_detail.png",
+    "target": "docs/readme/incident_detail.png",
+    "sha256": "6ff8bf00f4ea37c55dcdad03d0a84ea69e9054287f8dbd90512d8c03d8cb8066"
+  },
+  {
+    "source": "serviceops-notes/docs/readme/task_board.png",
+    "target": "docs/readme/task_board.png",
+    "sha256": "794a5c423e9a715ed3409cb90c52594d7d23a76cbcea2bee15604d451cdbe277"
+  },
+  {
+    "source": "serviceops-notes/docs/screenshots/admin_settings.png",
+    "target": "docs/screenshots/admin_settings.png",
+    "sha256": "d6f8622b0aae853d933ce62b7e7382149abfad408886912140e9e52069026269"
+  },
+  {
+    "source": "serviceops-notes/docs/screenshots/analytics.png",
+    "target": "docs/screenshots/analytics.png",
+    "sha256": "1f694c4a6bd29d94294ba5815320f79dad2eb8addd08a93256ce98f6ebe6d120"
+  },
+  {
+    "source": "serviceops-notes/docs/screenshots/approval_chains.png",
+    "target": "docs/screenshots/approval_chains.png",
+    "sha256": "fb1fe00e285ed70128b57c6e4f5a4ce88421ea1cf896e744d9bde6439cb66e42"
+  },
+  {
+    "source": "serviceops-notes/docs/screenshots/audit_log.png",
+    "target": "docs/screenshots/audit_log.png",
+    "sha256": "72f74c48e210272d746e76dd6425cb2f98036553bb254c7ff0bc32f93f9708cc"
+  },
+  {
+    "source": "serviceops-notes/docs/screenshots/catalog.png",
+    "target": "docs/screenshots/catalog.png",
+    "sha256": "527fb33eb390f9fbb081564a6f47469e618a493467a5b2de7e8655bb467191c7"
+  },
+  {
+    "source": "serviceops-notes/docs/screenshots/changes_list.png",
+    "target": "docs/screenshots/changes_list.png",
+    "sha256": "935a7b81c6085cea876762881da245d01dab1f2179893417f25eb4cabf32d873"
+  },
+  {
+    "source": "serviceops-notes/docs/screenshots/client_mailboxes_admin.png",
+    "target": "docs/screenshots/client_mailboxes_admin.png",
+    "sha256": "ac061ad6739079c7b4ab224e3dba704f158deefe07c773dc57bf74b423d6b930"
+  },
+  {
+    "source": "serviceops-notes/docs/screenshots/cmdb.png",
+    "target": "docs/screenshots/cmdb.png",
+    "sha256": "228239f1d7c3eb5a02a44d2a1dbe9188e2f89980f2f83140cb03e47b3ba192ea"
+  },
+  {
+    "source": "serviceops-notes/docs/screenshots/cmdb_import.png",
+    "target": "docs/screenshots/cmdb_import.png",
+    "sha256": "ce6475d15ecae9cbfea32b3a8b0af01d322afe52e3c7d464e58f861c0c2e991c"
+  },
+  {
+    "source": "serviceops-notes/docs/screenshots/dashboard.png",
+    "target": "docs/screenshots/dashboard.png",
+    "sha256": "1ad33ecc6186adee914c777e54c503b19a8d1ab8ce88b8802640e02366e42753"
+  },
+  {
+    "source": "serviceops-notes/docs/screenshots/data_governance_admin.png",
+    "target": "docs/screenshots/data_governance_admin.png",
+    "sha256": "ef943cd9aa39ce9c7082ece91a9e73f4ada12e5127af6569537d98352c6cd314"
+  },
+  {
+    "source": "serviceops-notes/docs/screenshots/directory_settings.png",
+    "target": "docs/screenshots/directory_settings.png",
+    "sha256": "5f916d888d35a7ad4cd3da52caddc453a839bd0a0283684a4fd9b5f5ebc2b498"
+  },
+  {
+    "source": "serviceops-notes/docs/screenshots/guided_tours_admin.png",
+    "target": "docs/screenshots/guided_tours_admin.png",
+    "sha256": "bb5e3674aef3a99e2b48063bd9bcbc39a7b2201d2cb8d60187961a5f5e1a9a74"
+  },
+  {
+    "source": "serviceops-notes/docs/screenshots/incident_detail.png",
+    "target": "docs/screenshots/incident_detail.png",
+    "sha256": "6ff8bf00f4ea37c55dcdad03d0a84ea69e9054287f8dbd90512d8c03d8cb8066"
+  },
+  {
+    "source": "serviceops-notes/docs/screenshots/incidents_list.png",
+    "target": "docs/screenshots/incidents_list.png",
+    "sha256": "300e87032f3d41ee536b84a3cec2ba84550ba163313628b9df51e44491ebdfb8"
+  },
+  {
+    "source": "serviceops-notes/docs/screenshots/itil_admin.png",
+    "target": "docs/screenshots/itil_admin.png",
+    "sha256": "49705c8cb36c21efaa8a2105cf1f2f83ce2ea1bacdb9cefbf67d14069c66e138"
+  },
+  {
+    "source": "serviceops-notes/docs/screenshots/knowledge.png",
+    "target": "docs/screenshots/knowledge.png",
+    "sha256": "01b8c2d3001d4abed775fc9f67def6b2c62dc442186fb221897d291499910488"
+  },
+  {
+    "source": "serviceops-notes/docs/screenshots/manager_portal.png",
+    "target": "docs/screenshots/manager_portal.png",
+    "sha256": "5aab4758c34cd034a65762ee3b458b3c3165ea5cbdf631ae1ddaedeb0aa5b023"
+  },
+  {
+    "source": "serviceops-notes/docs/screenshots/my_tasks.png",
+    "target": "docs/screenshots/my_tasks.png",
+    "sha256": "6c73d6453072fa6060d19d008c9ff5d414e5800a914051b5521ebba9ca5b3e58"
+  },
+  {
+    "source": "serviceops-notes/docs/screenshots/my_workspace.png",
+    "target": "docs/screenshots/my_workspace.png",
+    "sha256": "387a59fdb212cd26300e25f607663400943ed329bdf462a5519e3b0b7bd135bf"
+  },
+  {
+    "source": "serviceops-notes/docs/screenshots/notifications.png",
+    "target": "docs/screenshots/notifications.png",
+    "sha256": "a623d4aa04d22d7d9d4f5e1d931ab793d752b442ccd4f380bad0fa88f70f131c"
+  },
+  {
+    "source": "serviceops-notes/docs/screenshots/open_work.png",
+    "target": "docs/screenshots/open_work.png",
+    "sha256": "2153d08e4933b53a462f0e82718bad2aa0a5140d82c284b8368369bc83fa6736"
+  },
+  {
+    "source": "serviceops-notes/docs/screenshots/org_chart.png",
+    "target": "docs/screenshots/org_chart.png",
+    "sha256": "fa71ad4dce5a7a10189f47b12c4a22300355ffae3c56342f1e6bf0d947084263"
+  },
+  {
+    "source": "serviceops-notes/docs/screenshots/request_detail.png",
+    "target": "docs/screenshots/request_detail.png",
+    "sha256": "bec52632fbeb341e8666ab3310023decfaffe13ef923f7ce20fc51c851acfaa5"
+  },
+  {
+    "source": "serviceops-notes/docs/screenshots/requests_list.png",
+    "target": "docs/screenshots/requests_list.png",
+    "sha256": "8027cff3591d35df8d8659cd5be1feb3798bd8dcf91c0488c83e3d0c4ade086a"
+  },
+  {
+    "source": "serviceops-notes/docs/screenshots/ritm_detail.png",
+    "target": "docs/screenshots/ritm_detail.png",
+    "sha256": "95024042814361cb350e9ac47e98d0925ede84a37c0e453bbc40030377ff53ed"
+  },
+  {
+    "source": "serviceops-notes/docs/screenshots/task_board.png",
+    "target": "docs/screenshots/task_board.png",
+    "sha256": "794a5c423e9a715ed3409cb90c52594d7d23a76cbcea2bee15604d451cdbe277"
+  },
+  {
+    "source": "serviceops-notes/docs/screenshots/users_roles.png",
+    "target": "docs/screenshots/users_roles.png",
+    "sha256": "7f6cd9198e9403fe176c11bb927cdb586ea96fe4e53163f921e85b2ca82c9cb9"
+  },
+  {
+    "source": "serviceops-notes/requirements-docs.txt",
+    "target": "requirements-docs.txt",
+    "sha256": "373ad4934609fdda3a0cb0d7cbce975f62decbe0936cb4f439c044b240593d7c"
+  },
+  {
+    "source": "serviceops-notes/docs/evidence/20261010-serviceops-review/microk8s-deployment.json",
+    "target": "docs/evidence/20261010-serviceops-review/microk8s-deployment.json",
+    "sha256": "a8486c4e63ef967863108d364cc841ae99f3cf6c30020ebd6e9d87a4406a62ac"
+  },
+  {
+    "source": "serviceops-notes/README.md",
+    "target": "Home.md",
+    "source_sha256": "b79552adccaf14d2660cdf9057df8f71558df34d2650cda6dcd5e2d63f13d530",
+    "sha256": "6fec10589cce5de0014d6ea824a3850f7d4220ab3fa20102a79b339b5839edf8"
+  },
+  {
+    "source": "docs/OPERATIONS_MANUAL.md",
+    "target": "Operations-Manual.md",
+    "source_sha256": "9c83719f8399246103d550c405fd4026dbf7079e4acd2b01357eb92df0f0f048",
+    "sha256": "84d9490b451f1b501977fa2ac7db73033561a5737e46a35dfe19b218a37ac570"
+  },
+  {
+    "source": "docs/ENGINEERING_REFERENCE.md",
+    "target": "Engineering-Reference.md",
+    "source_sha256": "5eae3227ac21e853a630cf2be2fc9251e3c6745da1fa6f2dd225b75f8dc66780",
+    "sha256": "b48e1647cc9f72d2c9d30a21186436d3c00e64608082ef4606091a4dcf0a4c09"
+  },
+  {
+    "source": "docs/DEPLOYMENT.md",
+    "target": "Deployment-and-Recovery.md",
+    "source_sha256": "c73d0e0187d327628b440c72e443cf9b04f919eaf06de5690598a6f125c5531e",
+    "sha256": "f04f9ac8efcdb20304e1845d8802e60255276c891f3e9349118ac7230a6a00e4"
+  },
+  {
+    "source": "docs/API_REFERENCE.md",
+    "target": "REST-API-Reference.md",
+    "source_sha256": "804d70e05b51c48aba6a01ecb8a4d96384727fdcca9f62b120f809fcb8eaa07b",
+    "sha256": "804d70e05b51c48aba6a01ecb8a4d96384727fdcca9f62b120f809fcb8eaa07b"
+  },
+  {
+    "source": "docs/COMPLIANCE.md",
+    "target": "Security-and-Compliance.md",
+    "source_sha256": "0d57a57c60f665c9d85f381287dd5bc26425b3fdc2fbbe6e275e646c30870203",
+    "sha256": "120c176f83c32548acadb1659719505ae3c9a61c3c94ff59376b0cf1146141f6"
+  },
+  {
+    "source": "docs/BACKLOG.md",
+    "target": "Backlog.md",
+    "source_sha256": "6b46022c33991bf3589d3013bfafa05753c36fe4cdca59c83c02ed18a9c8a34f",
+    "sha256": "02aa3b6397f9041d1db60dab243b6ac74a825402db20595159d222e7ceb58a42"
+  },
+  {
+    "source": "docs/IMPLEMENTATION_PLAN.md",
+    "target": "Implementation-Plan.md",
+    "source_sha256": "4e6eac6d71fc079cfacf7716f2f930771e9032a1c8067d38c673ddd3004ced7c",
+    "sha256": "a544500288848154be4ad1fc94e09e8905c25e89e1e81da6e36262fbbd05d7a1"
+  },
+  {
+    "source": "docs/BACKLOG_HISTORY_20261009.md",
+    "target": "Backlog-History-2026-10-09.md",
+    "source_sha256": "a8849c8946b933108e9820dcb1512c11eaaf9078c9529fed51c121439a005e5c",
+    "sha256": "4ac14a9eb142ca9ff64e57b39908176c1a3a22a4644c175eb6a99a69deb9a833"
+  },
+  {
+    "source": "ServiceOps/README.md",
+    "target": "Project-Overview.md",
+    "source_sha256": "c29caa116ee9c0b3fa60ff797ae1012d8206df3ea538702007731076492833c0",
+    "sha256": "ea73ab0de60ef81bd8a54d12ec33388953bf18a3873ab85e6825926cd02d8353"
+  },
+  {
+    "source": "ServiceOps/SECURITY.md",
+    "target": "Security-Policy.md",
+    "source_sha256": "ba9643955bfcb04524a6fe5a8c2929b54abc2e67bb3480ce806e742d506e4dc9",
+    "sha256": "ba9643955bfcb04524a6fe5a8c2929b54abc2e67bb3480ce806e742d506e4dc9"
+  },
+  {
+    "source": "ServiceOps/migrations/README.md",
+    "target": "Database-Migrations.md",
+    "source_sha256": "dfad9e8fcbe5930fa21da3e913941e29f2bef66af145eeec28d49a9d068caecc",
+    "sha256": "dfad9e8fcbe5930fa21da3e913941e29f2bef66af145eeec28d49a9d068caecc"
+  },
+  {
+    "source": "ServiceOps/deploy/monitoring/README.md",
+    "target": "Monitoring.md",
+    "source_sha256": "876163e9244932f567863c927e26dc190e97842035a160eb97647c3816f834b0",
+    "sha256": "876163e9244932f567863c927e26dc190e97842035a160eb97647c3816f834b0"
+  },
+  {
+    "source": "ServiceOps/deploy/gitops/README.md",
+    "target": "GitOps-Deployment.md",
+    "source_sha256": "0af330c29d22cd9c505da1230aaf122001cf685f2c9b86b79043fc5bc11162f8",
+    "sha256": "0af330c29d22cd9c505da1230aaf122001cf685f2c9b86b79043fc5bc11162f8"
+  },
+  {
+    "source": "ServiceOps/tools/offline/README.md",
+    "target": "Offline-Deployment.md",
+    "source_sha256": "5f9a636348ef96787968bff39105a33c186975dbd1f9218814bc61bc06141fff",
+    "sha256": "5f9a636348ef96787968bff39105a33c186975dbd1f9218814bc61bc06141fff"
+  },
+  {
+    "source": "ServiceOps/static/device-artwork/ATTRIBUTION.md",
+    "target": "Artwork-Attribution.md",
+    "source_sha256": "88bfaeb7bc5b733fafa269571c772921256010ebf80ce07f183639e619b0d930",
+    "sha256": "88bfaeb7bc5b733fafa269571c772921256010ebf80ce07f183639e619b0d930"
+  },
+  {
+    "source": "migration supporting file",
+    "target": ".gitignore",
+    "sha256": "51948317087e09fa2c47f85193bb9bfeb6b00412b4b92ea5adc07f01b1a8947c"
+  },
+  {
+    "source": "migration supporting file",
+    "target": "Wiki-Maintenance.md",
+    "sha256": "0a2436d3a29e64825a132f018e9aa569a44a20904b9a2b9bc5ad96bcf9f381d2"
+  },
+  {
+    "source": "migration supporting file",
+    "target": "_Footer.md",
+    "sha256": "297767bb276b24f8d2b48d61c7b84014a38a9cc452a44051a3782c2868f21b81"
+  },
+  {
+    "source": "migration supporting file",
+    "target": "_Sidebar.md",
+    "sha256": "7c67e462b9542bfff70efccc001303b90738360602c49499f5e3e3aa6abdbfc5"
+  },
+  {
+    "source": "migration supporting file",
+    "target": "docs/ServiceOps_Complete_Platform_Manual.pdf",
+    "sha256": "a0f5c49564b31bf2cc89fbee50c3e6c7ca2a0975559d8733c718540753073718"
+  },
+  {
+    "source": "migration supporting file",
+    "target": "docs/readme/social-preview.png",
+    "sha256": "161177ddebcdcc160cedf7454e85ad20de0435bceb0fd053bc6faf30a106ea14"
+  },
+  {
+    "source": "migration supporting file",
+    "target": "tools/capture_screenshots.py",
+    "sha256": "ab6c9899951625312a55060d91dd1e9dfa2198685889a846008e6ba43c279662"
+  },
+  {
+    "source": "migration supporting file",
+    "target": "tools/check_wiki_links.py",
+    "sha256": "7d02c7958b088826e425be4c81817a4821e768922dedb9129a90127080f60ca7"
+  },
+  {
+    "source": "migration supporting file",
+    "target": "tools/generate_diagrams.py",
+    "sha256": "093a4394fce5cb6da34aa33bc93a71183e6822be572c3aee1add955a27dabab5"
+  },
+  {
+    "source": "migration supporting file",
+    "target": "tools/generate_operations_manual.py",
+    "sha256": "4dbb63225cf6e3d102b155d5a627818d5874168929e6d79f305ed9b4c5aeab33"
+  },
+  {
+    "source": "migration supporting file",
+    "target": "tools/regenerate_manual.sh",
+    "sha256": "ec3b732742275af5298d640832972f47e8e89d426aaad56ad1cddbd51d2119c8"
+  }
+]
