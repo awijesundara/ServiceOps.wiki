@@ -1,5 +1,11 @@
 # ServiceOps implementation plan
 
+## Current governed release and deployment — 2026-10-10
+
+Professional web themes and the previously accepted mobile rack API are published in **v1.113.25**. Signed source/release commits and tag are GitHub Verified. Governed QA passed: 1,674 application tests, 100 browser checks and two administration regressions; all five RPM build/install targets and their stable checksum assets passed. Independent image provenance verification succeeded.
+
+MicroK8s Helm revision **175** uses the exact release chart and GHCR digest, superseding revisions 171–174. Web/outbox/AI are ready with zero restarts, health/readiness return 200, migration head is unchanged, Helm smoke test passed and public Access returns 302. Backup restore and original PVC identities were verified. Live server rendering confirmed Navy, Slate and Forest. Authenticated public-browser theme acceptance was not repeated. [Release/deployment evidence](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/evidence/20261010-serviceops-review/web-themes-v1.113.25.json). Earlier acceptance images and releases below remain historical evidence.
+
 ## Professional web themes — 2026-10-10
 
 B-421 adds Executive Navy, Slate and Forest alongside Classic Light, Dark and Match system. Accessible radio cards reuse account preference persistence; no schema migration. Palette changes retain semantic status colors and existing accessibility settings. Eight targeted functional/browser regressions passed at desktop and 390px widths; an additional five-test run verifies contrast, keyboard selection and persistence. The acceptance image adds only theme files to the previously accepted rack image, excluding unrelated working-tree edits. MicroK8s revision **172** is accepted: fresh restore-tested backup, unchanged schema head, ready web/workers, passing Helm test, HTTP 200 health/readiness, public Access 302 and preserved PVCs. [Evidence](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/evidence/20261010-serviceops-review/web-themes.json). Earlier deployments below remain historical.
@@ -8,7 +14,7 @@ B-421 adds Executive Navy, Slate and Forest alongside Classic Light, Dark and Ma
 
 B-420 adds front/rear rack elevations from recorded capacity and placements, selected-server highlighting, device details, and explicit warnings for missing or overlapping positions. The read-only rack API enforces tenant and CI-class permissions; unmarked space is not presented as proof of an empty rack. No schema change.
 
-Verification: 26 backend tests, the iOS build, placement checks and a SwiftUI component render passed. The live authenticated rack route returned four readable devices; unauthenticated access returned 401. MicroK8s revision **171** is current, with a restore-tested backup, passing Helm test, healthy web/workers and preserved storage. Physical-device navigation/accessibility acceptance remains pending. This is a local acceptance image, not a new governed release. [Evidence](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/evidence/20261010-serviceops-review/ios-rack-view.json). [Component render with test placements](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/evidence/20261010-serviceops-review/ios-rack-component.png).
+Verification: 26 backend tests, the iOS build, placement checks and a SwiftUI component render passed. The live authenticated rack route returned four readable devices; unauthenticated access returned 401. MicroK8s revision **171** was accepted, with a restore-tested backup, passing Helm test, healthy web/workers and preserved storage. Physical-device navigation/accessibility acceptance remains pending. This is a local acceptance image, not a new governed release. [Evidence](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/evidence/20261010-serviceops-review/ios-rack-view.json). [Component render with test placements](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/evidence/20261010-serviceops-review/ios-rack-component.png).
 
 ## iOS information workspace — 2026-10-10
 

@@ -10,7 +10,7 @@ Implementation and verification are separate states; an older “Verified” ent
 
 ## Current delivery
 
-Current runtime: release **v1.113.24** (GHCR digest `sha256:d51d83a2d6f5…`), MicroK8s Helm revision **173**, verified 2026-10-10 19:00 JST (rollout, Helm test, /health, /ready, Alembic `20261009_0117`, Cloudflare Access 302). It replaced the professional-theme acceptance image (Helm 172), which is not in this release.
+Current runtime: **v1.113.25**, MicroK8s Helm revision **175**, verified 2026-10-10. Professional themes and the mobile rack API are included. [Verified release/deployment evidence](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/evidence/20261010-serviceops-review/web-themes-v1.113.25.json). Earlier rollout results remain historical.
 
 | ID | Priority | Status | Work / acceptance |
 |---|---|---|---|

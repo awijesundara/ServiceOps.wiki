@@ -1,0 +1,65 @@
+{
+  "date": "2026-10-10",
+  "release": "v1.113.25",
+  "source_commits": [
+    "bd26b3010b6e91a3208a9ee351e1e4f189b24040",
+    "0fc16b6ffe5b07206d66f5b89d70241f62cdc72c"
+  ],
+  "release_commit": "6d806a8266ad27a9753c3ef65f9b124f450726e5",
+  "github_verified_commit_and_tag": true,
+  "governed_run": {
+    "id": 38043806192,
+    "conclusion": "success",
+    "url": "https://github.com/awijesundara/ServiceOps/actions/runs/38043806192"
+  },
+  "hosted_validation": {
+    "application_passed": 1674,
+    "application_skipped": 138,
+    "browser_passed": 100,
+    "browser_skipped": 6,
+    "administration_browser_passed": 2,
+    "codeql": "success",
+    "security_signature_provenance_sbom": "success",
+    "rpm_targets": [
+      "EL8",
+      "EL9",
+      "EL10",
+      "Fedora43",
+      "Fedora44"
+    ],
+    "stable_assets": 10,
+    "all_five_rpm_checksums_independently_verified": true
+  },
+  "local_validation": {
+    "isolated_targeted_passed": 32,
+    "localization_and_theme_followup_passed": 8
+  },
+  "image": "ghcr.io/awijesundara/serviceops-server@sha256:9316fe10676e6436f26e340eb3fb85de53ed38178037a3c4c5b84c7453f995ce",
+  "independent_github_provenance_verification": "passed; one record",
+  "deployment": {
+    "helm_revision": 175,
+    "status": "deployed",
+    "matching_chart": "v1.113.25",
+    "health": 200,
+    "readiness": 200,
+    "public_cloudflare_access": 302,
+    "migration_head": "20261009_0117",
+    "helm_test": "Succeeded",
+    "web_outbox_ai_workers": "ready; zero restarts",
+    "recent_logs": "no ERROR or Traceback lines",
+    "live_theme_template_rendering": [
+      "navy",
+      "slate",
+      "forest"
+    ],
+    "backup": "serviceops-backup-theme-release-20261010:/backups/serviceops-20261010T095603Z.dump",
+    "restore_tables": 131,
+    "restore_tickets": 21,
+    "original_postgresql_uploads_backups_pvcs": "preserved; Bound",
+    "promotion_correction": "Initial values substitution retained the earlier release digest after shared values had advanced. Corrected image fields explicitly and deployed from a protected fixed values snapshot; final digest verified live."
+  },
+  "gaps": [
+    "Authenticated public Cloudflare browser theme journey was not repeated; complete desktop/mobile flows passed locally and hosted browser gates passed.",
+    "Physical iOS rack navigation acceptance remains separate and pending."
+  ]
+}

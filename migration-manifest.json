@@ -269,13 +269,13 @@
     "source": "docs/BACKLOG.md",
     "target": "Backlog.md",
     "source_sha256": "6b46022c33991bf3589d3013bfafa05753c36fe4cdca59c83c02ed18a9c8a34f",
-    "sha256": "b563a86b0fea4e772d1c627b067d1a8e93d82b2b1001fe11052f36be108dab6d"
+    "sha256": "4a0fa84d86d588fe5f4967a2389a5cbe3116d6560172153d766effc24695931a"
   },
   {
     "source": "docs/IMPLEMENTATION_PLAN.md",
     "target": "Implementation-Plan.md",
     "source_sha256": "4e6eac6d71fc079cfacf7716f2f930771e9032a1c8067d38c673ddd3004ced7c",
-    "sha256": "8901e189f47987c3997a6f82f7c462ceea9c1b4e9b0e52ee38696a181447c631"
+    "sha256": "80d107cbc2561e130aefe3d4fe6fb67faf5fc50ee9e827d4f45bf17de29469ed"
   },
   {
     "source": "docs/BACKLOG_HISTORY_20261009.md",
