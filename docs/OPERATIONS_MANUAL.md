@@ -418,7 +418,15 @@ unverified capabilities are listed under “Explicit boundaries.”
 - Configurable password policy and audited password changes.
 - LDAP/Active Directory authentication when configured.
 - Keycloak OpenID Connect when configured, with optional exact `acr`
-  requirement for identity-provider MFA assurance.
+  requirement for identity-provider MFA assurance. A first Keycloak sign-in
+  joins an existing ServiceOps account only when the identity provider marks
+  the email as verified (`email_verified`); an unverified email that matches
+  an existing account is refused with an audited `login_blocked` event, and
+  Keycloak usernames never match existing accounts. Enable email verification
+  (or "Trust Email" on a federated directory) in the realm before relying on
+  account linking.
+- Email addresses are stored lowercase and must be unique in any letter case;
+  profile and user-administration forms reject an address another account uses.
 - TOTP MFA enrollment, verification, policy enforcement, one-time recovery
   codes, and recovery-code regeneration.
 - Per-IP and per-account login throttling, failed-attempt tracking, temporary

@@ -827,6 +827,20 @@ The external deployment uses `compose.external-db.yaml`; it creates no local dat
 
 Keep `BIND_ADDRESS=127.0.0.1` and place ServiceOps behind an HTTPS reverse proxy. Expose only TCP 80/443 publicly. Do not expose PostgreSQL or port 8080 to the internet.
 
+<a id="section-deployment--public-base-url"></a>
+#### Public base URL for emailed links
+
+Set `PUBLIC_BASE_URL` to the origin users reach (for example
+`https://servicedesk.example.com`; scheme and host only). Password-reset
+emails, the Keycloak callback and SCIM resource locations are built from it,
+not from the request's `Host`/`X-Forwarded-Host` headers, which a client can
+forge and so redirect a victim's reset token to another server. When it is
+empty, ServiceOps falls back to `WEBAUTHN_ORIGIN`, and otherwise to the
+request headers with a startup warning. Helm sets it from
+`proxy.publicBaseUrl`, or from `https://<first ingress host>` when the
+ingress is enabled. The bundled nginx overwrites any client-supplied
+`X-Forwarded-Host`.
+
 <a id="section-deployment--client-identity"></a>
 #### Real client address and device in logs
 

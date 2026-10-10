@@ -1501,8 +1501,19 @@ the `app` module (outbound delivery, scanning, LDAP, `setting_value`,
 
 New routes go in the module for their area. Business rules still belong in
 `serviceops_core/` service and policy modules, not in route handlers.
-Moving module-level services out of `app.py` (about 7,300 lines of
-services and helpers above `create_app()`) is the next decomposition step.
+Moving module-level services out of `app.py` (about 8,000 lines, most of
+them services and helpers outside `create_app()`) is the next decomposition step.
+External identity -- SSO/LDAP account provisioning and linking, the LDAP
+login bind, and Cloudflare Access JWT verification -- was the first moved
+(2026-10-10), to `serviceops_core/external_identity.py`. `app.py` re-exports
+its names, and the module reads app-level helpers and patch targets
+(`Connection`, `now`, `setting_value`, `ldap_server_and_service_connection`)
+through a lazy `core_app` proxy so existing callers and tests are unchanged.
+Google Chat inbound handling (Pub/Sub pull and the `/ack`/`/escalate`
+commands) followed into `serviceops_core/google_chat_service.py` the same way;
+pure parsing stays in `serviceops_core/google_chat.py`. Absolute links that
+leave the request (password reset, OIDC callback, SCIM `Location`) go through
+`serviceops_core/public_url.py`, which anchors them to `PUBLIC_BASE_URL`.
 
 ### Syslog forwarding boundaries
 
