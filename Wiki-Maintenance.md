@@ -19,3 +19,5 @@ Migrated on 2026-10-10 from serviceops-notes, preserving its main-branch Git his
 The source GitHub repository was deleted on 2026-10-10 after an independent fresh clone verified all 73 migration checksums, 750 links/anchors and 64 public page/asset URLs. Its original main-branch history remains an ancestor of this wiki. ServiceOps README links and the repository documentation homepage now point to the wiki. A local Git bundle of the original source repository is retained for recovery. The migration manifest records source and destination checksums.
 
 The local recovery bundle is `serviceops-notes-retired-20261010.bundle`. Local source files remain available for recovery; their old GitHub remote has been deleted. Private local operating instructions now identify this wiki as the canonical documentation source.
+
+Post-migration validation: the complete operations manual rendered successfully in a disposable environment using the retained documentation dependencies, and migrated screenshot URLs resolved to their local assets. The application README-only update passed CodeQL and the complete supply-chain/browser quality gate.
