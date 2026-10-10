@@ -10,6 +10,8 @@ Implementation and verification are separate states; an older “Verified” ent
 
 ## Current delivery
 
+Current runtime: **v1.113.21**, MicroK8s Helm revision **168**, verified 2026-10-10. [Deployment evidence](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/evidence/20261010-serviceops-review/microk8s-v1.113.21.json). B-416/B-417 retain their original functional acceptance evidence from v1.113.13; the latest rollout confirms runtime health and does not replace authenticated UI acceptance.
+
 | ID | Priority | Status | Work / acceptance |
 |---|---|---|---|
 | B-416 | P1 | Verified: v1.113.13 deployed, Helm 167 | Preserve supplier/owner/CI selections outside picker limits; filter contracts before the display limit; retry notices when no recipient exists. |

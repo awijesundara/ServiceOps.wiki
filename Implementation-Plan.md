@@ -1,5 +1,12 @@
 # ServiceOps implementation plan
 
+
+## Current deployment — 2026-10-10
+
+ServiceOps **v1.113.21** is deployed to MicroK8s in namespace `operations`, Helm revision **168**, using the chart from the same release and a provenance-verified image pinned by digest. Web, outbox worker and AI worker are ready with zero restarts. Health/readiness returned HTTP 200; migrations and the retained Helm test passed; public Cloudflare Access returned HTTP 302. PostgreSQL, uploads and backup PVCs were preserved.
+
+The pre-upgrade dump was restored into a disposable database: 131 tables, 21 tickets and migration head `20261009_0117` verified; the scratch database was removed. Existing configuration warning: `API_TOKEN_PEPPER` falls back to `SECRET_KEY`. Authenticated production browser/SSO journeys were not rerun. [Deployment evidence](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/evidence/20261010-serviceops-review/microk8s-v1.113.21.json). Earlier release and deployment results below remain historical evidence.
+
 Started 2026-10-09; finalized 2026-10-10 (Asia/Tokyo). Scope: B-416–B-418, authorized review corrections and administration UI improvements. No schema change. GitHub publication was authorized on 2026-10-10 and completed as v1.113.13; live deployment was explicitly authorized and verified on 2026-10-10.
 
 ## Design and execution
@@ -41,7 +48,7 @@ The initial hosted quality attempt and rerun failed before testing because Docke
 
 The hosted Kubernetes deployment workflow was skipped. The user subsequently authorized direct local MicroK8s deployment, verified below. Older GitHub releases/tags remain unchanged in this deployment-only request.
 
-## Verified MicroK8s deployment
+## Historical MicroK8s deployment — v1.113.13
 
 The user explicitly authorized deployment on 2026-10-10, resolving the earlier automatic approval rejection. ServiceOps v1.113.13 is deployed in namespace `operations`, Helm revision **167**, using the chart extracted from immutable tag v1.113.13 and image `ghcr.io/awijesundara/serviceops-server@sha256:40c8c8f4445bfcbc8b4e6c9919d4bd90f85061b58b5933e44e8aeecaaebfe570`. Helm upgrade used --reuse-values and --wait, without --atomic. Environment values were updated locally; no new GitHub publication was requested in this deployment turn.
 

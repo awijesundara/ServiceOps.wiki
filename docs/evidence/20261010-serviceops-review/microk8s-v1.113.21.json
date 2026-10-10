@@ -1,0 +1,23 @@
+{
+  "verified_at_utc": "2026-10-10T06:00:43.535681+00:00",
+  "version": "1.113.21",
+  "namespace": "operations",
+  "helm_revision": 168,
+  "image": "ghcr.io/awijesundara/serviceops-server@sha256:eb56dc14ddd2d057962fc9c994f2b684709d70d84146e066dc2134bae95a6f1b",
+  "github_provenance_verified": true,
+  "backup": "serviceops-backup-pre-11321-20261010:/backups/serviceops-20261010T055438Z.dump",
+  "backup_restore_verified": true,
+  "restored_tables": 131,
+  "restored_tickets": 21,
+  "scratch_database_removed": true,
+  "migration_head": "20261009_0117",
+  "health_http": 200,
+  "ready_http": 200,
+  "helm_test": "Succeeded",
+  "cloudflare_access_http": 302,
+  "web_worker_ai_ready": true,
+  "restarts": 0,
+  "recent_error_lines": 0,
+  "pvcs_preserved": true,
+  "existing_configuration_warning": "API_TOKEN_PEPPER falls back to SECRET_KEY"
+}
