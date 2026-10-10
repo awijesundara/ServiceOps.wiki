@@ -48,3 +48,7 @@ procedures in the main README.
   preparation host; checksum verification protects the subsequent transfer.
 - The platform defaults to `linux/amd64`. Build a separate bundle for each target
   architecture and never mix image archives between platforms.
+
+## Offline documentation
+
+Before entering an air-gapped environment, clone the ServiceOps wiki or download its platform manual. Documentation and image resources are maintained in the wiki rather than bundled into the application source tree.

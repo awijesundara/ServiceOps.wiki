@@ -1,51 +1,65 @@
-# ServiceOps documentation
+# ServiceOps
 
-This wiki is the authoritative source for ServiceOps documentation.
-Start here for navigation.
+**Self-hosted IT service management, from request to resolution.**
 
-## Maintained documents
+ServiceOps brings service-desk work, change approvals, configuration records and operational reporting into one application. Run it on your infrastructure with Python, PostgreSQL and Docker or Kubernetes.
 
-| Document | Read it for |
+[Get started](Deployment-and-Recovery) · [Explore the app](App-Guide) · [REST API](REST-API-Reference) · [Download the manual](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/ServiceOps_Complete_Platform_Manual.pdf)
+
+## See the application
+
+| Your workspace | An incident from start to finish |
 |---|---|
-| [Operations and capabilities](Operations-Manual) | User workflows, feature inventory, administration ownership, iOS and AI administration. Source for the public PDF manual. |
-| [Engineering and governance](Engineering-Reference) | Architecture decisions, ITIL models, UI mapping, controlled blueprints and AI design. |
-| [Deployment and recovery](Deployment-and-Recovery) | Installation, identity, upgrades, backup/restore, IPFS, self-hosted inference and release gates. |
-| [REST API contract](REST-API-Reference) | Authentication, scopes, endpoints, examples and errors. Maintained original of the public API reference. |
-| [Privacy and security controls](Security-and-Compliance) | GDPR records, procedures and templates; ISO 27001 control mappings, policies and assessed gaps. |
-| [Current work register](Backlog) | Deduplicated current statuses, unresolved work and historical verified IDs. |
-| [Current implementation plan](Implementation-Plan) | Delivery sequence, dependencies, UI conventions and current acceptance evidence. |
+| ![ServiceOps dashboard](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/readme/dashboard.png) | ![Incident details and activity](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/readme/incident_detail.png) |
+| **Track work and service health.** | **Assign, investigate and resolve incidents.** |
 
-Update these maintained documents directly. The frozen [2026-10-09 history](Backlog-History-2026-10-09) retains prior requirements, traceability and dated evidence; do not append current status there. Historical evidence retains its original dates and limitations and does not establish the current state of a running deployment.
+| Employee self-service | Team execution |
+|---|---|
+| ![Service catalog](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/readme/catalog.png) | ![Task board](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/readme/task_board.png) |
+| **Request services through the catalog.** | **Organize fulfillment and operational tasks.** |
 
-## Where to record a change
+## What it covers
 
-Update the current implementation plan and work register with implementation and verification evidence. Update the relevant operations,
-engineering, deployment, API or compliance section in the same change. Record
-architecture decisions in the engineering document and dated acceptance
-reports in the current implementation plan. Add sections to these maintained documents rather than
-creating another document for each feature or review.
+| Area | What you can do |
+|---|---|
+| Service desk | Manage incidents, major incidents, problems, requests, comments and attachments. |
+| Service delivery | Publish catalog items, route approvals, fulfill requests and track SLAs. |
+| Change governance | Assess risk and affected CIs; obtain manager, owner and CCB approvals. |
+| Assets and services | Maintain the CMDB, ownership, service relationships, asset records, suppliers and contracts. |
+| Client support and knowledge | Manage client-facing work and mailboxes; publish knowledge for reusable resolutions. |
+| Operations | Review analytics, service status, audit evidence and workflow automation; coordinate enterprise operational work. |
+| Administration | Configure identity, groups, permissions, integrations and optional AI providers. |
 
-## Sources, assets and public artifacts
+Optional AI supports role-scoped investigations and drafts; write actions remain human-reviewed proposals. REST API and read-only MCP interfaces support integration.
 
-- `docs/diagrams/`, `docs/screenshots/` and `docs/readme/` contain image assets;
-  their existing paths are preserved for the generated manual.
-- `REST-API-Reference.md` is mirrored to the application repository at
-  `ServiceOps/docs/API_REFERENCE.md`; keep the API content synchronized after wiki-link conversion.
+## How a request moves
 
-Markdown sources and their complete documentation Git history are maintained in this wiki. The ServiceOps application repository retains
-its public README, generated `docs/ServiceOps_Complete_Platform_Manual.pdf`,
-the public API mirror and README image assets. Local documentation edits do
-not authorize commits, pushes, tags, publication or GitHub pipelines.
+```mermaid
+flowchart LR
+    A[Employee request or incident] --> B[Service desk triage]
+    B --> C{Approval required?}
+    C -->|Yes| D[Manager, owner or CCB review]
+    C -->|No| E[Assigned team]
+    D --> E
+    E --> F[Fulfillment or resolution]
+    F --> G[Closure and reporting]
+```
 
-## Supporting guides
+## Deployment at a glance
 
-- [Project Overview](Project-Overview)
-- [Security Policy](Security-Policy)
-- [Database Migrations](Database-Migrations)
-- [Monitoring](Monitoring)
-- [GitOps Deployment](GitOps-Deployment)
-- [Offline Deployment](Offline-Deployment)
-- [Artwork Attribution](Artwork-Attribution)
+![ServiceOps architecture](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/diagrams/architecture.png)
 
-- [Wiki maintenance and migration record](Wiki-Maintenance)
-- [Complete platform manual (PDF)](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/ServiceOps_Complete_Platform_Manual.pdf)
+The web application and workers share PostgreSQL and managed uploads. Identity providers, notifications, NetBox and AI inference are configured integrations. Back up and restore-test the database before upgrades.
+
+## Documentation
+
+| Use it for | Guide |
+|---|---|
+| Screens and everyday workflows | [App guide](App-Guide), [operations manual](Operations-Manual) |
+| Installation, upgrades and recovery | [Deployment and recovery](Deployment-and-Recovery), [offline deployment](Offline-Deployment) |
+| Integrations and development | [REST API](REST-API-Reference), [engineering reference](Engineering-Reference), [database migrations](Database-Migrations) |
+| Controls and administration | [Security and compliance](Security-and-Compliance), [security policy](Security-Policy) |
+| Delivery status and decisions | [Implementation plan](Implementation-Plan), [backlog](Backlog), [dated history](Backlog-History-2026-10-09) |
+| Documentation maintenance | [Wiki maintenance](Wiki-Maintenance), [artwork attribution](Artwork-Attribution) |
+
+Screenshots are interface examples; detailed guides retain the requirements and dated verification evidence.

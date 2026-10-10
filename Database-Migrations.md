@@ -1,6 +1,6 @@
 # ServiceOps database migrations
 
-Production startup runs `alembic upgrade head` before initialization. Revision
+Kubernetes production deployments run an explicit migration Job before application rollout; application startup verifies the expected schema. Revision
 `20260726_0001` either creates a fresh schema or adopts a complete existing
 ServiceOps schema without rewriting operational data.
 

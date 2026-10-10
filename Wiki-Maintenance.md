@@ -10,7 +10,7 @@ cd ServiceOps.wiki
 python3 tools/check_wiki_links.py
 ```
 
-Pages live at the root with readable names. Images and validation evidence retain their paths under `docs/`. The public REST API mirror and generated PDF remain in the application repository. Documentation generation scripts and their dependencies are retained here; set `SERVICEOPS_REPO` when the application checkout is elsewhere. Wiki pushes do not execute GitHub Actions, so run the link checker before publication.
+Pages live at the root with readable names. Images and validation evidence retain their paths under `docs/`. The API reference, generated PDF, screenshots, diagrams and supporting guides are maintained exclusively in this wiki. The application repository retains a short README and required project metadata. Documentation generation scripts and their dependencies are retained here; set `SERVICEOPS_REPO` when the application checkout is elsewhere. Wiki pushes do not execute GitHub Actions, so run the link checker before publication.
 
 ## Migration record
 
@@ -23,3 +23,5 @@ The local recovery bundle is `serviceops-notes-retired-20261010.bundle`. Local s
 Post-migration validation: the complete operations manual rendered successfully in a disposable environment using the retained documentation dependencies, and migrated screenshot URLs resolved to their local assets. The application README-only update passed CodeQL and the complete supply-chain/browser quality gate.
 
 The README migration commit completed the [governed release workflow](https://github.com/awijesundara/ServiceOps/actions/runs/38018175760) successfully, including signed GHCR provenance/SBOM verification and all five RPM build/install targets. Documentation migration is complete; this record does not claim a new runtime deployment.
+
+Documentation consolidation: ServiceOps/docs resources and supporting Markdown guides were removed from the application file tree after verifying their wiki copies. The Home and App-Guide pages provide concise visual navigation; detailed references remain available. The obsolete documentation-mirror test was retired; /api/v1/docs continues to render the code-generated OpenAPI schema.

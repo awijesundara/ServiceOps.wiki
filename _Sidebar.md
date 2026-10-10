@@ -2,6 +2,8 @@
 
 [[Documentation home|Home]]
 
+[[Visual app guide|App-Guide]]
+
 ### Product and operations
 
 [[Operations manual|Operations-Manual]]

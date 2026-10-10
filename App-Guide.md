@@ -1,0 +1,63 @@
+# App guide
+
+Use the sidebar to move between your workspace, service delivery, operations and administration. The following examples show the main workflows; configuration and permissions determine which screens each person can access.
+
+## 1. Find and organize your work
+
+![Workspace and task board](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/readme/task_board.png)
+
+Review assigned tasks and approvals, then open a record to update its owner, status, notes or attachments.
+
+## 2. Handle incidents and problems
+
+![Incident record](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/screenshots/incident_detail.png)
+
+Record impact and urgency, assign a support team, investigate with related configuration items, and document resolution. Major incidents coordinate service impact; problems capture root cause and prevention.
+
+## 3. Deliver catalog requests
+
+![Service catalog](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/screenshots/catalog.png)
+
+Employees select a service. Approval and fulfillment stages organize the request, requested items and service tasks.
+
+## 4. Review and approve changes
+
+![Change management](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/screenshots/changes_list.png)
+
+Capture risk, affected CIs, implementation and recovery plans. Required managers, owners and CCB approvers review the change before execution.
+
+![Change approval routing](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/diagrams/change_governance.png)
+
+## 5. Connect assets and services
+
+![Configuration management](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/screenshots/cmdb.png)
+
+Track configuration items and asset ownership, understand service relationships, and synchronize supported device information with NetBox.
+
+## 6. Measure service delivery
+
+![Service analytics](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/screenshots/analytics.png)
+
+Review SLA compliance, resolution time, satisfaction and backlog trends. Service status communicates major incidents; audit records retain operational evidence.
+
+## 7. Administer access and integrations
+
+![Administration settings](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/screenshots/admin_settings.png)
+
+Configure users, teams, roles, service settings and integrations. Permission-assignment screens use searchable user additions and explicit removal; saves retain context and show confirmation. Optional AI providers and capabilities are controlled by administrators.
+
+![Identity architecture](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/diagrams/identity_flow.png)
+
+## 8. Share knowledge and support clients
+
+![Knowledge base](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/screenshots/knowledge.png)
+
+Reuse documented solutions and maintain client organizations, contacts and supported mailbox workflows. Managers review team workload and service performance. Browser/PWA and the iOS client provide access to supported workflows.
+
+## 9. Operate and recover
+
+![Backup and upgrade workflow](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/diagrams/backup_upgrade_flow.png)
+
+Use verified backups, migration gates and health checks for upgrades. [Deployment and recovery](Deployment-and-Recovery) covers prerequisites and acceptance checks. [Monitoring](Monitoring) and [GitOps deployment](GitOps-Deployment) describe supporting integrations.
+
+[Full operations manual](Operations-Manual) · [API reference](REST-API-Reference) · [Documentation home](Home)

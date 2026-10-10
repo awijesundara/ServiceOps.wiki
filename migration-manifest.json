@@ -233,7 +233,7 @@
     "source": "serviceops-notes/README.md",
     "target": "Home.md",
     "source_sha256": "b79552adccaf14d2660cdf9057df8f71558df34d2650cda6dcd5e2d63f13d530",
-    "sha256": "6fec10589cce5de0014d6ea824a3850f7d4220ab3fa20102a79b339b5839edf8"
+    "sha256": "db2f99392d299b3af18b424f0f5ea7b804378921d4d4d4e70730a2711935557c"
   },
   {
     "source": "docs/OPERATIONS_MANUAL.md",
@@ -287,19 +287,19 @@
     "source": "ServiceOps/README.md",
     "target": "Project-Overview.md",
     "source_sha256": "c29caa116ee9c0b3fa60ff797ae1012d8206df3ea538702007731076492833c0",
-    "sha256": "ec9906a492e8ec9c1171a8f27b748d9985fc9d8a951dee0fea1359867fb1a541"
+    "sha256": "a2b55a4f8f21ce5cf40bec953490c53522f49f6edf7b6517aba64d9408b313f9"
   },
   {
     "source": "ServiceOps/SECURITY.md",
     "target": "Security-Policy.md",
     "source_sha256": "ba9643955bfcb04524a6fe5a8c2929b54abc2e67bb3480ce806e742d506e4dc9",
-    "sha256": "ba9643955bfcb04524a6fe5a8c2929b54abc2e67bb3480ce806e742d506e4dc9"
+    "sha256": "1207c2739fbd2c20cc0a8951e1d868d4ada33f7843880c13a3253220de842930"
   },
   {
     "source": "ServiceOps/migrations/README.md",
     "target": "Database-Migrations.md",
     "source_sha256": "dfad9e8fcbe5930fa21da3e913941e29f2bef66af145eeec28d49a9d068caecc",
-    "sha256": "dfad9e8fcbe5930fa21da3e913941e29f2bef66af145eeec28d49a9d068caecc"
+    "sha256": "1aaf59173248aff709b3bfa7c030d239063311c966ae27b860389225a28d6999"
   },
   {
     "source": "ServiceOps/deploy/monitoring/README.md",
@@ -317,7 +317,7 @@
     "source": "ServiceOps/tools/offline/README.md",
     "target": "Offline-Deployment.md",
     "source_sha256": "5f9a636348ef96787968bff39105a33c186975dbd1f9218814bc61bc06141fff",
-    "sha256": "5f9a636348ef96787968bff39105a33c186975dbd1f9218814bc61bc06141fff"
+    "sha256": "41d433a088dbe63e44a561df17e4ca7df15f8bb23ce9178986a5edba75917043"
   },
   {
     "source": "ServiceOps/static/device-artwork/ATTRIBUTION.md",
@@ -333,7 +333,7 @@
   {
     "source": "migration supporting file",
     "target": "Wiki-Maintenance.md",
-    "sha256": "ed7e8deb4bc527d9e15df63c3c374f1d00ad4fce156de0d209732d786473df23"
+    "sha256": "6a227955c1711347462c7510e7dfcd5957855f9f546802c1430383f3be141144"
   },
   {
     "source": "migration supporting file",
@@ -343,7 +343,7 @@
   {
     "source": "migration supporting file",
     "target": "_Sidebar.md",
-    "sha256": "7c67e462b9542bfff70efccc001303b90738360602c49499f5e3e3aa6abdbfc5"
+    "sha256": "a2266d78186d5739465813fbf8b3ef67f912ad2a4761d19febcdbdb62f24faab"
   },
   {
     "source": "migration supporting file",
@@ -373,11 +373,16 @@
   {
     "source": "migration supporting file",
     "target": "tools/generate_operations_manual.py",
-    "sha256": "8b9760205026710a7550c98bfaf21e1cd093b7b347a6d9598a640cc41bd83749"
+    "sha256": "062e1db2448dec9c735473b006b0af74653f8fa67e2a48bcb0c827ee5bb79130"
   },
   {
     "source": "migration supporting file",
     "target": "tools/regenerate_manual.sh",
     "sha256": "ec3b732742275af5298d640832972f47e8e89d426aaad56ad1cddbd51d2119c8"
+  },
+  {
+    "source": "visual documentation guide",
+    "target": "App-Guide.md",
+    "sha256": "3b16eae4e9ed276602b82f981437450b69066a5c14644667e41cae7ceec81000"
   }
 ]

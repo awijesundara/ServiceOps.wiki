@@ -1,21 +1,7 @@
-# Security Policy
+# Security policy
 
-## Supported Versions
+Use the latest stable [ServiceOps release](https://github.com/awijesundara/ServiceOps/releases) and review its security updates. Historical releases are retained as evidence, rather than a promise of ongoing security maintenance.
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+Report suspected vulnerabilities privately to the repository owner, [Anushka Wijesundara](https://github.com/awijesundara). Avoid including credentials, personal data or exploit details in public issues. Include the affected version, impact and reproducible steps through the agreed private channel.
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
-
-## Reporting a Vulnerability
-
-Use this section to tell people how to report a vulnerability.
-
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+[Security and compliance controls](Security-and-Compliance) · [Source repository](https://github.com/awijesundara/ServiceOps)
