@@ -16,4 +16,6 @@ Pages live at the root with readable names. Images and validation evidence retai
 
 Migrated on 2026-10-10 from serviceops-notes, preserving its main-branch Git history, all maintained pages, frozen backlog history, image assets, raw validation evidence, and current uncommitted deployment status updates. Related application guides, the platform PDF, and local documentation-generation tooling are included. Private agent instructions, credentials, environments, caches and editor artifacts are excluded.
 
-The source repository will be deleted only after the published wiki has been independently cloned and its pages, links, assets and history verified. A local Git bundle of the original source repository is retained for recovery. The migration manifest records source and destination checksums.
+The source GitHub repository was deleted on 2026-10-10 after an independent fresh clone verified all 73 migration checksums, 750 links/anchors and 64 public page/asset URLs. Its original main-branch history remains an ancestor of this wiki. ServiceOps README links and the repository documentation homepage now point to the wiki. A local Git bundle of the original source repository is retained for recovery. The migration manifest records source and destination checksums.
+
+The local recovery bundle is `serviceops-notes-retired-20261010.bundle`. Local source files remain available for recovery; their old GitHub remote has been deleted. Private local operating instructions now identify this wiki as the canonical documentation source.
