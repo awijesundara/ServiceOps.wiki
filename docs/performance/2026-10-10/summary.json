@@ -1,0 +1,59 @@
+{
+ "requests": 814,
+ "failed": 253,
+ "error_pct": 31.08,
+ "peak_users": 452.0,
+ "peak_rps": 14.1,
+ "median_ms": 17556.2,
+ "p95_ms": 38089.2,
+ "p99_ms": 40185.6,
+ "status_counts": {
+  "200": 447,
+  "302": 114,
+  "0": 253
+ },
+ "by_action": {
+  "GET / (dashboard)": {
+   "count": 60,
+   "median_ms": 33406.0,
+   "p95_ms": 40396.8
+  },
+  "GET /login": {
+   "count": 139,
+   "median_ms": 9453.1,
+   "p95_ms": 33169.1
+  },
+  "POST /login": {
+   "count": 114,
+   "median_ms": 22040.9,
+   "p95_ms": 38095.1
+  },
+  "static assets (first visit)": {
+   "count": 248,
+   "median_ms": 29675.0,
+   "p95_ms": 37304.1
+  }
+ },
+ "browser": {
+  "page_views": 8,
+  "ok": 8,
+  "failed": 0,
+  "load_median_ms": 1353.8,
+  "load_p95_ms": 2430.7,
+  "lcp_median_ms": 1240.9
+ },
+ "pods": {
+  "serviceops-web": {
+   "cpu_peak_m": 1010.0,
+   "mem_peak_mi": 530.0
+  },
+  "serviceops-worker": {
+   "cpu_peak_m": 19.0,
+   "mem_peak_mi": 136.0
+  },
+  "serviceops-postgresql": {
+   "cpu_peak_m": 130.0,
+   "mem_peak_mi": 179.0
+  }
+ }
+}

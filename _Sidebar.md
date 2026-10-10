@@ -14,6 +14,8 @@
 
 [[Security and compliance|Security-and-Compliance]]
 
+[[Performance and load test|Performance-Load-Test]]
+
 ### Engineering and delivery
 
 [[Engineering reference|Engineering-Reference]]

@@ -10,7 +10,7 @@ Implementation and verification are separate states; an older “Verified” ent
 
 ## Current delivery
 
-Current runtime: local professional-theme acceptance image on the v1.113.21 chart, MicroK8s Helm revision **172**, verified 2026-10-10. [Current evidence](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/evidence/20261010-serviceops-review/web-themes.json). Earlier rollout evidence remains historical.
+Current runtime: release **v1.113.24** (GHCR digest `sha256:d51d83a2d6f5…`), MicroK8s Helm revision **173**, verified 2026-10-10 19:00 JST (rollout, Helm test, /health, /ready, Alembic `20261009_0117`, Cloudflare Access 302). It replaced the professional-theme acceptance image (Helm 172), which is not in this release.
 
 | ID | Priority | Status | Work / acceptance |
 |---|---|---|---|
@@ -21,7 +21,9 @@ Current runtime: local professional-theme acceptance image on the v1.113.21 char
 
 | B-420 | P2 | Implemented; backend, build and component rendering verified | Front/rear server rack view, real U capacity, selected asset highlight, permission-scoped devices and placement warnings. 26 backend tests passed; Helm 171 healthy. Physical-device acceptance pending. |
 
-| B-421 | P2 | Verified locally and deployed: Helm 172 | Professional web theme cards: Classic Light, Executive Navy, Slate, Forest, Dark and Match system. Per-account persistence, keyboard selection, responsive layout and text contrast verified. |
+| B-421 | P2 | Verified locally; acceptance image (Helm 172) replaced by release v1.113.24 at Helm 173 — redeploy after release | Professional web theme cards: Classic Light, Executive Navy, Slate, Forest, Dark and Match system. Per-account persistence, keyboard selection, responsive layout and text contrast verified. |
+| B-422 | P1 | Verified: v1.113.24 deployed, Helm 173 | Task board builds only shown cards (120 → 19 ms at 10,000 tickets); task board, analytics, manager portal and user admin no longer bind unbounded id lists (PostgreSQL 65,535-parameter limit); malformed impact/urgency/assignee return 400 instead of 500; MFA backup codes Argon2id; CodeQL findings resolved (0 open). |
+| B-423 | P1 | Open: capacity below target | Production load test saturated at ~450 concurrent users during sign-in (1 web pod, 1 CPU, 8 slots) and became unready for ~2 minutes. Scale web replicas/CPU, load-tolerant probes, static offload, then re-run. [Results](Performance-Load-Test). |
 
 ## Outstanding work and verification
 
