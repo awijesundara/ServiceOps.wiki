@@ -1,6 +1,15 @@
 # ServiceOps implementation plan
 
-## Current governed release and deployment — 2026-10-10
+## Native ticket information parity — 2026-10-10
+
+B-424 fixes the API omission confirmed for **INC0010559**: its stored CI link now appears in the authenticated ticket response, with a usable rack destination. The versioned detail contract exposes authorized Web UI information: record fields, CIs/services, governance and reviews, SLAs, approvals, tasks, related records, status updates and event history. Ticket lists stay compact; create/update responses retain details. Tenant, role, scope, related-record visibility and CI-class checks remain enforced. No schema migration.
+
+The iOS ticket view adds expandable sections, exact rack navigation, visible retry feedback and server-authorized edit/state controls. Legacy responses still decode. **31 backend regressions**, the simulator build and decoding checks passed. A synthetic SwiftUI [component capture](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/evidence/20261010-serviceops-review/ios-ticket-information-component.png) was visually checked; physical-device and VoiceOver acceptance remain pending.
+
+MicroK8s revision **176** is the current local acceptance deployment, built from governed **v1.113.25** plus this isolated API change. A fresh dump restored successfully (131 tables, 321 tickets); scratch DB and verification credentials were removed. Public authenticated ticket/details/rack calls return 200, anonymous API access returns 401, website Access returns 302, health/readiness and retained Helm test pass, and all three workloads are ready with zero restarts. Schema and PVC identities are preserved. Reviewed backend source published in commit `b869d69`; local regression checks passed (406 tests, plus 13 detail/error tests after the review adjustment). Governed release validation is pending; revision 176 remains a temporary acceptance candidate until the signed GHCR release is verified and deployed. [Evidence](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/evidence/20261010-serviceops-review/ios-ticket-details.json). [Client/API guide](Native-Ticket-Details).
+
+
+## Governed release and prior deployment — 2026-10-10
 
 Professional web themes and the previously accepted mobile rack API are published in **v1.113.25**. Signed source/release commits and tag are GitHub Verified. Governed QA passed: 1,674 application tests, 100 browser checks and two administration regressions; all five RPM build/install targets and their stable checksum assets passed. Independent image provenance verification succeeded.
 

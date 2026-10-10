@@ -52,7 +52,7 @@ Configure users, teams, roles, service settings and integrations. Permission-ass
 
 ![Knowledge base](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/screenshots/knowledge.png)
 
-Reuse documented solutions and maintain client organizations, contacts and supported mailbox workflows. Managers review team workload and service performance. Browser/PWA and the iOS client provide access to supported workflows.
+Reuse documented solutions and maintain client organizations, contacts and supported mailbox workflows. Managers review team workload and service performance. Browser/PWA and the iOS client provide access to supported workflows. Native ticket views expose linked infrastructure and expandable operational evidence; see [Native ticket details](Native-Ticket-Details).
 
 ## 9. Operate and recover
 

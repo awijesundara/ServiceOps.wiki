@@ -1,0 +1,55 @@
+{
+  "date": "2026-10-10",
+  "feature": "Native ticket information parity",
+  "reported_ticket": "INC0010559",
+  "stored_ci_links_before_fix": 1,
+  "backend_regressions": {
+    "passed": 31,
+    "deselected": 363
+  },
+  "ios_simulator_build": "passed",
+  "ios_decoder_regressions": "passed: legacy/rich tickets, CI roles, null fields and fractional rack positions",
+  "component_capture": "Actual SwiftUI component with synthetic test records; not a live signed-in device journey",
+  "live_public_api": {
+    "ticket": "INC0010559",
+    "authenticated_status": 200,
+    "detail_status": 200,
+    "configuration_items": 1,
+    "rack_placements": 1,
+    "rack_status": 200,
+    "sections": [
+      "record",
+      "slas",
+      "related",
+      "approvals",
+      "work_tasks",
+      "history"
+    ],
+    "openapi_status": 200,
+    "unauthenticated_status": 401,
+    "website_access_status": 302,
+    "health": 200,
+    "ready": 200
+  },
+  "deployment": {
+    "helm_revision": 176,
+    "base_release": "v1.113.25",
+    "image": "localhost:32000/serviceops-ticket-parity@sha256:60c24bd0a3a85d347af42cd388015ac167859696f324287f14b87b07474e790b",
+    "helm_test": "Succeeded",
+    "web_and_workers": "ready; zero restarts",
+    "migration_head": "20261009_0117",
+    "backup": "serviceops-backup-ticket-parity-20261010:/backups/serviceops-20261010T122527Z.dump",
+    "restore_test": {
+      "tables": 131,
+      "tickets": 321,
+      "scratch_database_removed": true
+    },
+    "pvc_identities_preserved": true,
+    "recent_error_logs": 0,
+    "temporary_verification_credentials_removed": true
+  },
+  "limitations": [
+    "Local acceptance image, not a new governed release; source and wiki changes are uncommitted.",
+    "Physical-device ticket navigation and VoiceOver journey remain unverified."
+  ]
+}
