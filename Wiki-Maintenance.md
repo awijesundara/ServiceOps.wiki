@@ -21,3 +21,5 @@ The source GitHub repository was deleted on 2026-10-10 after an independent fres
 The local recovery bundle is `serviceops-notes-retired-20261010.bundle`. Local source files remain available for recovery; their old GitHub remote has been deleted. Private local operating instructions now identify this wiki as the canonical documentation source.
 
 Post-migration validation: the complete operations manual rendered successfully in a disposable environment using the retained documentation dependencies, and migrated screenshot URLs resolved to their local assets. The application README-only update passed CodeQL and the complete supply-chain/browser quality gate.
+
+The README migration commit completed the [governed release workflow](https://github.com/awijesundara/ServiceOps/actions/runs/38018175760) successfully, including signed GHCR provenance/SBOM verification and all five RPM build/install targets. Documentation migration is complete; this record does not claim a new runtime deployment.
