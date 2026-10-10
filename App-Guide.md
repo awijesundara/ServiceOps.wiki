@@ -61,3 +61,11 @@ Reuse documented solutions and maintain client organizations, contacts and suppo
 Use verified backups, migration gates and health checks for upgrades. [Deployment and recovery](Deployment-and-Recovery) covers prerequisites and acceptance checks. [Monitoring](Monitoring) and [GitOps deployment](GitOps-Deployment) describe supporting integrations.
 
 [Full operations manual](Operations-Manual) · [API reference](REST-API-Reference) · [Documentation home](Home)
+
+## Choose your workspace theme
+
+Open **Preferences (gear icon) → General → Theme**, select a preview card and choose **Save preferences**. The selection belongs to your account and follows you across devices.
+
+Choose Classic Light, Executive Navy, Slate, Forest or Dark. **Match system** switches automatically with your device. High contrast, reduced motion and font sizing remain separate preferences.
+
+![Executive Navy theme selection, verified in a desktop browser with test data](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/evidence/20261010-serviceops-review/web-theme-navy.png)

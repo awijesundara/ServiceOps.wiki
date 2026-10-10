@@ -1,0 +1,18 @@
+{
+  "verified_at_utc": "2026-10-10T07:21:35.117038+00:00",
+  "ios_project": "/Users/anushka/Developer/ServiceOps_iOS",
+  "application_identifier": "87BH39B63Y.wijesundara.com.ServiceOps",
+  "associated_domain": "webcredentials:serviceops.wijesundara.com",
+  "simulator_signing_enabled": true,
+  "simulator_build": "succeeded",
+  "simulator_install": "succeeded",
+  "server_version": "1.113.21",
+  "helm_revision": 169,
+  "apple_association_http": 200,
+  "helm_test": "Succeeded",
+  "health_http": 200,
+  "ready_http": 200,
+  "backup_restore_verified": true,
+  "backup": "serviceops-backup-passkeys-20261010:/backups/serviceops-20261010T071850Z.dump",
+  "remaining_gap": "Apple association CDN caches the previous Access redirect with max-age 3600; end-to-end passkey creation has not been verified."
+}

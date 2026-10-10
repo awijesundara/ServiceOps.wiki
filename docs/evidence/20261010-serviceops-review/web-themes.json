@@ -1,0 +1,51 @@
+{
+  "date": "2026-10-10",
+  "themes": [
+    "Classic Light",
+    "Executive Navy",
+    "Slate",
+    "Forest",
+    "Dark",
+    "Match system"
+  ],
+  "functional_and_browser_tests": {
+    "passed": 8,
+    "desktop_width": 1440,
+    "mobile_width": 390,
+    "checks": [
+      "keyboard selection",
+      "save confirmation",
+      "reload persistence",
+      "account isolation",
+      "system light/dark switching",
+      "no horizontal page overflow",
+      "no browser errors"
+    ]
+  },
+  "additional_contrast_run": {
+    "passed": 5,
+    "selection_description_contrast_minimum": 4.5
+  },
+  "schema_change": false,
+  "deployment": {
+    "helm_revision": 172,
+    "status": "deployed",
+    "image": "localhost:32000/serviceops-web-themes@sha256:49b21073e21e6f64d1629c3fa4a44db0f223479046f5cb0d81b99dc1f2869462",
+    "base": "previously accepted rack image",
+    "scope": "Only theme model/template/CSS files overlaid; unrelated checkout changes excluded",
+    "backup": "/backups/serviceops-20261010T094122Z.dump",
+    "restore_verified_tables": 131,
+    "restore_verified_tickets": 21,
+    "migration_head": "20261009_0117",
+    "health": 200,
+    "readiness": 200,
+    "helm_test": "Succeeded",
+    "public_access": 302,
+    "web_workers": "ready; zero restarts",
+    "pvcs": "Original PostgreSQL/uploads/backups identities preserved; Bound",
+    "recent_logs": "No web or worker error/traceback lines",
+    "metadata_reconciliation": "Smoke test started before upgrade status persisted and saved stale pending state. Release status and migration hook metadata reconciled with successful upgrade output and completed Job; passing test retained."
+  },
+  "verification_gap": "Authenticated public Cloudflare browser journey was not repeated; complete theme flows ran against a disposable local fixture.",
+  "publication": "Local changes and acceptance image only; no GitHub publication."
+}

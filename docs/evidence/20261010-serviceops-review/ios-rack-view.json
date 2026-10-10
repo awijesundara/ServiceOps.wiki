@@ -1,0 +1,38 @@
+{
+  "date": "2026-10-10",
+  "feature": "iOS server rack view",
+  "navigation": "More > Servers and assets > server > View rack",
+  "backend_tests": {
+    "passed": 26,
+    "deselected": 348
+  },
+  "ios_build": "passed",
+  "layout_checks": "passed: fractional positions, boundaries, missing values and overlap",
+  "component_render": "passed with synthetic test placements; not a live iOS screenshot",
+  "live_api": {
+    "authenticated_status": 200,
+    "readable_devices": 4,
+    "unauthenticated_status": 401,
+    "tenant_and_class_regressions": "passed"
+  },
+  "deployment": {
+    "helm_revision": 171,
+    "image": "localhost:32000/serviceops-ios-racks@sha256:4cf3e98fb6120d048ae5733b28ce9c73c353d3c7c0694d671712aac730c8120d",
+    "helm_test": "passed",
+    "health": 200,
+    "readiness": 200,
+    "website_access": 302,
+    "web_and_workers": "ready; zero restarts",
+    "persistent_volumes": "Bound and preserved",
+    "migration_head": "20261009_0117",
+    "backup": "/backups/serviceops-20261010T091801Z.dump",
+    "restore_test": {
+      "tables": 131,
+      "tickets": 21
+    }
+  },
+  "limitations": [
+    "Physical-device navigation and accessibility acceptance remain pending.",
+    "Local acceptance image; no new governed release or GitHub publication."
+  ]
+}

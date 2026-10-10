@@ -10,13 +10,18 @@ Implementation and verification are separate states; an older “Verified” ent
 
 ## Current delivery
 
-Current runtime: **v1.113.21**, MicroK8s Helm revision **168**, verified 2026-10-10. [Deployment evidence](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/evidence/20261010-serviceops-review/microk8s-v1.113.21.json). B-416/B-417 retain their original functional acceptance evidence from v1.113.13; the latest rollout confirms runtime health and does not replace authenticated UI acceptance.
+Current runtime: local professional-theme acceptance image on the v1.113.21 chart, MicroK8s Helm revision **172**, verified 2026-10-10. [Current evidence](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/evidence/20261010-serviceops-review/web-themes.json). Earlier rollout evidence remains historical.
 
 | ID | Priority | Status | Work / acceptance |
 |---|---|---|---|
 | B-416 | P1 | Verified: v1.113.13 deployed, Helm 167 | Preserve supplier/owner/CI selections outside picker limits; filter contracts before the display limit; retry notices when no recipient exists. |
 | B-417 | P2 | Verified: v1.113.13 deployed, Helm 167 | CCB/executive assigned-user lists and searchable Add user dropdowns; per-user removal; validated same-page returns; open group retention and visible save confirmation. |
 | B-418 | P2 | Complete | Consolidate this register and implementation plan, retain historical evidence, remove verified disposable artifacts, and record the administration UI convention. |
+| B-419 | P2 | Implemented; backend acceptance and iOS build passed | Grouped mobile workspace; asset location/rack/hardware/ownership/lifecycle details; ServiceOps connection information. 25 backend tests passed. Visual/device acceptance remains pending. |
+
+| B-420 | P2 | Implemented; backend, build and component rendering verified | Front/rear server rack view, real U capacity, selected asset highlight, permission-scoped devices and placement warnings. 26 backend tests passed; Helm 171 healthy. Physical-device acceptance pending. |
+
+| B-421 | P2 | Verified locally and deployed: Helm 172 | Professional web theme cards: Classic Light, Executive Navy, Slate, Forest, Dark and Match system. Per-account persistence, keyboard selection, responsive layout and text contrast verified. |
 
 ## Outstanding work and verification
 

@@ -269,13 +269,13 @@
     "source": "docs/BACKLOG.md",
     "target": "Backlog.md",
     "source_sha256": "6b46022c33991bf3589d3013bfafa05753c36fe4cdca59c83c02ed18a9c8a34f",
-    "sha256": "a5ae10e1790b5d2868d68459ec3d561c0cd290fd120e912af1a7d938f654192e"
+    "sha256": "b563a86b0fea4e772d1c627b067d1a8e93d82b2b1001fe11052f36be108dab6d"
   },
   {
     "source": "docs/IMPLEMENTATION_PLAN.md",
     "target": "Implementation-Plan.md",
     "source_sha256": "4e6eac6d71fc079cfacf7716f2f930771e9032a1c8067d38c673ddd3004ced7c",
-    "sha256": "19b3d7e846bfa7372c43bee9f6521a7825d10289ac0130500a32597269d882af"
+    "sha256": "8901e189f47987c3997a6f82f7c462ceea9c1b4e9b0e52ee38696a181447c631"
   },
   {
     "source": "docs/BACKLOG_HISTORY_20261009.md",
@@ -383,6 +383,6 @@
   {
     "source": "visual documentation guide",
     "target": "App-Guide.md",
-    "sha256": "3b16eae4e9ed276602b82f981437450b69066a5c14644667e41cae7ceec81000"
+    "sha256": "93ca7b3e74e4cb3c8287f89f915b36fc8ba529b6b9b39fd61eb4d5e843c59e6d"
   }
 ]

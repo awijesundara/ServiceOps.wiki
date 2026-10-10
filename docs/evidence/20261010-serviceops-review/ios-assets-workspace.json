@@ -1,0 +1,21 @@
+{
+  "verified_at_utc": "2026-10-10T08:11:20.205878+00:00",
+  "scope": "iOS grouped workspace, rich CMDB and connection information",
+  "backend_tests_passed": 25,
+  "ios_build": "Succeeded",
+  "swift_model_compatibility": "legacy and enriched responses decoded",
+  "live_authenticated_cmdb_assets": 100,
+  "acceptance_session_revoked": true,
+  "helm_revision": 170,
+  "image": "localhost:32000/serviceops-ios-assets@sha256:44a108389b7cdee51f2a4ffa9c650feaed8e7507a1e0fbe588ea274415357b03",
+  "release_status": "local acceptance image; no new governed GitHub release",
+  "backup": "serviceops-backup-ios-assets-20261010:/backups/serviceops-20261010T080323Z.dump",
+  "backup_restore_verified": true,
+  "health_http": 200,
+  "ready_http": 200,
+  "helm_test": "Succeeded",
+  "public_site_http": 302,
+  "unauthenticated_cmdb_http": 401,
+  "pvcs_preserved": true,
+  "verification_gap": "Final visual/accessibility inspection not completed after simulator shutdown; physical-device journeys not verified."
+}
