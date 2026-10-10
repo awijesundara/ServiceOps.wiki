@@ -373,7 +373,7 @@
   {
     "source": "migration supporting file",
     "target": "tools/generate_operations_manual.py",
-    "sha256": "4dbb63225cf6e3d102b155d5a627818d5874168929e6d79f305ed9b4c5aeab33"
+    "sha256": "8b9760205026710a7550c98bfaf21e1cd093b7b347a6d9598a640cc41bd83749"
   },
   {
     "source": "migration supporting file",

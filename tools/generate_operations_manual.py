@@ -3,6 +3,7 @@ import os
 import re
 from html import escape
 from pathlib import Path
+from urllib.parse import unquote
 
 from PIL import Image as PILImage
 from reportlab.lib import colors
@@ -95,7 +96,9 @@ def image_flowable(alt_text, rel_path):
     height varies a lot page to page; both width and a max height are capped
     so a very tall capture (e.g. a long admin list) still fits on one page
     instead of overflowing or being sliced awkwardly across a page break."""
-    path = ROOT / "docs" / rel_path
+    wiki_assets = "https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/"
+    path = (ROOT / unquote(rel_path[len(wiki_assets):])
+            if rel_path.startswith(wiki_assets) else ROOT / "docs" / rel_path)
     if not path.exists():
         return None
     with PILImage.open(path) as img:
