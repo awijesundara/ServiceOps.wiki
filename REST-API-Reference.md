@@ -684,3 +684,24 @@ routes reject non-mobile API clients and are not shared API-key automation
 contracts. Do not automate browser forms
 as a substitute. Those resources will require explicit versioned contracts,
 scopes, projections, idempotency, and compatibility tests.
+
+## Mobile list pagination
+
+`GET /api/v1/mobile/approvals`, `/mobile/knowledge`, `/mobile/cmdb` and
+`/mobile/notifications` retain the existing `data` array and add `meta`:
+
+```json
+{"limit": 100, "returned": 100, "has_more": true, "next_cursor": "opaque-signed-cursor"}
+```
+
+Pass `limit` (1–100, default 100) and then `cursor=meta.next_cursor` to fetch
+subsequent pages. Keep the same endpoint, signed-in user and `q` search.
+Invalid or reused cursors return 400. Every page reapplies tenant and record
+permissions. Knowledge sorts by newest creation time and ID, assets by name
+and ID, and notifications by newest creation time and ID. Requested direct
+and delegated approvals precede completed/future-stage votes; each group
+sorts by descending ID. Refresh from the first page after decisions or edits
+that change ordering. Older clients can continue decoding the `data` array;
+clients must follow the cursor to display more than the first 100 rows.
+
+Implementation and acceptance status: [Review remediation](Review-Remediation).

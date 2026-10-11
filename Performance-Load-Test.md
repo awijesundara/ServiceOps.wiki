@@ -1,5 +1,7 @@
 # Performance and load test
 
+The 2026-10-11 [review remediation](Review-Remediation) implements web scaling, protected static offload and load-tolerant probes. The final isolated run reached 1,000 users and held for ten minutes, but failed the performance target (63.07% page failures, p95 60.01 s); both replicas stayed ready with zero restarts. Production was not upgraded. The measurements below describe the earlier single-replica deployment.
+
 **Run:** 2026-10-10 18:59–19:01 JST against production (`operations` namespace, MicroK8s) running **v1.113.24**, Helm revision 173, image `ghcr.io/awijesundara/serviceops-server@sha256:d51d83a2d6f5…`.
 
 **Result in one line:** with the current production footprint (one web pod, 1 CPU, 8 request slots) ServiceOps saturated at about **450 concurrent users during sign-in**, well short of the 1,000-user target. The test was stopped after 1.6 minutes because production stopped serving requests.

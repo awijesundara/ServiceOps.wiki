@@ -1,0 +1,13 @@
+{
+  "image": "localhost:32000/serviceops-review@sha256:f1709329e273dac209b4ae7fb1e5e98584139682219d866a2bb2dc031f2beed6",
+  "users": 1000,
+  "ramp_minutes": 3,
+  "hold_minutes": 10,
+  "passed": false,
+  "page_failure_rate": 0.6306705778020328,
+  "page_p95_ms": 60005.5769382,
+  "health_samples": 55,
+  "all_web_samples_ready": true,
+  "max_web_restarts": 0,
+  "production_deployed": false
+}

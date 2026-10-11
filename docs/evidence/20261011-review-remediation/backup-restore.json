@@ -1,0 +1,7 @@
+{
+  "reference": "serviceops-review-final-backup:/backups/serviceops-review-final-20261011.dump",
+  "public_tables": 131,
+  "tickets": 322,
+  "alembic_head": "20261011_0119",
+  "sha256": "b7cecdb78ed7a8143de3b0292e507fcc31059e6582099d4d18e93b0afcc9298f"
+}

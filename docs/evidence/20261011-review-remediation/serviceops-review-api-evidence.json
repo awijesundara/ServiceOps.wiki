@@ -1,0 +1,21 @@
+{
+  "knowledge": {
+    "returned": 106,
+    "pages": 3,
+    "unique": true
+  },
+  "cmdb": {
+    "returned": 106,
+    "pages": 3,
+    "unique": true
+  },
+  "approvals": {
+    "returned": 106,
+    "pages": 3,
+    "unique": true
+  },
+  "static_offload": {
+    "traversal_and_listing_denied": true,
+    "cache_headers_verified": true
+  }
+}
