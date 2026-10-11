@@ -1,0 +1,105 @@
+{
+  "verified_at_utc": "2026-10-11T00:15:13.759300+00:00",
+  "source_commit": "667ae7a9d08f93328e5c7f232e4cf1703e079c7d",
+  "local_checks": {
+    "full_suite_passed": 1705,
+    "full_suite_skipped": 141,
+    "theme_browser_checks_passed": 10,
+    "localization_existing_theme_checks_passed": 43,
+    "lint": "passed",
+    "generated_dark_stylesheet": "passed",
+    "wiki_links": 810
+  },
+  "hosted_runs": {
+    "source_quality_gate": 38096218881,
+    "codeql": 38096218863,
+    "governed_release": 38096532513,
+    "conclusion": "success"
+  },
+  "artifacts": {
+    "tag": "v1.113.30",
+    "release_commit": "1446a3ff141f5934e952809fa74e77415f2c3866",
+    "image": "ghcr.io/awijesundara/serviceops-server",
+    "digest": "sha256:f0e28a090b89e9ae1f1d6a94ec069ff94a137773021ec1b1cf861f802a0d78aa",
+    "signature_verified": true,
+    "image_provenance_verified": true,
+    "rpm_artifacts": [
+      {
+        "file": "serviceops-1.113.30-1.el10.noarch.rpm",
+        "sha256": "58439b36afb661c60b873f708c87e0be6ca8cb4c74010f3ac51591f1adf86410",
+        "checksum_verified": true,
+        "provenance_verified": true
+      },
+      {
+        "file": "serviceops-1.113.30-1.el8.noarch.rpm",
+        "sha256": "06be95d7f39120e1bfb1908bb2c8d484f87aad739d566673ac062ae0920dbed4",
+        "checksum_verified": true,
+        "provenance_verified": true
+      },
+      {
+        "file": "serviceops-1.113.30-1.el9.noarch.rpm",
+        "sha256": "58df7195573d3e36c7bb46e60637340a69936bcebbd540c13e05cb0038db3ee0",
+        "checksum_verified": true,
+        "provenance_verified": true
+      },
+      {
+        "file": "serviceops-1.113.30-1.fc43.noarch.rpm",
+        "sha256": "42aa123d5467f9c3dec7b04298006b5ad09ec6b3b1d20acc68275cbcd5aa5c27",
+        "checksum_verified": true,
+        "provenance_verified": true
+      },
+      {
+        "file": "serviceops-1.113.30-1.fc44.noarch.rpm",
+        "sha256": "e17ab8707b304f99fab177a7e36e4abcccb5bfd4718cb47c6d63b6c79d78371a",
+        "checksum_verified": true,
+        "provenance_verified": true
+      }
+    ]
+  },
+  "runtime": {
+    "version": "1.113.30",
+    "digest": "sha256:f0e28a090b89e9ae1f1d6a94ec069ff94a137773021ec1b1cf861f802a0d78aa",
+    "helm_revision": 179,
+    "health_version": "1.113.30",
+    "readiness_http": 200,
+    "pods": [
+      {
+        "name": "serviceops-696955fbd4-pbj8x",
+        "ready": true,
+        "restarts": 0
+      },
+      {
+        "name": "serviceops-ai-worker-7999d4b48-24w9w",
+        "ready": true,
+        "restarts": 0
+      },
+      {
+        "name": "serviceops-worker-75c7b99f9-wf6v9",
+        "ready": true,
+        "restarts": 0
+      }
+    ],
+    "storage_preserved": true,
+    "public_api_http": 200,
+    "public_api_contract_version": "1.0.0",
+    "website_access_http": 302,
+    "served_preview_script_sha256": "84a2e6ad1c1cb038a441edeac6eb73ad1fdedbd24f95186ffc4a81556d7b951b"
+  },
+  "database": {
+    "migration_head": "20261011_0118",
+    "tickets": 322,
+    "public_tables": 131,
+    "schema_changes": false
+  },
+  "backup": {
+    "job": "serviceops-interface-backup-20261011",
+    "path": "/backups/serviceops-20261010T234031Z.dump",
+    "restore_test_job": "serviceops-interface-restore-20261011",
+    "restore_test_passed": true
+  },
+  "recent_runtime_logs": "no error, critical or traceback entries",
+  "release_retention": "Historical releases and tags retained; destructive cleanup was not explicitly authorized.",
+  "remaining_validation": [
+    "Physical-device Safari acceptance and full accessibility certification are not established by these Chromium checks."
+  ]
+}

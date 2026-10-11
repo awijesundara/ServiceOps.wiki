@@ -68,7 +68,7 @@ Open **Preferences (gear icon) → General → Theme** and select a card to prev
 
 Choose Classic Light, Executive Navy, Slate, Forest, Ocean, Indigo, Sandstone, Dark, Graphite or Midnight. **Match system** switches automatically with your device. High contrast, reduced motion and font sizing remain separate preferences. See the [theme and interface review](Theme-and-Interface-Review).
 
-![Executive Navy theme selection, verified in a desktop browser with test data](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/evidence/20261010-serviceops-review/web-theme-navy.png)
+![Live Midnight theme preview, verified in a desktop browser with an isolated test account](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/evidence/20261011-interface-review/midnight-preview-desktop.png)
 
 ### Attachment deletion
 
