@@ -98,7 +98,13 @@
     "restore_test_passed": true
   },
   "recent_runtime_logs": "no error, critical or traceback entries",
-  "release_retention": "Historical releases and tags retained; destructive cleanup was not explicitly authorized.",
+  "release_retention": {
+    "retained": "v1.113.30",
+    "removed_release_count": 17,
+    "removed_tag_count": 38,
+    "ghcr_versions_preserved": true,
+    "explicit_user_approval": true
+  },
   "remaining_validation": [
     "Physical-device Safari acceptance and full accessibility certification are not established by these Chromium checks."
   ]
