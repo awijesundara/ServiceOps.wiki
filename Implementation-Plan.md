@@ -1,5 +1,13 @@
 # ServiceOps implementation plan
 
+## Whole-application review — 2026-10-12
+
+B-434 re-reviewed the application and cross-checked every wiki page against the source and the running deployment. Second-factor sign-in now locks accounts on repeated wrong codes and refuses replayed codes; unknown usernames take as long as real ones; signed-in responses are not stored; the OpenAPI document lists every `/api/v1` route and a test keeps it complete. **v1.113.35** is deployed at Helm revision **183**, migration `20261012_0121`, after a restore-tested backup and provenance verification. Remaining operational items are listed in the backlog entry.
+
+## CI owning team and rack location fixes — 2026-10-12
+
+B-433 limits the **CI owning team** field to the main CI pickers, hides a stale rack location bar while a different CI is picked, and labels the Affected CIs relationship select. **v1.113.34**, Helm revision **182**.
+
 ## Review remediation — 2026-10-11
 
 B-430 implements the four review corrections. API/chart regressions, 59 isolated browser checks, real PostgreSQL pagination checks and the final image scan pass; a fresh backup restored 131 tables and 322 tickets at head `20261011_0119`. Private process/schema probes and asynchronous audit/session DNS remove request-queue and DNS availability bottlenecks. The final 1,000-user run failed the performance gate (63.07% page failures; p95 60.01 s), while replicas stayed ready without restarting. The repeated suite passed 1,728 tests with one timing-sensitive failure; its entire text-security file passed 18 tests when repeated in isolation. Further throughput work remains. Production remains at Helm revision 180: automatic approval review rejected selecting a temporary local-registry image, citing the governed release requirement. No source publication or governed release is claimed. [Scope and evidence](Review-Remediation).

@@ -58,6 +58,7 @@ Use the [documentation index](Home) to navigate the six maintained documents. Up
 [Account and emergency recovery](#section-deployment--account-and-emergency-recovery)
 
 **Secure and scale**
+[Configuration reference](#section-deployment--configuration-reference) ·
 [Security checklist](#section-deployment--security-checklist) ·
 [Scaling](#section-deployment--scaling)
 
@@ -999,6 +1000,270 @@ Never commit the `.p8` file, provisioning profiles, certificates, or populated
 environment/xcconfig files. Validate on a signed physical iPhone: sign in,
 allow notifications, create a notification for that user, confirm delivery and
 inbox state, then sign out and confirm the installation is unregistered.
+
+<a id="section-deployment--configuration-reference"></a>
+### Configuration reference
+
+Generated from the source on 2026-10-12 (v1.113.35). Two kinds of configuration exist:
+
+1. **Process environment.** Read once at start-up from the container or service environment. Values marked *secret* can instead be supplied as a file: set `NAME_FILE` to the path of a mounted file and leave `NAME` unset (Kubernetes Secrets, Docker secrets).
+2. **Administration settings.** Saved in the database from **Administration → Settings**. Any setting key may also be given as an environment variable; it is used as the default until someone saves the setting.
+
+#### Process environment
+
+| Variable | Default | Purpose |
+|---|---|---|
+| **Core and secrets** | | |
+| `SECRET_KEY` | required (*secret*) | Signs sessions, CSRF tokens, password-reset links and mobile cursors. Never rotate it without planning (see `API_TOKEN_PEPPER`). |
+| `SETTINGS_ENCRYPTION_KEY` | required in production (*secret*) | Fernet key that encrypts secrets saved in Administration, MFA secrets and stored integration credentials. Losing it makes them unreadable. |
+| `API_TOKEN_PEPPER` | falls back to `SECRET_KEY` (*secret*) | HMAC key for stored API, mobile and monitoring token hashes. Set it before issuing tokens; changing it later invalidates every existing token. A warning is logged while it is unset. |
+| `AUDIT_INTEGRITY_KEY` | falls back to `SETTINGS_ENCRYPTION_KEY`, then `SECRET_KEY` (*secret*) | Key for the tamper-evident audit chain. |
+| `ADMIN_PASSWORD` | required on first start (*secret*) | Password for the bootstrap administrator created on an empty database. |
+| `DATABASE_URL` | `sqlite:///serviceops.db` | SQLAlchemy URL. PostgreSQL (`postgresql+psycopg://…`) is the production database. |
+| `DB_POOL_SIZE` / `DB_POOL_MAX_OVERFLOW` / `DB_POOL_RECYCLE_SECONDS` | `10` / `10` / `1800` | Connection pool per process. |
+| `AUTO_MIGRATE` | `true` | Apply database migrations at start-up. Kubernetes sets `false` and runs the migration Job instead. |
+| `DEFAULT_TENANT_NAME` / `DEFAULT_TENANT_SLUG` | `Default organisation` / `default` | The tenant created on an empty database. |
+| `DEPLOYMENT_MODE` | `unknown` | Shown in System Health (`kubernetes`, `compose`, …). |
+| `REPLICA_COUNT` | — | Shown in System Health only. |
+| `FEATURE_FLAGS` | `{}` | JSON object of feature flags. |
+| `LOG_LEVEL` / `LOG_DIR` | `INFO` / — | Log level; directory for file logs and crash reports. |
+| `SLOW_REQUEST_REPORT_SECONDS` | `30` | Requests running longer than this are reported with a stack trace; `0` disables the watchdog. |
+| **Web server and proxy** | | |
+| `GUNICORN_WORKERS` / `GUNICORN_THREADS` | `2` / `4` | Worker processes and threads per process. |
+| `GUNICORN_TIMEOUT` / `GUNICORN_GRACEFUL_TIMEOUT` / `GUNICORN_KEEPALIVE` | `60` / `30` / `5` | Seconds. |
+| `GUNICORN_MAX_REQUESTS` / `GUNICORN_MAX_REQUESTS_JITTER` | `1000` / `100` | Recycle a worker after this many requests. |
+| `GUNICORN_HEALTH_PORT` | — | Separate private port for health probes, so probes never queue behind user requests. |
+| `GUNICORN_LOG_LEVEL` | `info` | |
+| `PUBLIC_BASE_URL` | — | The public origin (`https://servicedesk.example.com`). Password-reset, SSO-callback and notification links are built from it rather than from request headers. Set it on every pod, including workers. |
+| `TRUST_PROXY_HEADERS` | `false` | Trust forwarding headers from a reverse proxy. |
+| `TRUSTED_PROXY_CIDRS` | — | Extra proxy networks (comma separated) besides private ranges. |
+| `TRUST_CLOUDFLARE_PROXY` | `true` | Treat Cloudflare's published edge ranges as proxies. |
+| `CLIENT_IP_HEADER` | — | A header a trusted proxy sets to the client address (for example `CF-Connecting-IP`). |
+| `PROXY_FIX_X_PROTO` / `PROXY_FIX_X_HOST` / `PROXY_FIX_X_PREFIX` | `1` / `1` / `0` | Hops trusted for scheme, host and path prefix. |
+| `SESSION_COOKIE_SECURE` | `true` | Secure session cookie. `false` also needs `ALLOW_INSECURE_SESSION_COOKIES=true` (development only). |
+| `SESSION_LIFETIME_MINUTES` | `480` | Session length. |
+| `CSRF_ENABLED` | `true` | Never disable in production. |
+| `UPLOAD_FOLDER` | `instance/uploads` | Attachment storage when object storage is not used. |
+| `DEV_SERVER_HOST` / `FLASK_DEBUG` | `127.0.0.1` / — | Local development server only. |
+| **Sign-in** | | |
+| `LOCAL_AUTH_ENABLED` | `true` | Allow username and password accounts. |
+| `LDAP_ENABLED`, `LDAP_PORT` (`636` with LDAPS, else `389`), `LDAP_TIMEOUT` (`8`), `LDAP_CA_CERT` | — | Directory sign-in; the remaining LDAP options are Administration settings. |
+| `KEYCLOAK_ENABLED`, `KEYCLOAK_REQUIRED_ACR` | — | OIDC sign-in; `KEYCLOAK_REQUIRED_ACR` rejects tokens without that authentication context. |
+| `CLOUDFLARE_ACCESS_TEAM_DOMAIN` / `CLOUDFLARE_ACCESS_AUD` | — | Accept a verified Cloudflare Access assertion as a sign-in shortcut for an existing user. Both must be set. |
+| `WEBAUTHN_RP_ID` / `WEBAUTHN_ORIGIN` / `WEBAUTHN_RP_NAME` | — / — / `ServiceOps` | Passkeys for the mobile app. |
+| `APPLE_PASSKEY_APP_ID` | — | Publishes `/.well-known/apple-app-site-association`. |
+| **Storage** | | |
+| `STORAGE_MODE` | `postgres` | `ipfs` selects the optional IPFS-backed mode (see *Full IPFS storage mode*). |
+| `OBJECT_STORAGE_ENDPOINT` / `_BUCKET` / `_REGION` (`us-east-1`) / `_ACCESS_KEY` / `_SECRET_KEY` | — | S3-compatible attachment and recovery storage. |
+| `IPFS_PROVIDER` (`kubo`), `IPFS_API_URL`, `PINATA_JWT`, `PINATA_GATEWAY_URL` | — | IPFS mode only. |
+| `BACKUP_RPO_HOURS` | `24` | Age after which System Health reports the recovery set as stale. |
+| **Monitoring and integrations** | | |
+| `METRICS_ENABLED` | `true` | Serve Prometheus metrics at `/metrics`. |
+| `METRICS_TOKEN` | — | When set, `/metrics` requires `Authorization: Bearer <token>`. Leave it empty only when the path is not reachable from untrusted networks. |
+| `REQUEST_METRIC_FLUSH_SECONDS` | `5` | How often each process writes its request counters. |
+| `WEBHOOK_INTERNAL_HOSTS` | — | In-cluster webhook receivers allowed despite the private-address guard (comma separated host names). |
+| `AI_PROVIDER_TIMEOUT_SECONDS` / `AI_HOSTED_STALL_SECONDS` | `60` / `30` | AI request timeout; stall limit for hosted streaming. |
+| `AI_SELF_HOSTED_ENDPOINTS` | — | Self-hosted model servers that count as private (comma separated URLs or `http://host:*`). |
+| **Installer** | | |
+| `INSTALLER_SECRET` / `INSTALLER_ALLOWED_HOSTS` / `INSTALLER_STATE_DIR` | random / — / `/config` | Web Installation Center only. |
+
+Variables set internally (`SERVICEOPS_SERVING`, `POD_NAMESPACE`) and test-only variables are not listed.
+
+#### Administration settings
+
+Every key below is edited in **Administration → Settings** and may be pre-set as an environment variable.
+
+**Organization.** Company identity and logo, support contact, and instance-wide naming.
+
+| Key | Setting | Default |
+|---|---|---|
+| `INSTANCE_NAME` | Instance name | `ServiceOps` |
+| `COMPANY_NAME` | Company name | `Your Company` |
+| `SUPPORT_EMAIL` | Support email | — |
+
+**Appearance.** Brand colors and the default screen density for new users.
+
+| Key | Setting | Default |
+|---|---|---|
+| `BRAND_TEAL` | Primary brand color | `#003e4c` |
+| `BRAND_AMBER` | Accent brand color | `#f9aa3c` |
+| `DEFAULT_DENSITY` | Default density | `comfortable` |
+
+**Sign-in and directory.** Local login, AD/LDAP, Keycloak, directory attributes, and synchronization.
+
+| Key | Setting | Default |
+|---|---|---|
+| `LOCAL_AUTH_ENABLED` | Enable local authentication | `true` |
+| `LDAP_ENABLED` | Enable AD/LDAP | `false` |
+| `LDAP_SERVER_URI` | LDAP server URI (list several, space separated, for failover) | — |
+| `LDAP_BIND_DN` | LDAP bind DN | — |
+| `LDAP_BIND_PASSWORD` | LDAP bind password | secret |
+| `LDAP_BASE_DN` | LDAP base DN | — |
+| `LDAP_USER_FILTER` | LDAP user filter | `(&(objectClass=user)(sAMAccountName={username}))` |
+| `LDAP_START_TLS` | Use LDAP StartTLS | `true` |
+| `LDAP_VALIDATE_CERT` | Validate LDAP certificate | `true` |
+| `LDAP_ROLE_MAPPINGS` | LDAP group role mappings | `{}` |
+| `LDAP_ROLE_MAPPINGS_DEFAULT` | Access level for directory users in no mapped group | `requester` |
+| `LDAP_REQUIRE_ACCESS_GROUP` | Allow sign-in only for members of a mapped access group | `false` |
+| `LDAP_NESTED_GROUPS` | Follow nested AD groups (member of a group inside a mapped group) | `false` |
+| `LDAP_GROUP_BASE_DN` | LDAP group search base DN (blank uses the base DN) | — |
+| `LDAP_GROUP_SEARCH_FILTER` | LDAP group search filter for directories without memberOf, e.g. (/(member={dn})(memberUid={username})) | — |
+| `LDAP_ATTR_MAP` | LDAP directory attribute map | `{"title": "title", "department": "department", "division": "division", "employee_id": "employeeID", "employee_type": "employeeType", "manager": "manager", "email": "mail", "display_name": "displayName", "username": "sAMAccountName", "business_phone": "telephoneNumber", "mobile_phone": "mobile", "location": "physicalDeliveryOfficeName", "team_name": "teamName", "user_principal_name": "userPrincipalName", "website": "wWWHomePage", "unix_username": "uid", "nis_domain": "msSFU30NisDomain", "last_bad_password_at": "badPasswordTime", "last_logoff_at": "lastLogoff", "lockout_at": "lockoutTime", "sam_account_type": "sAMAccountType", "given_name": "givenName", "surname": "sn", "common_name": "cn", "directory_created_at": "whenCreated", "directory_changed_at": "whenChanged", "last_logon_at": "lastLogonTimestamp", "password_last_set_at": "pwdLastSet", "account_expires_at": "accountExpires", "account_control": "userAccountControl", "bad_password_count": "badPwdCount", "logon_count": "logonCount", "primary_group_id": "primaryGroupID", "object_guid": "objectGUID", "uid_number": "uidNumber", "gid_number": "gidNumber", "unix_home_directory": "unixHomeDirectory", "login_shell": "loginShell", "country_code": "countryCode"}` |
+| `LDAP_AUTO_CREATE_TEAMS` | Create teams from the mapped LDAP team attribute | `false` |
+| `LDAP_SYNC_ACCOUNT_STATUS` | Deactivate ServiceOps sessions when LDAP disables an account | `true` |
+| `CLIENT_HOSTNAME_LOOKUP` | Record verified reverse-DNS hostnames of client devices in sessions and logs | `true` |
+| `KEYCLOAK_ATTR_MAP` | Keycloak/OIDC directory attribute map | `{"title": "title", "department": "department", "division": "division", "employee_id": "employee_id", "employee_type": "employee_type", "business_phone": "phone_number", "mobile_phone": "mobile_number", "location": "location"}` |
+| `LDAP_SYNC_ENABLED` | Enable scheduled LDAP directory sync | `false` |
+| `LDAP_SYNC_INTERVAL_MINUTES` | LDAP reconciliation interval (minutes) | `60` |
+| `LDAP_SYNC_PAGE_SIZE` | LDAP reconciliation page size | `100` |
+| `LDAP_SYNC_MAX_ENTRIES` | LDAP reconciliation safety ceiling | `5000` |
+| `KEYCLOAK_ENABLED` | Enable Keycloak | `false` |
+| `KEYCLOAK_DISCOVERY_URL` | Keycloak discovery URL | — |
+| `KEYCLOAK_CLIENT_ID` | Keycloak client ID | — |
+| `KEYCLOAK_CLIENT_SECRET` | Keycloak client secret | secret |
+| `KEYCLOAK_ROLE_MAPPINGS` | Keycloak realm-role mappings | `{}` |
+
+**Security and limits.** Sessions, passwords, MFA, rate limits, uploads, malware scanning, and audit streaming.
+
+| Key | Setting | Default |
+|---|---|---|
+| `SYSLOG_ENABLED` | Forward application logs to syslog | `false` |
+| `SYSLOG_HOST` | Syslog server | — |
+| `SYSLOG_PORT` | Syslog port | `514` |
+| `SYSLOG_TRANSPORT` | Syslog transport | `udp` |
+| `SYSLOG_LEVEL` | Forward logs at or above | `WARNING` |
+| `ENABLE_HSTS` | Enable HSTS | `false` |
+| `SESSION_HOURS` | Session lifetime in hours | `8` |
+| `PASSWORD_MIN_LENGTH` | Minimum local password length | `14` |
+| `MAX_UPLOAD_MB` | Maximum upload size (MB) | `20` |
+| `AUDIT_STREAM_ENABLED` | Stream audit events to SIEM | `false` |
+| `LOGIN_MAX_ATTEMPTS` | Failed logins before lockout | `5` |
+| `LOGIN_LOCKOUT_MINUTES` | Lockout duration in minutes | `15` |
+| `API_RATE_LIMIT_PER_MINUTE` | REST API requests per minute (per client) | `120` |
+| `LOGIN_RATE_LIMIT_PER_IP_PER_MINUTE` | Login attempts per minute (per source IP) | `20` |
+| `LOGIN_RATE_LIMIT_PER_ACCOUNT_PER_MINUTE` | Login attempts per minute (per account) | `10` |
+| `REQUIRE_MFA_FOR_ADMIN` | Require MFA for admin and CCB accounts | `false` |
+| `CLAMAV_ENABLED` | Scan attachments with ClamAV | `false` |
+| `CLAMAV_HOST` | ClamAV daemon host | — |
+| `CLAMAV_PORT` | ClamAV daemon port | `3310` |
+
+**Workspace defaults.** Dashboard content and service-level warning thresholds.
+
+| Key | Setting | Default |
+|---|---|---|
+| `DASHBOARD_SHOW_MY_ASSIGNED` | Show "Assigned to me" | `true` |
+| `DASHBOARD_SHOW_SLA_WIDGETS` | Show SLA breached / at-risk widgets | `true` |
+| `DASHBOARD_SHOW_RECENT` | Show "Recently updated" | `true` |
+| `SLA_AT_RISK_HOURS` | SLA "at risk" warning window (hours) | `4` |
+
+**My Workspace widgets.** Which widgets are available for users to add to their personal My Workspace page.
+
+| Key | Setting | Default |
+|---|---|---|
+| `WORKSPACE_WIDGET_TICKET_STATS_ENABLED` | Ticket counts | `true` |
+| `WORKSPACE_WIDGET_MY_OPEN_TICKETS_ENABLED` | My open tickets | `true` |
+| `WORKSPACE_WIDGET_RECENT_TICKETS_ENABLED` | Recently updated tickets | `true` |
+| `WORKSPACE_WIDGET_SLA_AT_RISK_ENABLED` | SLA at risk | `true` |
+| `WORKSPACE_WIDGET_APPROVALS_AWAITING_ME_ENABLED` | Approvals awaiting me | `true` |
+| `WORKSPACE_WIDGET_FAVORITES_ENABLED` | Favorites | `true` |
+| `WORKSPACE_WIDGET_RECENTLY_VIEWED_ENABLED` | Recently viewed | `true` |
+| `WORKSPACE_WIDGET_NOTIFICATIONS_ENABLED` | Notifications | `true` |
+
+**Email delivery.** SMTP connection and sender identity used for outgoing notifications.
+
+| Key | Setting | Default |
+|---|---|---|
+| `SMTP_ENABLED` | Enable SMTP delivery | `false` |
+| `SMTP_PROVIDER` | Email provider | `generic` |
+| `SMTP_HOST` | SMTP host | — |
+| `APNS_ENABLED` | Enable iOS push notifications | `false` |
+| `APNS_TEAM_ID` | Apple developer team ID | — |
+| `APNS_KEY_ID` | APNs key ID | — |
+| `APNS_BUNDLE_ID` | iOS bundle identifier | `wijesundara.com.ServiceOps` |
+| `APNS_PRIVATE_KEY` | APNs private key | secret |
+| `APNS_PROXY_MODE` | iOS push notification proxy | `default` |
+| `APNS_PROXY_URL` | Custom iOS push notification proxy (HTTP/HTTPS, used only when the mode above is custom) | secret |
+| `SMTP_PORT` | SMTP port | `587` |
+| `SMTP_SECURITY` | SMTP transport security | `starttls` |
+| `SMTP_STARTTLS` | Require SMTP STARTTLS (legacy) | `true` |
+| `SMTP_AUTH_MODE` | SMTP authentication | `password` |
+| `SMTP_USERNAME` | SMTP username | — |
+| `SMTP_PASSWORD` | SMTP password | secret |
+| `SMTP_OAUTH_CLIENT_ID` | Google OAuth client ID | — |
+| `SMTP_OAUTH_CLIENT_SECRET` | Google OAuth client secret | secret |
+| `SMTP_OAUTH_REFRESH_TOKEN` | Google OAuth refresh token | secret |
+| `SMTP_FROM` | SMTP from address | — |
+| `SMTP_FROM_NAME` | SMTP sender name | `ServiceOps` |
+| `SMTP_REPLY_TO` | SMTP reply-to address | — |
+| `SMTP_TIMEOUT_SECONDS` | SMTP timeout (seconds) | `10` |
+
+**NetBox connection.** Connection used to synchronize configuration items from NetBox.
+
+| Key | Setting | Default |
+|---|---|---|
+| `NETBOX_ENABLED` | Enable NetBox sync | `false` |
+| `NETBOX_BASE_URL` | NetBox base URL | — |
+| `NETBOX_API_TOKEN` | NetBox API token | secret |
+| `NETBOX_SYNC_BATCH_SIZE` | NetBox synchronization batch size | `100` |
+| `NETBOX_CA_CERT` | NetBox CA certificate (PEM, only needed if NetBox uses an internal CA) | — |
+| `NETBOX_TLS_INSECURE` | Skip NetBox TLS certificate verification (insecure — last resort, prefer the CA certificate above) | `false` |
+| `NETBOX_PROXY_MODE` | NetBox proxy | `default` |
+| `NETBOX_PROXY_URL` | Custom NetBox proxy (HTTP/HTTPS, used only when the mode above is custom) | secret |
+
+**Snipe-IT connection.** Connection used to synchronize hardware assets from Snipe-IT into the CMDB.
+
+| Key | Setting | Default |
+|---|---|---|
+| `SNIPEIT_ENABLED` | Enable Snipe-IT sync | `false` |
+| `SNIPEIT_BASE_URL` | Snipe-IT base URL | — |
+| `SNIPEIT_API_TOKEN` | Snipe-IT API token (personal access token of a user who may view assets) | secret |
+| `SNIPEIT_SYNC_BATCH_SIZE` | Snipe-IT synchronization batch size | `100` |
+| `SNIPEIT_CA_CERT` | Snipe-IT CA certificate (PEM, only needed if Snipe-IT uses an internal CA) | — |
+| `SNIPEIT_TLS_INSECURE` | Skip Snipe-IT TLS certificate verification (insecure — last resort, prefer the CA certificate above) | `false` |
+| `SNIPEIT_PROXY_MODE` | Snipe-IT proxy | `default` |
+| `SNIPEIT_PROXY_URL` | Custom Snipe-IT proxy (HTTP/HTTPS, used only when the mode above is custom) | secret |
+
+**Outbound proxy & updates.** System egress proxy for AI models, notifications, email, integrations, object storage, mobile push, identity verification, imports, and release checks. Every outbound component (each AI model, notification channel, email, NetBox, Snipe-IT, Request Tracker, Google Chat bot, iOS push, object storage, Cloudflare Access, spreadsheet import and the update check) may inherit this proxy, use its own proxy, or connect directly.
+
+| Key | Setting | Default |
+|---|---|---|
+| `OUTBOUND_PROXY_URL` | System default outbound proxy (HTTP/HTTPS) | secret |
+| `UPDATE_CHECK_ENABLED` | Check GitHub for newer ServiceOps releases | `true` |
+| `SMTP_PROXY_MODE` | Email delivery proxy | `default` |
+| `SMTP_PROXY_URL` | Custom email delivery proxy (used only when the mode above is Custom) | — |
+| `UPDATE_CHECK_PROXY_MODE` | release update check proxy | `default` |
+| `UPDATE_CHECK_PROXY_URL` | Custom release update check proxy (HTTP/HTTPS, used only when the mode above is custom) | secret |
+| `OBJECT_STORAGE_PROXY_MODE` | object storage proxy | `default` |
+| `OBJECT_STORAGE_PROXY_URL` | Custom object storage proxy (HTTP/HTTPS, used only when the mode above is custom) | secret |
+| `CLOUDFLARE_ACCESS_PROXY_MODE` | Cloudflare Access key download proxy | `default` |
+| `CLOUDFLARE_ACCESS_PROXY_URL` | Custom Cloudflare Access key download proxy (HTTP/HTTPS, used only when the mode above is custom) | secret |
+| `CMDB_IMPORT_PROXY_MODE` | CMDB spreadsheet import proxy | `default` |
+| `CMDB_IMPORT_PROXY_URL` | Custom CMDB spreadsheet import proxy (HTTP/HTTPS, used only when the mode above is custom) | secret |
+
+**Google Chat bot.** Interactive Google Chat app credentials: reads /commands typed in reply to an alert (via Cloud Pub/Sub -- no internet-facing endpoint required) and posts threaded replies back.
+
+| Key | Setting | Default |
+|---|---|---|
+| `GOOGLE_CHAT_APP_ENABLED` | Enable the interactive Google Chat bot | `false` |
+| `GOOGLE_CHAT_PROJECT_ID` | Google Cloud project ID | — |
+| `GOOGLE_CHAT_PUBSUB_SUBSCRIPTION` | Pub/Sub subscription ID (Chat API -> Configuration -> Connection settings -> Cloud Pub/Sub topic) | — |
+| `GOOGLE_CHAT_BOT_USER_NAME` | Google Chat bot user resource name (for example users/123456789) | — |
+| `GOOGLE_CHAT_SERVICE_ACCOUNT_JSON` | Service account key (JSON) -- used to pull Pub/Sub events and post replies | secret |
+| `GOOGLE_CHAT_PROXY_MODE` | Google Chat bot proxy | `default` |
+| `GOOGLE_CHAT_PROXY_URL` | Custom Google Chat bot proxy (HTTP/HTTPS, used only when the mode above is custom) | secret |
+
+**Request Tracker connection.** Connection used to import records from Request Tracker.
+
+| Key | Setting | Default |
+|---|---|---|
+| `RT_ENABLED` | Enable Request Tracker (RT) import | `false` |
+| `RT_BASE_URL` | RT base URL | — |
+| `RT_API_TOKEN` | RT API token | secret |
+| `RT_CA_CERT` | RT CA certificate (PEM, only needed if RT uses an internal CA) | — |
+| `RT_TLS_INSECURE` | Skip RT TLS certificate verification (insecure — last resort, prefer the CA certificate above) | `false` |
+| `RT_PROXY_MODE` | Request Tracker proxy | `default` |
+| `RT_PROXY_URL` | Custom Request Tracker proxy (HTTP/HTTPS, used only when the mode above is custom) | secret |
+
 
 <a id="section-deployment--security-checklist"></a>
 ### Security checklist

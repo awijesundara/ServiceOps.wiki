@@ -8,6 +8,24 @@ server and Alertmanager instance that load and act on these rules are the
 deploying organization's own infrastructure — ServiceOps does not run or
 ship them.
 
+## Metrics endpoint
+
+`GET /metrics` serves Prometheus text format when `METRICS_ENABLED` is true
+(the default). When `METRICS_TOKEN` is set, scrapers must send
+`Authorization: Bearer <token>`; set it wherever the path is reachable from an
+untrusted network. Metrics:
+
+| Metric | Meaning |
+|---|---|
+| `serviceops_up` | 1 when the application can query its database |
+| `serviceops_info{version}` | Build version |
+| `serviceops_worker_up` | 1 when the background worker heartbeat is under 30 seconds old |
+| `serviceops_application_errors_last_hour` | ERROR and CRITICAL log records in the last hour |
+| `serviceops_backup_age_seconds` | Age of the last successful recovery set (-1 when none is recorded) |
+| `serviceops_process_uptime_seconds` | Uptime of the answering process |
+| `serviceops_http_requests_total{method,status}` | Requests served, all processes |
+| `serviceops_http_request_duration_seconds_sum{method,status}` | Total request time, all processes |
+
 ## Resolved-alert notifications
 
 If a resolved notification (`"status": "resolved"`) for one of these alerts

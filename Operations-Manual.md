@@ -428,9 +428,13 @@ unverified capabilities are listed under “Explicit boundaries.”
 - Email addresses are stored lowercase and must be unique in any letter case;
   profile and user-administration forms reject an address another account uses.
 - TOTP MFA enrollment, verification, policy enforcement, one-time recovery
-  codes, and recovery-code regeneration.
+  codes, and recovery-code regeneration. Each authenticator code signs in once;
+  reusing a code that was just accepted is refused.
 - Per-IP and per-account login throttling, failed-attempt tracking, temporary
-  lockout, and audited blocked attempts.
+  lockout, and audited blocked attempts. Wrong verification codes count toward
+  the same lockout as wrong passwords (**Failed logins before lockout**,
+  default 5), on the web and in the mobile app; the count resets after a
+  successful sign-in, not when the password is entered again.
 - Non-enumerating forgot-password response; throttled, time-limited,
   single-use reset tokens; successful reset unlocks the account and revokes
   existing sessions.
@@ -1477,7 +1481,7 @@ The assistant can retrieve citable detail for exact problem/event/release and ot
 
 Customer-ticket descriptions and messages, service-request variables, and HR/security/risk/customer-service operational records are always classified as sensitive for routing. They may be answered only by a configured private AI service even if pattern scanning finds no email, phone, credential or payment data. If no private service is available, the request fails closed. Contact-directory details, audit contents, attachments, settings and secrets remain outside AI retrieval. Invalid legacy request-variable JSON is represented as unreadable instead of crashing the conversation.
 
-Release acceptance used the immutable image digest `sha256:79cc144b0543e4f7c5b3d97b671ff7ffd965bcd7d233d5eb1ae2fe4ceb83451e` at Helm revision 108. The full application suite passed 1008 tests with 115 environment-gated skips, the PostgreSQL-backed Chromium/axe suite passed 13 tests, the production backup `serviceops-20260923T010703Z` restored successfully, and the image had zero HIGH or CRITICAL findings. The retained Helm health test, migration `20260925_0101`, all web and worker replicas, persistent volumes, Cloudflare Access boundary, and recent error logs passed. A deployed, content-free retrieval probe confirmed enterprise, request and customer-ticket sources were returned under an administrator's current access; request and customer content carried their mandatory private-routing flags. The deployed tenant had no asset row available for that final exact-record probe, while asset retrieval remains covered by the focused regression suite.
+Historical evidence (2026-09-23, v1.101.3): release acceptance used the immutable image digest `sha256:79cc144b0543e4f7c5b3d97b671ff7ffd965bcd7d233d5eb1ae2fe4ceb83451e` at Helm revision 108. The full application suite passed 1008 tests with 115 environment-gated skips, the PostgreSQL-backed Chromium/axe suite passed 13 tests, the production backup `serviceops-20260923T010703Z` restored successfully, and the image had zero HIGH or CRITICAL findings. The retained Helm health test, migration `20260925_0101`, all web and worker replicas, persistent volumes, Cloudflare Access boundary, and recent error logs passed. A deployed, content-free retrieval probe confirmed enterprise, request and customer-ticket sources were returned under an administrator's current access; request and customer content carried their mandatory private-routing flags. The deployed tenant had no asset row available for that final exact-record probe, while asset retrieval remains covered by the focused regression suite.
 
 <a id="section-ai_operations--administrator-ticket-actions-from-chat-11000"></a>
 ### Administrator ticket actions from chat (1.100.0)

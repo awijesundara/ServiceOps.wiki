@@ -915,7 +915,7 @@ Historical plan and evidence follow. Current delivery status and sequence are ma
 <a id="section-ai_implementation_plan--serviceops-ai-implementation-plan"></a>
 
 Baseline: 2026-09-20. Owner: ServiceOps engineering; provider/data policy owner: tenant administrator.
-Status: ServiceOps 1.101.3 is deployed at Helm revision 108. Transient activity UI, multiple-service privacy and quota routing, whole-product permission-scoped context, ticket drafts, explicit per-user memory, secure context retrieval, live self-hosted streaming, generated staff drafts, approved ticket actions, and exact authorized cross-module evidence are verified. Customer, service-request and restricted-domain content is forced onto private AI. Commercial live inference remains unverified. Estimates are engineering effort, not promised calendar delivery.
+Status on 2026-09-22 (historical): ServiceOps 1.101.3 was deployed at Helm revision 108. Transient activity UI, multiple-service privacy and quota routing, whole-product permission-scoped context, ticket drafts, explicit per-user memory, secure context retrieval, live self-hosted streaming, generated staff drafts, approved ticket actions, and exact authorized cross-module evidence are verified. Customer, service-request and restricted-domain content is forced onto private AI. Commercial live inference remains unverified. Estimates are engineering effort, not promised calendar delivery.
 No hosted GitHub publication is part of this work.
 
 <a id="section-ai_implementation_plan--product-scope-and-timeline"></a>
@@ -1479,7 +1479,7 @@ route module in `serviceops_core/web/`. It defines no routes itself, and
 
 | Module | Routes |
 | --- | --- |
-| `platform.py` | Health, readiness, metrics, status page, PWA manifest and service worker, help |
+| `platform.py` | Health, readiness, metrics, status page, PWA manifest and service worker, help; the `no-store` default for signed-in responses |
 | `auth.py` | Sign-in, sign-out, password reset, OIDC/LDAP/Cloudflare Access login, sessions |
 | `api.py` | `/api/v1` REST and mobile API, SCIM, the embedded MCP endpoint |
 | `workspace.py` | Home, profile, preferences, notifications, manager portal, analytics, lookups, UI state |
@@ -1514,6 +1514,15 @@ commands) followed into `serviceops_core/google_chat_service.py` the same way;
 pure parsing stays in `serviceops_core/google_chat.py`. Absolute links that
 leave the request (password reset, OIDC callback, SCIM `Location`) go through
 `serviceops_core/public_url.py`, which anchors them to `PUBLIC_BASE_URL`.
+Second-factor checks for the web and mobile sign-ins live in
+`serviceops_core/mfa.py`: single-use TOTP steps (`user.mfa_last_totp_step`),
+backup codes, and counting wrong codes toward the account lockout.
+`app.verify_mfa_code` is no longer called and is kept only until `app.py` is
+next edited.
+
+The OpenAPI document (`/api/v1/openapi.json`) is written by hand in
+`serviceops_core/web/api.py`; `test_openapi_covers_every_api_route` fails when
+an `/api/v1` route is missing from it.
 
 ### Syslog forwarding boundaries
 

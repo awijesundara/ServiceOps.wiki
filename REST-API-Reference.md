@@ -56,6 +56,7 @@ Available scopes:
 | `cmdb:read` | MCP tool: search configuration items (agent role required) |
 | `knowledge:read` | MCP tool: search the knowledge base |
 | `approvals:read` | MCP tool: list the acting user's pending approvals |
+| `users:provision` | SCIM 2.0 user provisioning (§13c); the acting user must also be a security administrator |
 
 ## 3. Authentication and common headers
 
@@ -203,6 +204,36 @@ Required scope: `tickets:read`
 
 Ticket numbers are case-insensitive. A record outside the caller's tenant or
 visibility policy returns `404`, preventing record-existence disclosure.
+
+### Ticket detail sections
+
+```http
+GET /api/v1/tickets/INC0000041/details
+Authorization: Bearer sop_REDACTED
+```
+
+Required scope: `tickets:read`. Returns the versioned `TicketDetailsEnvelope`
+(the same `details` and `configuration_items` that `GET /api/v1/tickets/{number}`
+includes): record fields, CIs and impacted services, governance, SLAs, approvals,
+tasks and related records, filtered by the caller's role, team and CI-class
+policy. See [Native ticket details](Native-Ticket-Details).
+
+### Ticket comments
+
+```http
+GET /api/v1/tickets/INC0000041/comments
+POST /api/v1/tickets/INC0000041/comments
+Content-Type: application/json
+
+{"body": "Rebooted the node; monitoring is green.", "parent_id": null}
+```
+
+Reading requires `tickets:read`. Each comment returns `id`, `body`, `author`,
+`parent_id`, `deleted_attachments`, `source_platform`, `ai_assisted` and
+`created_at`. Posting requires `tickets:update` and an acting user who may
+manage the ticket; `body` is 1–10,000 characters and `parent_id` replies to an
+existing comment. `Idempotency-Key` is optional on this endpoint. The response
+is `201` with the new comment.
 
 ## 5a. List a change's tasks (CTASKs)
 
@@ -667,6 +698,31 @@ FlowOps consumes both events at
 `POST /api/integrations/serviceops/events/{instance}`, so a runbook follows
 change approval and CTASK progress made directly in ServiceOps.
 
+## 13c. SCIM 2.0 user provisioning
+
+```http
+GET    /scim/v2/Users?filter=userName eq "jsmith"
+POST   /scim/v2/Users
+GET    /scim/v2/Users/{id}
+PUT    /scim/v2/Users/{id}
+PATCH  /scim/v2/Users/{id}
+DELETE /scim/v2/Users/{id}
+```
+
+The API client needs the `users:provision` scope and must act as a user with
+security-administration authority. Every operation is limited to the client's
+tenant.
+
+- **Create** requires `userName` and at least one `emails` value; `displayName`,
+  `active` and `externalId` are optional. New users get the `requester` role and
+  an unusable random password, so they sign in through LDAP or SSO. An existing
+  username or email returns `409` (`uniqueness`).
+- **Update** accepts `active`, `displayName` and `emails`. `PATCH` supports the
+  `add` and `replace` operations only.
+- **Delete** deactivates the user and ends their sessions; history is kept.
+- **List** supports only the filter `userName eq "value"` and returns every
+  matching user in one response (no paging).
+
 ## 14. Current compatibility boundary
 
 REST v1 is the supported integration surface. GraphQL is intentionally
@@ -674,8 +730,9 @@ deferred. CMDB registration (`PUT /api/v1/cmdb/configuration-items`, `cmdb:write
 scope) is the first CMDB surface exposed as a public REST resource; it is
 deliberately narrow (upsert-by-name only, five fields). The current API does
 not yet expose catalog ordering, REQ/RITM/SCTASK, PRB/PTASK, CHG/CTASK
-creation, CI relationship management, attachment upload, users, or reporting as
-public integration resources. Authenticated mobile sessions additionally use
+creation, CI relationship management, attachment upload, or reporting as
+public integration resources. User lifecycle is available only through SCIM
+(section 13c). Authenticated mobile sessions additionally use
 an app-specific surface under `/api/v1/mobile` for bootstrap/profile,
 push-device registration, notification inbox, approvals, knowledge search and
 read-only CMDB; ticket comments and attachment list/download remain under the
@@ -685,7 +742,31 @@ contracts. Do not automate browser forms
 as a substitute. Those resources will require explicit versioned contracts,
 scopes, projections, idempotency, and compatibility tests.
 
-## Mobile list pagination
+## Mobile app endpoints
+
+These routes accept only mobile sessions (from `/api/v1/auth/mobile/login` or a
+passkey sign-in) and return `403` to API-key clients.
+
+| Method and path | Purpose |
+|---|---|
+| `GET /api/v1/mobile/bootstrap` | Signed-in user, assignment groups, pending-approval and unread counts, capabilities |
+| `GET /api/v1/mobile/profile/avatar` | The user's own picture (`404` when none) |
+| `POST /api/v1/mobile/push-devices` | Register for APNs push: `token`, `device_id`, `environment` (`sandbox` or `production`) |
+| `DELETE /api/v1/mobile/push-devices/{device_id}` | Stop pushes to a device |
+| `GET /api/v1/mobile/notifications` | Notification inbox (paged) |
+| `POST /api/v1/mobile/notifications/{id}/read`, `POST /api/v1/mobile/notifications/read-all` | Mark read |
+| `GET /api/v1/mobile/approvals` | Direct and delegated approval requests (paged) |
+| `POST /api/v1/mobile/approvals/{vote_id}/decide` | `decision` (`Approved` or `Rejected`) and optional `comments`; `Idempotency-Key` optional |
+| `GET /api/v1/mobile/knowledge?q=` | Knowledge search (paged) |
+| `GET /api/v1/mobile/cmdb?q=` | CI search, agent role and CI-class policy apply (paged) |
+| `GET /api/v1/mobile/racks/{rack_id}` | Rack and readable mounted equipment, agent role (up to 1,000 devices) |
+| `GET /api/v1/mobile/tickets/{number}/details`, `/rack-placements`, `/attachments`, `/attachments/{id}/download` | Mobile aliases of the ticket resources |
+| `GET`, `DELETE /api/v1/auth/passkeys`, `POST /api/v1/auth/passkeys/register/options`, `/register/complete` | Manage the user's passkeys |
+
+The OpenAPI document at `/api/v1/openapi.json` lists every `/api/v1` route; a
+test fails when a new route is missing from it.
+
+### Mobile list pagination
 
 `GET /api/v1/mobile/approvals`, `/mobile/knowledge`, `/mobile/cmdb` and
 `/mobile/notifications` retain the existing `data` array and add `meta`:

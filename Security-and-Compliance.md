@@ -1518,10 +1518,12 @@ self-hosted, customer-operated application — it does not cover ServiceOps
 Inc.'s own corporate IT (HR systems, office network, etc.), which is out of
 scope until the company operates a hosted/SaaS offering.
 
+**Re-assessment 2026-10-12.** Technical controls marked "re-assessed 2026-10-12" were checked against the source, CI configuration and the running deployment at v1.113.35. Rows without that mark still reflect the 2026-08-02 review; most are organisational controls (policies, roles, training, supplier management) that need owner sign-off rather than code.
+
 Status legend:
 
 - **Implemented** — verified directly in source, migrations, Helm charts, or
-  compose files as of this review (2026-08-02).
+  compose files as of the review date shown.
 - **Partially Implemented** — some mechanism exists but is incomplete,
   optional/disabled by default, or not enforced everywhere it should be.
 - **Gap** — control is applicable and required but no implementation was found.
@@ -1547,7 +1549,7 @@ Every gap/partial item below is expanded with a remediation in [GAP_ANALYSIS.md]
 | A.5.4 | Management responsibilities | Yes | Gap | No documented management commitment statement. Addressed in [ISMS_POLICIES.md](Security-and-Compliance#section-iso27001-isms_policies) Information Security Policy. |
 | A.5.5 | Contact with authorities | Yes | Not Started | Self-hosted product — each customer/operator is responsible for their own regulator contacts. No ServiceOps-side procedure documented. |
 | A.5.6 | Contact with special interest groups | Yes | Not Started | No documented subscription to CERT/vendor security advisories for the dependency stack (Flask, SQLAlchemy, psycopg, cryptography, etc.). |
-| A.5.7 | Threat intelligence | Yes | Gap | No process found for tracking CVEs against `requirements.txt` pinned versions. See gap analysis (dependency scanning). |
+| A.5.7 | Threat intelligence | Yes | Implemented | (re-assessed 2026-10-12) Every quality gate runs `pip-audit` on pinned dependencies and blocks fixable HIGH/CRITICAL image findings with Trivy; CodeQL runs on every push. Advisory monitoring is through these automated scans. |
 | A.5.8 | Information security in project management | Yes | Partially Implemented | CLAUDE.md mandates production-grade standard and security-first prioritization for changes, which is a project-management control, but there's no formal security design-review gate before a feature merges. |
 | A.5.9 | Inventory of information and other associated assets | Yes | Partially Implemented | CMDB (Configuration Item) model exists in-product for customers' IT assets (OPERATIONS_MANUAL.md), but ServiceOps has no asset inventory of its *own* build/release assets (container images, Helm chart versions, signing keys). |
 | A.5.10 | Acceptable use of information and other associated assets | Yes | Gap | No AUP existed. Drafted in [ISMS_POLICIES.md](Security-and-Compliance#section-iso27001-isms_policies). |
@@ -1555,20 +1557,20 @@ Every gap/partial item below is expanded with a remediation in [GAP_ANALYSIS.md]
 | A.5.12 | Classification of information | Yes | Gap | No data classification scheme (e.g., public/internal/confidential/restricted) applied to ticket data, attachments, or audit records. |
 | A.5.13 | Labelling of information | Yes | Gap | Follows from A.5.12 — no labelling scheme exists. |
 | A.5.14 | Information transfer | Yes | Partially Implemented | TLS is required at the reverse-proxy layer (`deploy/nginx-serviceops.conf.example` listens on 443/ssl; `SESSION_COOKIE_SECURE` defaults true and the app refuses to start with insecure cookies without an explicit opt-out — app.py:4389-4416). No documented policy for email/webhook payload sensitivity. |
-| A.5.15 | Access control | Yes | Partially Implemented | Strong tenant-aware RBAC (231 `tenant_id` references in app.py), AD group→team mapping, CCB/approval authority — see Access Control Policy in ISMS_POLICIES.md. No MFA (see A.8.5). |
+| A.5.15 | Access control | Yes | Implemented | (re-assessed 2026-10-12) Tenant-aware RBAC with fail-closed tenant resolution, AD group→team mapping, CCB/approval authority and TOTP MFA (A.8.5). A cross-tenant sweep of every ID-based web and API route (3,670 requests) found no access to another tenant's records. |
 | A.5.16 | Identity management | Yes | Implemented | Three supported identity sources — local bootstrap admin (no default password, app.py:4164 requires explicit admin_password), AD/LDAP (`serviceops_core/ldap_sync.py`), Keycloak/OIDC. Tenant resolution fails closed per CLAUDE.md. |
-| A.5.17 | Authentication information | Yes | Partially Implemented | Passwords hashed with Werkzeug's `generate_password_hash` (PBKDF2-SHA256 by default in current Werkzeug, not bcrypt/Argon2id) — app.py:37,4164. Account lockout after configurable failed attempts (app.py:1802-1803, 5230-5272). No password complexity/rotation policy found in code. |
+| A.5.17 | Authentication information | Yes | Implemented | (re-assessed 2026-10-12) Argon2id password hashing with lazy upgrade of legacy hashes; minimum length `PASSWORD_MIN_LENGTH` (default 14); lockout after `LOGIN_MAX_ATTEMPTS`, now also counting wrong MFA codes; TOTP codes single-use; MFA backup codes Argon2id-hashed. |
 | A.5.18 | Access rights | Yes | Implemented | AD group→team mapping with priority/conflict resolution, disabled/removed-user handling mandated in CLAUDE.md and reflected in `ldap_sync.py`; visibility vs. mutation permission separation enforced per ITIL record model. |
 | A.5.19 | Information security in supplier relationships | Yes | Gap | No Supplier/Vendor Security Policy existed. Drafted in [ISMS_POLICIES.md](Security-and-Compliance#section-iso27001-isms_policies). Integrations (webhooks, Teams, SIEM, monitoring ingestion, NetBox/RT import) are customer-configured adapters; no vendor risk assessment process for the ServiceOps dependency supply chain itself. |
 | A.5.20 | Addressing security within supplier agreements | Yes | Not Started | No standard security addendum/DPA template for customers integrating third-party systems via webhooks. |
-| A.5.21 | Managing security in the ICT supply chain | Yes | Gap | `requirements.txt` pins versions but no SBOM generation, no dependency-vulnerability scanning (no Trivy/Snyk/Dependabot config found in repo — confirmed absent by search). |
+| A.5.21 | Managing security in the ICT supply chain | Yes | Implemented | (re-assessed 2026-10-12) Digest-pinned base images, hash-pinned requirements, CycloneDX SBOM, keyless Cosign signature and SLSA provenance attestation for every release image (`.github/workflows/supply-chain.yml`); the release workflow verifies the registry digest and provenance after publishing, and the deployment procedure verifies the attestation again before rollout. |
 | A.5.22 | Monitoring, review and change management of supplier services | Yes | Not Started | No process for reviewing third-party services (ClamAV daemon, LDAP/Keycloak servers, SMTP, monitoring ingestion) customers point at ServiceOps. |
 | A.5.23 | Information security for use of cloud services | Yes | Partially Implemented | Product is deployment-agnostic (Docker/K8s); DEPLOYMENT.md covers self-hosted and external-managed-DB models with guidance to rely on provider snapshots/PITR for externally managed Postgres, but no explicit cloud-shared-responsibility statement. |
 | A.5.24 | Information security incident management planning | Yes | Gap | No incident management policy/runbook existed at ISMS level (product has ITIL incident *tickets*, which is a different thing — this is about security incidents in ServiceOps itself). Drafted in [ISMS_POLICIES.md](Security-and-Compliance#section-iso27001-isms_policies). |
 | A.5.25 | Assessment and decision on information security events | Yes | Gap | Follows from A.5.24 — no triage/severity criteria documented for security events specifically (vs. ITSM incident severity, which exists). |
 | A.5.26 | Response to information security incidents | Yes | Gap | Same as above. |
 | A.5.27 | Learning from information security incidents | Yes | Gap | ITIL Problem/PIR process exists for service incidents; no equivalent post-incident-review requirement tied to security events. |
-| A.5.28 | Collection of evidence | Yes | Partially Implemented | `Audit`/`AuditIntegrityKey` models exist (app.py:312-352) suggesting tamper-evidence intent, but see GAP_ANALYSIS for verification of hash-chaining actually being enforced on every write path. |
+| A.5.28 | Collection of evidence | Yes | Implemented | (re-assessed 2026-10-12) Tenant-specific chained HMAC audit records with a verification view in Administration → Audit (`verify_audit_chain`) and verification-gated signed export. |
 | A.5.29 | Information security during disruption | Yes | Partially Implemented | Backup/PITR procedures documented (DEPLOYMENT.md), recovery verification tool exists (`tools/recovery_verify.py`), but no defined RTO/RPO targets or tested BC/DR plan. |
 | A.5.30 | ICT readiness for business continuity | Yes | Gap | No BC/DR test evidence found (no documented DR drill, failover test, or RTO/RPO measurement). |
 | A.5.31 | Legal, statutory, regulatory and contractual requirements | Yes | Partially Implemented | GDPR-relevant work is understood to be in progress by a concurrent agent per task brief; not independently verified here. No consolidated legal/regulatory register found. |
@@ -1628,32 +1630,32 @@ scope with the responsibility noted.
 | A.8.1 | User endpoint devices | Customer responsibility (product is a web app) | N/A | ServiceOps is browser/PWA-delivered; endpoint hardening is the customer's concern. |
 | A.8.2 | Privileged access rights | Yes | Implemented | Admin role, CCB eligibility, approval authority, team-manager authority all modeled distinctly; tenant-scoped admin (no cross-tenant superuser path implied by fail-closed tenant rule). |
 | A.8.3 | Information access restriction | Yes | Implemented | Tenant isolation enforced across queries/writes/relationships/background jobs/webhooks per CLAUDE.md; visibility vs. mutation permission separation for ITIL records. |
-| A.8.4 | Access to source code | Yes | Partially Implemented | ServiceOps repo is public on GitHub per README note in serviceops-notes (internal docs deliberately excluded); no documented branch-protection/code-review-required policy found in this review. |
-| A.8.5 | Secure authentication | Yes | Partially Implemented | CSRF protection (app.py:4517-4529), session cookies HttpOnly/SameSite=Lax/Secure-by-default, account lockout after N failed attempts. **No MFA/TOTP found anywhere in app.py** — significant gap for admin and privileged accounts. |
+| A.8.4 | Access to source code | Yes | Implemented | (re-assessed 2026-10-12) Public repository; the `main` ruleset blocks deletion and force pushes and requires signed commits. Release commits are signed by GitHub. Mandatory second-person review is not required (single maintainer). |
+| A.8.5 | Secure authentication | Yes | Implemented | (re-assessed 2026-10-12) TOTP MFA with policy enforcement for privileged roles, Argon2id backup codes, single-use codes (migration `20261012_0121`), wrong codes counted toward lockout, per-IP and per-account rate limits on password and MFA steps, equal-time handling of unknown usernames, passkeys for the mobile app, CSRF protection and Secure/HttpOnly/SameSite session cookies. |
 | A.8.6 | Capacity management | Yes | Not Started | No capacity-planning documentation or autoscaling guidance found beyond generic K8s deployment. |
 | A.8.7 | Protection against malware | Yes | Partially Implemented | Optional ClamAV integration for attachment scanning (app.py:1805-1807, 2609-2648) — **disabled by default** (`CLAMAV_ENABLED` default `false`); blocked scans are audited (`attach-blocked`). Host/endpoint malware protection is customer responsibility. |
-| A.8.8 | Management of technical vulnerabilities | Yes | Gap | No dependency/CVE scanning found (no Trivy/Snyk/Dependabot/pip-audit config). Pinned `requirements.txt` with no automated update process. |
+| A.8.8 | Management of technical vulnerabilities | Yes | Implemented | (re-assessed 2026-10-12) `pip-audit` and Trivy block releases with known fixable vulnerabilities; CodeQL reports code findings (0 open at v1.113.24). Review on 2026-10-12: no known CVEs in pinned dependencies. |
 | A.8.9 | Configuration management | Yes | Implemented | Config is Git-backed and declarative per CLAUDE.md directive #7; Helm values, compose env vars, and `.env`-driven secrets keep runtime config out of ad hoc DB edits where practical. |
 | A.8.10 | Information deletion | Yes | Partially Implemented | CLAUDE.md requires tombstoning legacy identities rather than hard-delete to preserve audit history — good for integrity, but this cuts against GDPR erasure requirements unless a separate purge-after-retention mechanism exists (not verified here; flagged for the concurrent GDPR workstream). |
-| A.8.11 | Data masking | Yes | Gap | No secret-redaction utility found in app.py or serviceops_core (searched for "redact"/"mask_secret" — no matches). Secrets like LDAP bind password, webhook secrets appear encrypted at rest (Fernet, app.py:1847-1867) but log-output redaction was not found. |
+| A.8.11 | Data masking | Yes | Implemented | (re-assessed 2026-10-12) `RedactingFilter` and `redact`/`mask_secret` (serviceops_core/security.py) scrub secrets from log records; stored secrets are Fernet-encrypted and shown masked in Administration. |
 | A.8.12 | Data leakage prevention | Yes | Gap | No DLP tooling or egress-filtering logic found; CSP (`default-src 'self'` etc., app.py:5208-5219) mitigates browser-side exfiltration somewhat but that's not DLP. |
 | A.8.13 | Information backup | Yes | Implemented | `./serviceops backup` produces SHA-256-manifested backups with owner-only permissions; PITR supported for bundled DB; `tools/recovery_verify.py` validates recovery sets; external-DB deployments delegate to provider snapshots/PITR by design (DEPLOYMENT.md). |
 | A.8.14 | Redundancy of information processing facilities | Yes | Not Started | Helm chart deploys app/worker/postgresql; no documented HA/multi-replica Postgres or multi-AZ guidance found. |
-| A.8.15 | Logging | Yes | Partially Implemented | `Audit` model logs security-relevant events (login_failed, attach-blocked, etc.); optional SIEM streaming (`AUDIT_STREAM_ENABLED`, app.py:1801, 2418-2420) — disabled by default. No structured application/error-log-to-SIEM pipeline found beyond the audit-event stream. |
-| A.8.16 | Monitoring activities | Yes | Partially Implemented | "Monitoring ingestion" is a configurable admin integration (customer's external monitoring pushes into ServiceOps), but there's no self-monitoring (metrics/alerting on ServiceOps' own health, e.g., Prometheus endpoint) found in this review. |
+| A.8.15 | Logging | Yes | Implemented | (re-assessed 2026-10-12) Structured JSON application logs with request IDs, a database-backed log view, syslog forwarding (`SYSLOG_ENABLED`) and audit-event SIEM streaming (`AUDIT_STREAM_ENABLED`); both forwarders are opt-in. |
+| A.8.16 | Monitoring activities | Yes | Implemented | (re-assessed 2026-10-12) Prometheus metrics at `/metrics` (optionally token-protected with `METRICS_TOKEN`), shipped alert rules (Monitoring page), System Health with worker heartbeat and backup age, and synthetic login checks. |
 | A.8.17 | Clock synchronization | Yes | Unverified | No explicit NTP/clock-sync guidance in DEPLOYMENT.md; relevant because audit-log integrity partly depends on trustworthy timestamps. |
 | A.8.18 | Use of privileged utility programs | Yes | Partially Implemented | `tools/production_cleanup.py` defaults to dry-run and requires `--apply` plus a prior backup per its own docstring — a reasonable safeguard, but no enforced approval workflow (e.g., requiring a change ticket) around privileged maintenance scripts. |
 | A.8.19 | Installation of software on operational systems | Yes | Implemented | Containerized deployment (Docker/Helm) with pinned base images and migration jobs; installer (`installer/app.py`) manages controlled install/upgrade flow rather than ad hoc package installs. |
-| A.8.20 | Networks security | Yes | Partially Implemented | SSRF guard blocks loopback/link-local/multicast/reserved addresses for outbound webhooks/exports (app.py:1906-1944, `netbox_sync.py:367`) — good. No network-segmentation guidance beyond generic K8s NetworkPolicy absence (not found in charts/). |
+| A.8.20 | Networks security | Yes | Implemented | (re-assessed 2026-10-12) SSRF guard with DNS and redirect validation for outbound webhooks and integrations, an explicit allowlist for in-cluster receivers (`WEBHOOK_INTERNAL_HOSTS`), and Helm NetworkPolicies restricting ingress and egress. |
 | A.8.21 | Security of network services | Yes | Partially Implemented | LDAP StartTLS supported and defaulted true in compose (`LDAP_START_TLS: true`); TLS termination expected at reverse proxy (nginx example config on 443/ssl); app itself refuses insecure session cookies without explicit override. |
-| A.8.22 | Segregation of networks | Customer/deployment responsibility | Partially Implemented | Helm chart separates app/worker/postgresql as distinct Deployments (segmentable via K8s NetworkPolicy) but no NetworkPolicy manifests found in `charts/serviceops/templates/`. |
+| A.8.22 | Segregation of networks | Customer/deployment responsibility | Implemented | (re-assessed 2026-10-12) The Helm chart ships NetworkPolicy manifests (`charts/serviceops/templates/networkpolicy.yaml`) separating web, workers and PostgreSQL. |
 | A.8.23 | Web filtering | Customer responsibility | N/A | Not a product function. |
-| A.8.24 | Use of cryptography | Yes | Partially Implemented | Fernet symmetric encryption for stored secrets (`SETTINGS_ENCRYPTION_KEY`, app.py:1847-1867); PBKDF2 password hashing (not the strongest available — Argon2id preferred by OWASP); TLS delegated to reverse proxy rather than terminated in-app. No documented key-rotation procedure for `SETTINGS_ENCRYPTION_KEY` or `SECRET_KEY`. |
+| A.8.24 | Use of cryptography | Yes | Partially Implemented | (re-assessed 2026-10-12) Fernet encryption for stored secrets, Argon2id for passwords and backup codes, HMAC-SHA256 token and audit hashing, TLS at the proxy. Still open: no documented rotation procedure for `SECRET_KEY`, `SETTINGS_ENCRYPTION_KEY` or the API token pepper (see Gap 14). |
 | A.8.25 | Secure development life cycle | Yes | Partially Implemented | CLAUDE.md mandates production-grade verification, reversible migrations, and security-first prioritization — strong process intent — but no formal SDLC gate (e.g., mandatory security review checklist, SAST in CI) found. |
 | A.8.26 | Application security requirements | Yes | Implemented (documented) | CLAUDE.md explicitly enumerates required controls (CSRF, session lifecycle, CSP, tenant isolation, audit history, SSRF-resistant webhooks, attachment scanning, rate limiting, secret redaction, least-privilege containers) as binding requirements — most verified present in this review; secret redaction and general (non-API) rate limiting are the notable exceptions (see A.8.11, A.8.16, and Gap Analysis on rate limiting). |
 | A.8.27 | Secure system architecture and engineering principles | Yes | Implemented | Least-privilege containers (`USER app` in Dockerfile; `runAsNonRoot`, `allowPrivilegeEscalation: false`, `readOnlyRootFilesystem: true`, `capabilities: drop: [ALL]` across deployment.yaml/migration-job.yaml/worker.yaml/postgresql.yaml). Fail-closed tenant resolution. |
-| A.8.28 | Secure coding | Yes | Partially Implemented | Parameterized ORM queries (SQLAlchemy) reduce SQLi risk by default; CSRF/CSP/output-escaping patterns present; no SAST/linting-for-security step confirmed in CI (no CI config reviewed in this pass). |
-| A.8.29 | Security testing in development and acceptance | Yes | Gap | `tests/` directory exists but this review did not find dedicated security test suites (authz-bypass tests, tenant-isolation fuzzing, CSRF-bypass tests). Flagged for verification, not confirmed absent — see Gap Analysis "Unverified" note. |
+| A.8.28 | Secure coding | Yes | Implemented | (re-assessed 2026-10-12) SQLAlchemy parameterised queries; CSRF, nonce-based CSP without inline scripts, escaped output; CodeQL SAST in CI; lint gate. Review on 2026-10-12: bandit found no unescaped markup or string-built SQL outside fixed-name migrations. |
+| A.8.29 | Security testing in development and acceptance | Yes | Implemented | (re-assessed 2026-10-12) Dedicated suites for security hardening, review fixes, redaction, tenant isolation, MFA lockout/replay, webhook SSRF and mobile push security, plus browser accessibility and journey gates on every release. |
 | A.8.30 | Outsourced development | Yes | N/A | No evidence of outsourced development; maintained in-house per CLAUDE.md collaboration model. |
 | A.8.31 | Separation of development, test and production environments | Yes | Partially Implemented | `Dockerfile.test`, `compose.external-db.yaml` suggest separate test tooling; migration versioning (Alembic) supports environment promotion; no explicit documented environment-separation policy (e.g., prod secrets never present in dev). |
 | A.8.32 | Change management | Yes | Implemented | Product itself *is* a change-management system (CHG/CTASK/CCB workflow) and CLAUDE.md applies equivalent discipline to ServiceOps' own releases (versioned, reversible migrations; semantic-versioned, tagged releases). |
@@ -1689,6 +1691,9 @@ concrete acceptance check, not just a restated goal.
 
 <a id="section-iso27001-gap_analysis--1-no-mfa-for-privileged-accounts-a85"></a>
 #### 1. No MFA for privileged accounts (A.8.5)
+
+**Status 2026-10-12: resolved.** TOTP MFA with role policy, single-use codes and lockout on wrong codes (B-434).
+
 **Gap.** No TOTP/MFA code path exists in app.py. Admin and CCB accounts are
 protected only by password + lockout (5 attempts / 15 min, app.py:1802-1803).
 A single leaked admin password (e.g., phished from a customer's AD) is a full
@@ -1703,6 +1708,9 @@ before session issuance. Make it mandatory-by-role via a new
 
 <a id="section-iso27001-gap_analysis--2-general-web-rate-limiting-is-absent-only-the-rest-api-has-it-a816-a515-partial"></a>
 #### 2. General web rate limiting is absent; only the REST API has it (A.8.16, A.5.15 partial)
+
+**Status 2026-10-12: resolved.** Per-IP and per-account limits on web sign-in, MFA, password recovery and invalid API tokens.
+
 **Partially Implemented.** `enforce_api_rate_limit` (app.py:1631) throttles
 REST API clients per `API_RATE_LIMIT_PER_MINUTE`, but there is no equivalent
 guard on the interactive web login form, password-reset endpoint, or other
@@ -1719,6 +1727,9 @@ one IP to `/login` receives 429 with `Retry-After`, mirroring the existing
 
 <a id="section-iso27001-gap_analysis--3-no-secretlog-redaction-utility-a811"></a>
 #### 3. No secret/log redaction utility (A.8.11)
+
+**Status 2026-10-12: resolved.** `RedactingFilter`, `redact` and `mask_secret` in serviceops_core/security.py.
+
 **Gap.** Grepping app.py and serviceops_core for "redact"/"mask_secret"
 returns no matches, despite CLAUDE.md listing "secret redaction" as a
 required control. Webhook secrets, LDAP bind passwords, and API tokens are
@@ -1736,6 +1747,9 @@ rendered log line contains no substring of the real value.
 
 <a id="section-iso27001-gap_analysis--4-password-hashing-uses-pbkdf2-werkzeug-default-not-argon2id-a824-a517"></a>
 #### 4. Password hashing uses PBKDF2 (Werkzeug default), not Argon2id (A.8.24, A.5.17)
+
+**Status 2026-10-12: resolved.** Argon2id with lazy upgrade of legacy hashes.
+
 **Partially Implemented.** `generate_password_hash` (app.py:37, used at
 4164/4279/5330/6921) uses Werkzeug's default scheme, which is PBKDF2-SHA256
 unless explicitly configured otherwise — weaker against GPU/ASIC cracking
@@ -1750,6 +1764,9 @@ hashes still verify and get transparently upgraded on next login.
 
 <a id="section-iso27001-gap_analysis--5-dependencycve-scanning-absent-a88-a521"></a>
 #### 5. Dependency/CVE scanning absent (A.8.8, A.5.21)
+
+**Status 2026-10-12: resolved.** pip-audit, Trivy, CodeQL, CycloneDX SBOM and SLSA provenance on every release.
+
 **Gap.** No Trivy, Snyk, Dependabot, or `pip-audit` configuration found
 anywhere in the repo. `requirements.txt` is pinned but nothing tracks known
 vulnerabilities in those pins over time — a real risk for a Flask+SQLAlchemy
@@ -1766,6 +1783,9 @@ CLAUDE.md.
 
 <a id="section-iso27001-gap_analysis--6-audit-log-tamper-evidence-not-verified-end-to-end-a528"></a>
 #### 6. Audit-log tamper-evidence not verified end-to-end (A.5.28)
+
+**Status 2026-10-12: resolved.** Chained HMAC audit records with in-product verification.
+
 **Partially Implemented.** `Audit` and `AuditIntegrityKey` models exist
 (app.py:312-352), implying a hash-chaining/HMAC design, but this review did
 not trace every write path to confirm the chain is actually computed and
@@ -1804,6 +1824,9 @@ existing evidence-tracking convention.
 
 <a id="section-iso27001-gap_analysis--9-no-self-monitoring--metrics-endpoint-found-a816"></a>
 #### 9. No self-monitoring / metrics endpoint found (A.8.16)
+
+**Status 2026-10-12: resolved.** `/metrics`, shipped alert rules and System Health. Set `METRICS_TOKEN` wherever `/metrics` is reachable from untrusted networks.
+
 **Partially Implemented.** The product ingests *customers'* monitoring
 events (admin-configurable "Monitoring ingestion" integration) but this
 review found no `/metrics` (Prometheus) or health-telemetry endpoint for
@@ -1829,6 +1852,9 @@ environment, logging the measured recovery time against the target.
 
 <a id="section-iso27001-gap_analysis--11-no-kubernetes-networkpolicy-manifests-a820-a822"></a>
 #### 11. No Kubernetes NetworkPolicy manifests (A.8.20, A.8.22)
+
+**Status 2026-10-12: resolved.** `charts/serviceops/templates/networkpolicy.yaml`.
+
 **Partially Implemented.** `charts/serviceops/templates/` has strong pod
 `securityContext` hardening but no `NetworkPolicy` resource restricting
 pod-to-pod traffic (e.g., worker should not need to reach the internet
@@ -1853,6 +1879,9 @@ not implement enforcement code here per this task's read-only-on-code scope.
 
 <a id="section-iso27001-gap_analysis--13-no-branch-protection--mandatory-code-review-policy-documented-a84-a825"></a>
 #### 13. No branch protection / mandatory code review policy documented (A.8.4, A.8.25)
+
+**Status 2026-10-12: partly resolved.** The `main` ruleset blocks deletion and force pushes and requires signed commits. Mandatory second-person review is not enforced (single maintainer).
+
 **Partially Implemented.** CLAUDE.md mandates a high production-grade bar for
 changes but this review found no documented requirement for review-before-
 merge or protected branches.
@@ -1863,6 +1892,9 @@ requirement should be traceable from here).
 
 <a id="section-iso27001-gap_analysis--14-key-rotation-for-settings_encryption_keysecret_key-undocumented-a824"></a>
 #### 14. Key rotation for `SETTINGS_ENCRYPTION_KEY`/`SECRET_KEY` undocumented (A.8.24)
+
+**Status 2026-10-12: open.** Still no rotation procedure. `API_TOKEN_PEPPER` is unset in the reference deployment, so token hashes depend on `SECRET_KEY`; introducing the pepper needs a planned token re-issue.
+
 **Partially Implemented.** Fernet encryption is used correctly for
 settings/secrets at rest, but no rotation procedure is documented — if
 `SETTINGS_ENCRYPTION_KEY` is ever compromised or rotated, there's no
@@ -1877,6 +1909,9 @@ convention.
 
 <a id="section-iso27001-gap_analysis--15-unverified-dedicated-securityauthz-test-coverage-a829"></a>
 #### 15. Unverified: dedicated security/authz test coverage (A.8.29)
+
+**Status 2026-10-12: resolved.** Dedicated security, tenant-isolation and MFA suites; a full cross-tenant route sweep found no leaks.
+
 **Unverified — treat as Gap until confirmed.** `tests/` exists but this
 review did not enumerate it for tenant-isolation-bypass or CSRF-bypass test
 cases specifically.
