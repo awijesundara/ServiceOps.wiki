@@ -1,5 +1,9 @@
 # ServiceOps implementation plan
 
+## 500-user performance evaluation — 2026-10-12
+
+B-436 sized ServiceOps for 500 all-day users on an isolated copy, fixed the two largest CPU costs (dashboard counting, pure-Python database driver) and deployed **v1.113.38** at Helm revision **185**. Production still runs one web pod; moving to four pods and a 2-CPU database is a pending decision. [Performance](Performance-Load-Test).
+
 ## Input stability — 2026-10-12
 
 B-435 makes malformed input answer 4xx instead of 500 across forms, POST routes and the API, on SQLite and PostgreSQL, with a reusable sweep (`tools/stability_fuzz.py`). **v1.113.36** is deployed at Helm revision **184**.

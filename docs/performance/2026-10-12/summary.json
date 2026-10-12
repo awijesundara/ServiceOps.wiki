@@ -1,0 +1,110 @@
+{
+ "r1-1pod-busy": {
+  "p50_ms": 60000,
+  "p95_ms": 60001,
+  "failure_rate": 0.9478,
+  "req_per_s": 7.0,
+  "hold_p50_ms": null,
+  "hold_p95_ms": null,
+  "hold_p99_ms": null
+ },
+ "r10-cand-4pod-normal": {
+  "p50_ms": 228,
+  "p95_ms": 7559,
+  "failure_rate": 0.0002,
+  "req_per_s": 43.6,
+  "hold_p50_ms": 94,
+  "hold_p95_ms": 1335,
+  "hold_p99_ms": 2872
+ },
+ "r11-v38-5pod-busy": {
+  "p50_ms": 4902,
+  "p95_ms": 28681,
+  "failure_rate": 0.0001,
+  "req_per_s": 41.4,
+  "hold_p50_ms": 5764,
+  "hold_p95_ms": 30146,
+  "hold_p99_ms": 35456
+ },
+ "r12-v38-4pod-normal-rush": {
+  "p50_ms": 898,
+  "p95_ms": 26823,
+  "failure_rate": 0.0005,
+  "req_per_s": 52.0,
+  "hold_p50_ms": 500,
+  "hold_p95_ms": 21030,
+  "hold_p99_ms": 41510
+ },
+ "r2-3pod-1cpu-busy": {
+  "p50_ms": 60000,
+  "p95_ms": 60001,
+  "failure_rate": 0.6792,
+  "req_per_s": 10.9,
+  "hold_p50_ms": null,
+  "hold_p95_ms": null,
+  "hold_p99_ms": null
+ },
+ "r3-v37-3pod-busy": {
+  "p50_ms": 17422,
+  "p95_ms": 60000,
+  "failure_rate": 0.0944,
+  "req_per_s": 28.4,
+  "hold_p50_ms": null,
+  "hold_p95_ms": null,
+  "hold_p99_ms": null
+ },
+ "r4-v37-5pod-busy": {
+  "p50_ms": 8292,
+  "p95_ms": 39230,
+  "failure_rate": 0.0292,
+  "req_per_s": 36.6,
+  "hold_p50_ms": null,
+  "hold_p95_ms": null,
+  "hold_p99_ms": null
+ },
+ "r5-v37-3pod-normal": {
+  "p50_ms": 14124,
+  "p95_ms": 60000,
+  "failure_rate": 0.0603,
+  "req_per_s": 29.0,
+  "hold_p50_ms": null,
+  "hold_p95_ms": null,
+  "hold_p99_ms": null
+ },
+ "r6-v37-5pod-normal": {
+  "p50_ms": 4890,
+  "p95_ms": 31896,
+  "failure_rate": 0.0002,
+  "req_per_s": 36.1,
+  "hold_p50_ms": null,
+  "hold_p95_ms": null,
+  "hold_p99_ms": null
+ },
+ "r7-cand-3pod-normal": {
+  "p50_ms": 117,
+  "p95_ms": 4659,
+  "failure_rate": 0,
+  "req_per_s": 44.4,
+  "hold_p50_ms": null,
+  "hold_p95_ms": null,
+  "hold_p99_ms": null
+ },
+ "r8-cand-3pod-busy": {
+  "p50_ms": 6441,
+  "p95_ms": 25488,
+  "failure_rate": 0.0001,
+  "req_per_s": 41.8,
+  "hold_p50_ms": 7934,
+  "hold_p95_ms": 26194,
+  "hold_p99_ms": 28258
+ },
+ "r9-cand-3pod-normal": {
+  "p50_ms": 190,
+  "p95_ms": 10788,
+  "failure_rate": 0,
+  "req_per_s": 42.6,
+  "hold_p50_ms": 78,
+  "hold_p95_ms": 1801,
+  "hold_p99_ms": 9124
+ }
+}

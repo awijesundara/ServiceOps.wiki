@@ -1,0 +1,26 @@
+# Isolated load-test copy of production (namespace perftest, homeserver-02).
+# Same image, resources and Gunicorn settings as production; test-only differences:
+# own PostgreSQL, no ingress, no uploads volume, no AI worker.
+replicaCount: 1
+allowSingleReplica: true
+deploymentProfile: production
+resources:
+  requests: {cpu: 50m, memory: 256Mi}
+  limits: {cpu: "1", memory: 1Gi}
+image:
+  repository: ghcr.io/awijesundara/serviceops-server
+  pinning: digest
+  tag: "441dd1c543a4d4ead48c69dea44d8324e376ac6c"
+  digest: sha256:814ca9746e68ca619b5d0b0cc4c7181d63a45fea66a75ad595516fbc00c20fc9
+existingSecret: serviceops-secrets
+existingBootstrapSecret: serviceops-bootstrap
+database: {mode: external, backupReference: "perftest: disposable load-test database, no backup"}
+uploads: {persistence: {enabled: true, existingClaim: perf-uploads}}
+ingress: {enabled: false}
+networkPolicy: {enabled: false}
+podDisruptionBudget: {enabled: false}
+nodeSelector: {kubernetes.io/hostname: homeserver-02}
+topologySpreadConstraints: []
+security: {csrfEnabled: true, sessionCookieSecure: true}
+proxy: {trustHeaders: true, enableHsts: true}
+ai: {workerEnabled: false}
