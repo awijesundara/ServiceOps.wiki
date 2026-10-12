@@ -659,10 +659,16 @@ global-search results, analytics, and overdue reporting where applicable.
 <a id="section-feature_catalog--rack-location-on-tickets"></a>
 #### Rack location on tickets
 
-- When a ticket's configuration item has a rack placement, agents see its
-  location under **Configuration item** (for example "Rack B4-12 · Tokyo DC1 ·
-  U22, front"); the link opens the **Affected CIs** tab.
-- Each rack-mounted CI in **Affected CIs** shows its rack and U position, and
+- When a ticket's configuration item has a rack placement, agents see an amber
+  location bar with a map pin under **Configuration item** (for example "Rack
+  B4-12 · Tokyo DC1 · U22, front" and **View location →**); it opens the
+  **Affected CIs** tab. On an incident, picking a different CI hides the bar
+  until the change is saved, so it never shows the previous CI's rack.
+- The CI's owning team is a read-only **CI owning team** field beside
+  **Configuration item** on incidents, changes, problems and the new-ticket
+  form. Other CI pickers (change governance, problem analysis, CMDB
+  relationships) show it as a line under the picker.
+- Each rack-mounted CI in **Affected CIs** shows a pin with its rack and U position, and
   the tab shows the same **Rack & network placement** card as the CI page:
   the compact front/rear elevation with the device highlighted, and **Open full
   rack view**. Further rack-mounted CIs are listed below the card.
