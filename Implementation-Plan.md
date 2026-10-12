@@ -1,5 +1,9 @@
 # ServiceOps implementation plan
 
+## Input stability — 2026-10-12
+
+B-435 makes malformed input answer 4xx instead of 500 across forms, POST routes and the API, on SQLite and PostgreSQL, with a reusable sweep (`tools/stability_fuzz.py`). **v1.113.36** is deployed at Helm revision **184**.
+
 ## Whole-application review — 2026-10-12
 
 B-434 re-reviewed the application and cross-checked every wiki page against the source and the running deployment. Second-factor sign-in now locks accounts on repeated wrong codes and refuses replayed codes; unknown usernames take as long as real ones; signed-in responses are not stored; the OpenAPI document lists every `/api/v1` route and a test keeps it complete. **v1.113.35** is deployed at Helm revision **183**, migration `20261012_0121`, after a restore-tested backup and provenance verification. Remaining operational items are listed in the backlog entry.

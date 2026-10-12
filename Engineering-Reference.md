@@ -1524,6 +1524,27 @@ The OpenAPI document (`/api/v1/openapi.json`) is written by hand in
 `serviceops_core/web/api.py`; `test_openapi_covers_every_api_route` fails when
 an `/api/v1` route is missing from it.
 
+### Input handling rules
+
+Malformed input is the caller's mistake and answers 4xx, never 500:
+
+- Read numbers and dates from forms with `form_int`, `parse_int` and
+  `parse_date` (`serviceops_core/request_values.py`), not `int()`; they answer
+  400 naming the field. Inside an existing `try` with a friendlier message,
+  keep that handling.
+- `serviceops_core/input_limits.py` rejects any request whose form, query or
+  JSON values contain a NUL character, and turns text longer than its column
+  into a 400 when a web request flushes it (PostgreSQL would fail with a
+  database error). Background jobs keep their own handling.
+- Check unique fields before inserting (see asset tags), and validate ids
+  chosen from a list against the same tenant-scoped query that built it.
+- `tools/stability_fuzz.py` requests every page, submits every form empty and
+  with wrong-type, overlong and NUL values, sweeps every POST route as admin,
+  agent, requester and manager, and sends malformed JSON to every API route.
+  Run it against an empty disposable database (SQLite by default,
+  `FUZZ_DB_URL` for PostgreSQL) before a release that changes forms; it
+  exits non-zero when any route answers 500.
+
 ### Syslog forwarding boundaries
 
 `serviceops_core/syslog_forwarding.py` uses a daemon worker and a 1,024-record bounded queue. Request threads enqueue already redacted/formatted messages without remote socket I/O. Records larger than 60,000 bytes are retained locally and produce a rate-limited warning. Socket operations have a two-second timeout; destination failures suppress further attempts for 30 seconds, with a local warning at most once per minute. Forwarder warnings bypass the remote handler to avoid recursive failures. TLS uses verified default SSL context; web and both workers read startup settings after database/migration initialization. Global receiver settings use the existing installation-settings administrator boundary.
