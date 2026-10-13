@@ -48,10 +48,10 @@ Raw numbers: [`summary.json`](https://raw.githubusercontent.com/wiki/awijesundar
 
 | Change | Expected effect |
 |---|---|
-| Poll every 60 s instead of 25 s | About 12 fewer requests/s for 500 users (−35% of traffic) |
+| Poll every 60 s instead of 25 s | Superseded (B-439): one tab per browser checks, unchanged checks are bodiless 304s, and with the live stream the check runs every 2 minutes |
 | Request-scoped caching of permission and settings lookups (in progress) | Fewer of the 30–40 queries per page; lowers PostgreSQL CPU |
-| Trigram index for search (needs the `pg_trgm` extension) | Search query 98 ms, expected to drop to a few ms |
-| Static files from the offload sidecar (`web.staticOffload`) | Frees app slots during the morning sign-in rush |
+| Trigram index for search (needs the `pg_trgm` extension) | Done (B-442): most columns already had indexes; comments and ticket numbers did not, and an OR with a comment subquery forced full scans. Ticket search query 86–310 ms → 1–2 ms on 20,000 tickets and 40,000 comments |
+| Static files from the offload sidecar (`web.staticOffload`) | Done: enabled in production since Helm revision 187 |
 
 ## History: 2026-10-10 run against production
 

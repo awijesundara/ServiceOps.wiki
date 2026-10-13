@@ -19,6 +19,7 @@
 | Live communication: ETag'd checks, one checking tab per browser, server-sent events via PostgreSQL `LISTEN/NOTIFY`, worker wake-up, browser Web Push (B-439) | 1.113.40 |
 | Task board drop into empty lanes; approval chains link records, larger history toggle (B-440) | 1.113.40 |
 | Optional RT reference on changes with automatic fetch (B-441) | 1.113.40 |
+| Search indexes and faster ticket search, per-tenant asset tags, SCIM paging, live work lists, dead MFA helper removed (B-442) | Committed, next release |
 
 **Deep QA before v1.113.40 (2026-10-13)**
 
@@ -45,13 +46,12 @@
 
 **Next engineering work**
 
+The previous list is done (B-442, committed locally for the next release after v1.113.40 is deployed). Remaining candidates:
+
 | Work | Why |
 |---|---|
-| Trigram index for search | Search query 98 ms at 20,000 tickets |
-| Asset tags unique per tenant (migration) | A tag used in one tenant is refused in another |
-| SCIM user list paging | The list returns every user in one response |
-| Live updates for lists (task board, queues) over the event stream | Today only notifications and the open record update live |
-| Remove the unused `app.verify_mfa_code` | Dead code since B-434 |
+| Live updates for approvals and notifications pages | They still rely on the bell and timed checks |
+| Translations for strings added since 2026-10-11 | Other languages show English for the new live-update, Web Push and RT texts |
 
 ## 500-user performance evaluation — 2026-10-12
 

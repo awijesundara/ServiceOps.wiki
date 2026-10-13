@@ -25,6 +25,18 @@ Follows `20261011_0119`. Adds per-field visibility for public profiles on user p
 
 Follows `20261011_0120`. Adds the nullable `user.mfa_last_totp_step` (bigint): the time step of the last accepted TOTP code, so the same code cannot sign in twice. Existing users start with no recorded step. Verified on PostgreSQL 17 from an empty database to head, then a one-revision downgrade and roll-forward with 20,098 seeded records: data preserved.
 
-Current head: `20261012_0121`.
+## Web Push subscriptions — 20261013_0122
+
+Follows `20261012_0121`. Adds the `web_push_subscription` table (per-browser push endpoints, keys encrypted at rest, unique endpoint hash). Additive; the downgrade drops the new table.
+
+## Search indexes for comments and numbers — 20261013_0123
+
+Follows `20261013_0122`. PostgreSQL only: trigram (GIN) indexes on `comment.body`, `ticket.number` and `configuration_item.description`, so global search no longer reads every comment and ticket (20,000 tickets and 40,000 comments: ticket search query 86–310 ms → 1–2 ms). Other databases skip it. Downgrade drops the indexes; round trip verified.
+
+## Asset tags unique per tenant — 20261013_0124
+
+Follows `20261013_0123`. **Contract** revision (runs after 1.113.40): replaces the installation-wide `UNIQUE (asset_tag)` with a unique index on `(tenant_id, lower(asset_tag))`, so two tenants may use the same tag while a tenant still cannot repeat one in any letter case. Earlier application versions keep working (they check tags across all tenants before inserting). On SQLite the table is rebuilt. The downgrade restores the global constraint and fails, as it must, while two tenants share an identical tag. Verified on PostgreSQL and on SQLite with column- and table-level constraints.
+
+Current head: `20261013_0124`.
 
 Take and restore-test a backup before deployment. Run the chart's migration job, then roll out matching application and worker images. Helm upgrades use `--wait` without `--atomic`, because committed migrations must not automatically roll back to an incompatible application image. Never manually stamp the schema version. [Deployment and recovery](Deployment-and-Recovery) records the acceptance process.

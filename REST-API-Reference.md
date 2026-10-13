@@ -702,6 +702,7 @@ change approval and CTASK progress made directly in ServiceOps.
 
 ```http
 GET    /scim/v2/Users?filter=userName eq "jsmith"
+GET    /scim/v2/Users?startIndex=201&count=200
 POST   /scim/v2/Users
 GET    /scim/v2/Users/{id}
 PUT    /scim/v2/Users/{id}
@@ -720,8 +721,11 @@ tenant.
 - **Update** accepts `active`, `displayName` and `emails`. `PATCH` supports the
   `add` and `replace` operations only.
 - **Delete** deactivates the user and ends their sessions; history is kept.
-- **List** supports only the filter `userName eq "value"` and returns every
-  matching user in one response (no paging).
+- **List** supports only the filter `userName eq "value"` and pages as in
+  RFC 7644 §3.4.2.4: `startIndex` (1-based, default 1) and `count` (default and
+  maximum 200). `totalResults` is the full number of matches; request the next
+  page with `startIndex` increased by `itemsPerPage`. A non-integer value
+  returns `400`.
 
 ## 14. Current compatibility boundary
 
