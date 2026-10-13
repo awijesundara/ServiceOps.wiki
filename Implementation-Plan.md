@@ -1,5 +1,40 @@
 # ServiceOps implementation plan
 
+## Status and next steps — 2026-10-13
+
+**Running now:** candidate `e0015c3` (1.113.39 source plus the UI fixes below), Helm revision **186**, migration `20261012_0121`, from the in-cluster registry. By the owner's direction, changes are deployed as candidates without pushing; a stable release is cut when the owner asks.
+
+**Done (2026-10-12 to 2026-10-13)**
+
+| Item | Where |
+|---|---|
+| CI owning-team field only on main pickers; stale rack bar hidden (B-433) | 1.113.34 |
+| Whole-application review: MFA lockout and single-use codes, equal-time unknown usernames, `no-store`, complete OpenAPI, worker `PUBLIC_BASE_URL` (B-434) | 1.113.35 |
+| Malformed input answers 400, never 500; improvement owner tenant check; stability sweep tool (B-435) | 1.113.36 |
+| 500-user evaluation; dashboard counts in SQL; compiled database driver (B-436) | 1.113.37, 1.113.38 |
+| Review fixes: atomic TOTP replay guard, reset on re-enrolment, length check on changed values only (B-437) | 1.113.39 (in candidate) |
+| Compact "View location" link; assignee profile avatar instead of a duplicate name link; plain name links; aligned profile panels; My tasks shows only my teams (B-438) | candidate `e0015c3` |
+
+**Waiting on the owner**
+
+1. Scale production for 500 users: 4 web pods (1 CPU each) and PostgreSQL at 2 CPU. Needs both nodes and departs from the one-replica rule. [Performance](Performance-Load-Test)
+2. Commit and release the request-scoped permission caches (reviewed, all tests pass, 3–9 fewer queries per page). They are uncommitted in the local checkout. Consider a smaller Gunicorn `max-requests` than 10,000.
+3. Cut a stable release of the running candidate.
+4. Grant the deployment token write access to `awijesundara/k8s` so deployment history can be pushed. It is 10 commits ahead.
+5. Delete superseded GitHub releases and tags (v1.113.30 to v1.113.38). The automated session was not permitted to.
+6. Plan `API_TOKEN_PEPPER` (re-issues every API and mobile token), set `METRICS_TOKEN`, and document key rotation.
+
+**Next engineering work**
+
+| Work | Why |
+|---|---|
+| Notification poll every 60 s instead of 25 s | About 35% less traffic at 500 users |
+| Trigram index for search | Search query 98 ms at 20,000 tickets |
+| Asset tags unique per tenant (migration) | A tag used in one tenant is refused in another |
+| SCIM user list paging | The list returns every user in one response |
+| Remove the unused `app.verify_mfa_code` | Dead code since B-434 |
+| Clean up completed one-off backup and restore Jobs in `operations` | They accumulate |
+
 ## 500-user performance evaluation — 2026-10-12
 
 B-436 sized ServiceOps for 500 all-day users on an isolated copy, fixed the two largest CPU costs (dashboard counting, pure-Python database driver) and deployed **v1.113.38** at Helm revision **185**. Production still runs one web pod; moving to four pods and a 2-CPU database is a pending decision. [Performance](Performance-Load-Test).
