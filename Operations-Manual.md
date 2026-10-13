@@ -858,6 +858,14 @@ global-search results, analytics, and overdue reporting where applicable.
   including encrypted credentials, sender identity, Reply-To and TLS policy.
 - LDAP/AD authentication and sync; Keycloak OIDC; NetBox sync; RT migration;
   monitoring ingestion; and configured SMTP email delivery.
+- Live updates: new notifications and changes to the open record arrive
+  through a server-sent event stream (PostgreSQL `LISTEN/NOTIFY`), with timed
+  checks as fallback; optional browser desktop notifications (Web Push). See
+  [Live updates](Deployment-and-Recovery#section-deployment--live-updates).
+- RT change reference (optional, `RT_CHANGE_LINK_ENABLED` under the RT
+  connection): a new change can name an RT ticket and fetch its subject,
+  description, requestors and queue-mapped team; change managers can link an
+  existing change. The change records the RT link and a work note; RT is only read.
 - RT import supports URL/token/CA/query/status mapping, dry run, queued job,
   incident/change/event mapping, priority/state/user/team/time/custom-field/
   correspondence/attachment preservation, external IDs, and duplicate

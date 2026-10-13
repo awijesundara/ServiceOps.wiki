@@ -763,6 +763,20 @@ passkey sign-in) and return `403` to API-key clients.
 | `GET /api/v1/mobile/tickets/{number}/details`, `/rack-placements`, `/attachments`, `/attachments/{id}/download` | Mobile aliases of the ticket resources |
 | `GET`, `DELETE /api/v1/auth/passkeys`, `POST /api/v1/auth/passkeys/register/options`, `/register/complete` | Manage the user's passkeys |
 
+## Browser session endpoints
+
+These routes serve the web pages and use the signed-in browser session and its CSRF token; they are not API-client contracts.
+
+| Method and path | Purpose |
+|---|---|
+| `GET /notifications/poll` | Unread count and latest notifications; sends an `ETag` and answers `304` to a matching `If-None-Match` |
+| `GET /events/auth?watch=ticket:N,…` | Used by the events service: the signed-in user, tenant and the watched records the user may see |
+| `GET /events/stream?watch=ticket:N&notifications=1` | Server-sent events: `hello`, `notification`, `ticket`, `resync`, `signed-out` (events service) |
+| `GET /push/config` | Whether Web Push is enabled and the VAPID public key |
+| `POST /push/subscriptions`, `DELETE /push/subscriptions` | Save or remove this browser's push subscription (`endpoint`, `keys.p256dh`, `keys.auth`) |
+| `GET /changes/rt-preview?rt_id=N` | Agents: RT ticket summary for a new change (when `RT_CHANGE_LINK_ENABLED`) |
+| `POST /ticket/{id}/rt-link` | Change managers: link an existing change to an RT ticket |
+
 The OpenAPI document at `/api/v1/openapi.json` lists every `/api/v1` route; a
 test fails when a new route is missing from it.
 

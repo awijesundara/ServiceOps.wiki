@@ -2,7 +2,9 @@
 
 ## Status and next steps — 2026-10-13
 
-**Running now:** candidate `e0015c3` (1.113.39 source plus the UI fixes below), Helm revision **186**, migration `20261012_0121`, from the in-cluster registry. By the owner's direction, changes are deployed as candidates without pushing; a stable release is cut when the owner asks.
+**Released:** **v1.113.40** (release commit `7411091`, image `ghcr.io/awijesundara/serviceops-server@sha256:eaceee78…ea0b`, SLSA provenance verified). It contains B-438 to B-441 and migration `20261013_0122`.
+
+**Running now:** candidate `60fc1cb` (the same features before final QA fixes), Helm revision **188**, migration `20261013_0122`, events service and nginx edge enabled. A restore-tested backup for the release upgrade was taken (`serviceops-20261013T143803Z.dump`: 1,038 users, 322 tickets, 132 tables). The release upgrade waits for the owner's go-ahead.
 
 **Done (2026-10-12 to 2026-10-13)**
 
@@ -12,28 +14,44 @@
 | Whole-application review: MFA lockout and single-use codes, equal-time unknown usernames, `no-store`, complete OpenAPI, worker `PUBLIC_BASE_URL` (B-434) | 1.113.35 |
 | Malformed input answers 400, never 500; improvement owner tenant check; stability sweep tool (B-435) | 1.113.36 |
 | 500-user evaluation; dashboard counts in SQL; compiled database driver (B-436) | 1.113.37, 1.113.38 |
-| Review fixes: atomic TOTP replay guard, reset on re-enrolment, length check on changed values only (B-437) | 1.113.39 (in candidate) |
-| Compact "View location" link; assignee profile avatar instead of a duplicate name link; plain name links; aligned profile panels; My tasks shows only my teams (B-438) | candidate `e0015c3` |
+| Review fixes: atomic TOTP replay guard, reset on re-enrolment, length check on changed values only (B-437) | 1.113.39 |
+| Compact "View location" link; assignee profile avatar; plain name links; aligned profile panels; My tasks shows only my teams (B-438) | 1.113.40 |
+| Live communication: ETag'd checks, one checking tab per browser, server-sent events via PostgreSQL `LISTEN/NOTIFY`, worker wake-up, browser Web Push (B-439) | 1.113.40 |
+| Task board drop into empty lanes; approval chains link records, larger history toggle (B-440) | 1.113.40 |
+| Optional RT reference on changes with automatic fetch (B-441) | 1.113.40 |
+
+**Deep QA before v1.113.40 (2026-10-13)**
+
+| Check | Result |
+|---|---|
+| Full unit and integration suite (4 chunks) | 1,789 passed, 0 failed |
+| Browser smoke: desktop, mobile, wide, keyboard, focus, reduced motion, 320 px reflow, axe | 100 passed (found and fixed: pages requested `/events/stream` where it is not routed, a console 404) |
+| Opt-in browser tests: AI (PostgreSQL), rack location, admin assignment | 29 passed; two AI tests described the earlier interface and were updated |
+| Feature browser QA (board, approvals, RT fetch, no script errors) | 15/15 |
+| PostgreSQL live signals, events service end to end, worker wake | Passed |
+| Stability fuzz, every page/form/POST/API, four roles, SQLite and PostgreSQL | 0 failing routes |
+| Cross-tenant sweep of every id-based route | 3,710 requests, no leaks |
+| Lint (ruff), CodeQL, supply-chain gate | Passed |
 
 **Waiting on the owner**
 
-1. Scale production for 500 users: 4 web pods (1 CPU each) and PostgreSQL at 2 CPU. Needs both nodes and departs from the one-replica rule. [Performance](Performance-Load-Test)
-2. Commit and release the request-scoped permission caches (reviewed, all tests pass, 3–9 fewer queries per page). They are uncommitted in the local checkout. Consider a smaller Gunicorn `max-requests` than 10,000.
-3. Cut a stable release of the running candidate.
-4. Grant the deployment token write access to `awijesundara/k8s` so deployment history can be pushed. It is 10 commits ahead.
-5. Delete superseded GitHub releases and tags (v1.113.30 to v1.113.38). The automated session was not permitted to.
+1. Approve the production upgrade to v1.113.40 (backup ready; values prepared).
+2. Scale production for 500 users: 4 web pods (1 CPU each) and PostgreSQL at 2 CPU. Needs both nodes and departs from the one-replica rule. [Performance](Performance-Load-Test)
+3. Commit and release the request-scoped permission caches (reviewed, all tests pass, 3–9 fewer queries per page). They are uncommitted in the local checkout. Consider a smaller Gunicorn `max-requests` than 10,000.
+4. Grant the deployment token write access to `awijesundara/k8s` so deployment history can be pushed.
+5. Delete superseded GitHub releases and tags (v1.113.30 to v1.113.38) and completed one-off Jobs in `operations`.
 6. Plan `API_TOKEN_PEPPER` (re-issues every API and mobile token), set `METRICS_TOKEN`, and document key rotation.
+7. Enable Web Push (`WEB_PUSH_ENABLED`) and the RT change link (`RT_CHANGE_LINK_ENABLED`) when wanted; both are off by default.
 
 **Next engineering work**
 
 | Work | Why |
 |---|---|
-| Notification poll every 60 s instead of 25 s | About 35% less traffic at 500 users |
 | Trigram index for search | Search query 98 ms at 20,000 tickets |
 | Asset tags unique per tenant (migration) | A tag used in one tenant is refused in another |
 | SCIM user list paging | The list returns every user in one response |
+| Live updates for lists (task board, queues) over the event stream | Today only notifications and the open record update live |
 | Remove the unused `app.verify_mfa_code` | Dead code since B-434 |
-| Clean up completed one-off backup and restore Jobs in `operations` | They accumulate |
 
 ## 500-user performance evaluation — 2026-10-12
 

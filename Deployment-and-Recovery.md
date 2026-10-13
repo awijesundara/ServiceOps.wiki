@@ -1183,6 +1183,10 @@ Every key below is edited in **Administration → Settings** and may be pre-set 
 | `APNS_PRIVATE_KEY` | APNs private key | secret |
 | `APNS_PROXY_MODE` | iOS push notification proxy | `default` |
 | `APNS_PROXY_URL` | Custom iOS push notification proxy (HTTP/HTTPS, used only when the mode above is custom) | secret |
+| `WEB_PUSH_ENABLED` | Enable browser desktop notifications (Web Push) | `false` |
+| `WEB_PUSH_CONTACT` | Web Push contact email (shared with browser push services; falls back to `SUPPORT_EMAIL`) | — |
+| `WEB_PUSH_PROXY_MODE` | Browser push notification proxy | `default` |
+| `WEB_PUSH_PROXY_URL` | Custom browser push notification proxy (HTTP/HTTPS, used only when the mode above is custom) | secret |
 | `SMTP_PORT` | SMTP port | `587` |
 | `SMTP_SECURITY` | SMTP transport security | `starttls` |
 | `SMTP_STARTTLS` | Require SMTP STARTTLS (legacy) | `true` |
@@ -1261,9 +1265,31 @@ Every key below is edited in **Administration → Settings** and may be pre-set 
 | `RT_API_TOKEN` | RT API token | secret |
 | `RT_CA_CERT` | RT CA certificate (PEM, only needed if RT uses an internal CA) | — |
 | `RT_TLS_INSECURE` | Skip RT TLS certificate verification (insecure — last resort, prefer the CA certificate above) | `false` |
+| `RT_CHANGE_LINK_ENABLED` | Let changes reference an RT ticket (fetch its details into the change) | `false` |
 | `RT_PROXY_MODE` | Request Tracker proxy | `default` |
 | `RT_PROXY_URL` | Custom Request Tracker proxy (HTTP/HTTPS, used only when the mode above is custom) | secret |
 
+
+<a id="section-deployment--live-updates"></a>
+### Live updates and browser notifications
+
+Signed-in pages learn about new notifications and changes to the record on screen through a server-sent event stream at `/events/stream`. It is served by a separate events service (`tools/events_server.py`) that listens on PostgreSQL `LISTEN serviceops_events`; the application sends those signals with `pg_notify` when a transaction commits. The events service authorises each browser by calling the web application's `GET /events/auth` with the browser's cookie and re-checks it every five minutes. Signals carry only ids; the page then fetches what it may see through the normal routes. The outbox worker listens on `serviceops_outbox` so queued email, chat and push deliveries start at once.
+
+Only one tab per browser keeps the stream open (Web Locks); other tabs receive its results over `BroadcastChannel`. Without the stream, pages check `/notifications/poll` every 25 s (60 s when idle or hidden), and the server answers `304 Not Modified` when nothing changed. With the stream open, a backstop check runs every 2 minutes.
+
+**Helm.** `events.enabled` (default `true`) deploys the events service. The route `/events/stream` is added to the web pod's nginx edge (`web.staticOffload.enabled: true`) or to the Ingress. The web pods get `LIVE_EVENTS_ENABLED=true` only when one of those routes exists, so pages never request a stream that is not routed. Docker Compose and single-host installs do not run the events service and use timed checks.
+
+| Variable (events service) | Purpose | Default |
+|---|---|---|
+| `DATABASE_URL` | PostgreSQL connection used for `LISTEN` | required |
+| `EVENTS_PORT` | Listening port | `8090` |
+| `EVENTS_AUTH_URL` | Web application's `/events/auth` URL | `http://127.0.0.1:8080/events/auth` |
+| `EVENTS_MAX_CONNECTIONS` | Open streams per events pod | `5000` |
+| `EVENTS_MAX_PER_USER` | Open streams per user | `20` |
+| `EVENTS_HEARTBEAT_SECONDS` | Keep-alive comment interval | `25` |
+| `LIVE_EVENTS_ENABLED` (web) | Pages open `/events/stream` | `false` (Helm sets it) |
+
+**Browser desktop notifications (Web Push).** An administrator enables `WEB_PUSH_ENABLED`; each user then turns on desktop notifications under **Preferences**. ServiceOps creates its own VAPID key pair on first use and stores the private key encrypted. Messages are encrypted for each browser (RFC 8291) and signed (RFC 8292), and sent only to the browser push services (Google, Mozilla, Apple, Microsoft); other endpoints are refused. Outbound requests honour `WEB_PUSH_PROXY_MODE`. A browser that unsubscribes (push service answers 404 or 410) is removed.
 
 <a id="section-deployment--security-checklist"></a>
 ### Security checklist
