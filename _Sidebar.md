@@ -24,6 +24,8 @@
 
 [[Implementation plan|Implementation-Plan]]
 
+[[Project management plan|Project-Management-Plan]]
+
 [[Current backlog|Backlog]]
 
 [[Backlog history|Backlog-History-2026-10-09]]

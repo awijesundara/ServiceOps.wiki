@@ -44,6 +44,10 @@
 6. Plan `API_TOKEN_PEPPER` (re-issues every API and mobile token), set `METRICS_TOKEN`, and document key rotation.
 7. Enable Web Push (`WEB_PUSH_ENABLED`) and the RT change link (`RT_CHANGE_LINK_ENABLED`) when wanted; both are off by default.
 
+**Project management (started 2026-10-14)**
+
+A six-phase release programme brings Jira and ClickUp capabilities into ServiceOps as a module of its own, connected to incidents, problems and changes: [Project management plan](Project-Management-Plan) (B-443 to B-448). Phase 1, projects and work items, is in progress.
+
 **Next engineering work**
 
 The previous list is done (B-442, committed locally for the next release after v1.113.40 is deployed). Remaining candidates:
