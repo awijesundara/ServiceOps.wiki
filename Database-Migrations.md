@@ -37,6 +37,10 @@ Follows `20261013_0122`. PostgreSQL only: trigram (GIN) indexes on `comment.body
 
 Follows `20261013_0123`. **Contract** revision (runs after 1.113.40): replaces the installation-wide `UNIQUE (asset_tag)` with a unique index on `(tenant_id, lower(asset_tag))`, so two tenants may use the same tag while a tenant still cannot repeat one in any letter case. Earlier application versions keep working (they check tags across all tenants before inserting). On SQLite the table is rebuilt. The downgrade restores the global constraint and fails, as it must, while two tenants share an identical tag. Verified on PostgreSQL and on SQLite with column- and table-level constraints.
 
-Current head: `20261013_0124`.
+## Project management — 20261014_0125
+
+Follows `20261013_0124`. Additive: tables `project`, `project_member`, `project_status`, `work_item`, `work_item_assignee`, `work_item_watcher`, `work_item_label`, `work_item_comment`, `work_item_history` and `work_item_link`, plus the nullable `file_attachment.work_item_id`. Every table carries `tenant_id`; project keys are unique per tenant and work item numbers unique per project. The downgrade drops them, looking up constraint names so it works on a migrated database and on one built fresh by the baseline revision. Verified on PostgreSQL 17 from both.
+
+Current head: `20261014_0125`.
 
 Take and restore-test a backup before deployment. Run the chart's migration job, then roll out matching application and worker images. Helm upgrades use `--wait` without `--atomic`, because committed migrations must not automatically roll back to an incompatible application image. Never manually stamp the schema version. [Deployment and recovery](Deployment-and-Recovery) records the acceptance process.

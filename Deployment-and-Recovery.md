@@ -1155,6 +1155,8 @@ Every key below is edited in **Administration → Settings** and may be pre-set 
 | `DASHBOARD_SHOW_SLA_WIDGETS` | Show SLA breached / at-risk widgets | `true` |
 | `DASHBOARD_SHOW_RECENT` | Show "Recently updated" | `true` |
 | `SLA_AT_RISK_HOURS` | SLA "at risk" warning window (hours) | `4` |
+| `PROJECTS_ENABLED` | Enable project management (projects, boards, work items) | `false` |
+| `PROJECTS_CREATORS` | Who can create projects: `everyone`, `agent`, `manager` or `admin` | `manager` |
 
 **My Workspace widgets.** Which widgets are available for users to add to their personal My Workspace page.
 

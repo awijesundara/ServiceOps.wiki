@@ -57,6 +57,8 @@ Available scopes:
 | `knowledge:read` | MCP tool: search the knowledge base |
 | `approvals:read` | MCP tool: list the acting user's pending approvals |
 | `users:provision` | SCIM 2.0 user provisioning (§13c); the acting user must also be a security administrator |
+| `projects:read` | Read projects and work items the acting user can see (§13d) |
+| `projects:write` | Create and change work items and add comments (§13d) |
 
 ## 3. Authentication and common headers
 
@@ -726,6 +728,27 @@ tenant.
   maximum 200). `totalResults` is the full number of matches; request the next
   page with `startIndex` increased by `itemsPerPage`. A non-integer value
   returns `400`.
+
+## 13d. Projects and work items
+
+Requires project management to be enabled. The API client acts as its acting user, so private projects and project roles apply.
+
+| Method and path | Scope | Purpose |
+|---|---|---|
+| `GET /api/v1/projects` | `projects:read` | Projects the acting user can see, with statuses |
+| `GET /api/v1/projects/{key}` | `projects:read` | One project |
+| `GET /api/v1/projects/{key}/work-items` | `projects:read` | Work items; filters `q`, `type`, `status` (id), `category` (`todo`, `in_progress`, `done`, `open`), `priority`, `assignee` (user id, `me`, `none`), `label`, `epic` (id); `limit` 1–200 and `cursor` (last work item number) |
+| `POST /api/v1/projects/{key}/work-items` | `projects:write` | Create; needs `Idempotency-Key`. Fields: `title` (required), `description`, `type`, `status_id`, `priority`, `assignee_ids`, `labels` (list), `parent_key`, `start_date`, `due_date`, `story_points`, `estimate_minutes` |
+| `GET /api/v1/work-items/{key}` | `projects:read` | One work item with comments |
+| `PATCH /api/v1/work-items/{key}` | `projects:write` | Change the fields sent |
+| `POST /api/v1/work-items/{key}/comments` | `projects:write` | `{"body": "..."}`; `@username` mentions notify |
+
+```bash
+curl -s -X POST "$BASE/api/v1/projects/WEB/work-items" \
+  -H "Authorization: Bearer $TOKEN" -H "Idempotency-Key: $(uuidgen)" \
+  -H "Content-Type: application/json" \
+  -d '{"title": "Fix login timeout", "type": "bug", "priority": "high", "labels": ["auth"]}'
+```
 
 ## 14. Current compatibility boundary
 

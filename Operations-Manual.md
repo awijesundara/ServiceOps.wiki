@@ -1101,6 +1101,39 @@ reporting credential and recovery objective remain unchanged.
   physical device, and HTTPS-reachable ServiceOps deployment.
 
 <a id="section-feature_catalog--24-explicit-boundaries"></a>
+### 23f. Project management ([B-443](Backlog))
+
+Off until an administrator turns on **Enable project management** (Administration → Settings → Workspace defaults). **Who can create projects** chooses everyone, agents and above, managers and administrators (default), or administrators only. The menu then shows **Projects** with *All projects* and *My work items*. [Plan and later phases](Project-Management-Plan).
+
+- **Projects** have a key (the prefix of every work item number, for example `WEB-12`, fixed once created), a name, description, lead, colour and access:
+  - **private**: members only;
+  - **open**: everyone in the organisation can read it.
+
+  Archiving makes a project read-only and hides it from the list.
+- **Roles:**
+  - project administrators manage settings, members and statuses;
+  - members create and change work items;
+  - viewers read and comment;
+  - organisation administrators can manage every project.
+
+  Any active user can be a member, including users whose ServiceOps role is requester.
+- **Statuses** are the board columns. Each belongs to a category (To do, In progress, Done) and may have a work-in-progress limit; the column turns red when the limit is exceeded. A status can be deleted only after choosing where its work items go.
+- **Work items:**
+  - types: epic, story, task, bug and subtask. Stories, tasks and bugs may belong to an epic; a subtask belongs to a story, task or bug;
+  - fields: summary, description, status, priority (highest to lowest), assignees (up to 10 project members), labels, start and due dates, story points and an estimate in hours;
+  - every change is kept in the History tab. Comments notify `@mentioned` people who can see the project, and watchers (the reporter, assignees and commenters, plus anyone who chooses **Watch**);
+  - attachments use the same file checks, malware scanning and storage as ticket attachments.
+- **Links:** *blocks*, *relates to* and *duplicates* link work items to each other, and to incidents, changes and problems the user can see. Those records list their **Project work items**.
+- **Board:**
+  - drag cards between columns to change status, or within a column to reorder them; quick-add in each column;
+  - group rows by assignee or epic, and filter by assignee, type, priority, epic, label or text;
+  - epics are planned on the list and are not shown as cards.
+
+  Keyboard users change status from the work item page or the list.
+- **List:** the same filters, plus grouping (status, type, assignee, epic), sorting (rank, priority, due date, updated, created, key) and inline status changes, 100 per page.
+- **Live updates:** boards and work items show a notice when someone else changes them.
+- **Search:** global search finds work items by key or words. People see only projects they can view.
+
 ### 24. Explicit boundaries
 
 ServiceOps does **not** claim these as complete built-in capabilities:

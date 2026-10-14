@@ -78,6 +78,16 @@ These are large separate products. The docs in phase 4 are edited by one person 
 
 ### Phase 1 — Projects and work items (B-443)
 
+**Status 2026-10-14:** implemented and tested on branch `pm-20261014`; not yet released. See the [backlog](Backlog) entry for the evidence.
+
+**Built beyond the original list:**
+- a project overview: progress, open work by person, type and priority, epic progress, overdue items and recent activity;
+- board columns that show the first 50 cards, with the rest on the list.
+
+**Deferred to later phases:**
+- keyboard drag on the board. Keyboard users change status on the work item page or the list;
+- notification preference entries for work item events.
+
 - **Projects:**
   - key, name, description, lead, colour, visibility (private or open to the organisation), archive;
   - members with project roles.
