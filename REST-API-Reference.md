@@ -77,6 +77,21 @@ blocks authentication. Existing mobile sessions retain their current credential
 version during migration. Mobile activity is authorized as the signed-in
 user and audited with authoritative user and app/device attribution.
 
+The app discovers the sign-in methods a server offers with unauthenticated
+`GET /api/v1/auth/mobile/methods`, which returns `local`, `ldap`, `passkeys`,
+`keycloak` and `cloudflare_access` booleans. Two single sign-on routes issue the
+same mobile session as the password route:
+
+- `POST /api/v1/auth/mobile/cloudflare-access` with the Cloudflare Access
+  `CF_Authorization` JWT in `Cf-Access-Jwt-Assertion` (and optional
+  `mfa_code`). The token's signature, audience, issuer and expiry are verified;
+  exactly one active account must have its email; lockout and MFA apply.
+- Keycloak: open `/auth/keycloak/mobile/start?code_challenge=…&state=…` (PKCE
+  S256) in the system browser; it returns to `serviceops://keycloak?code=…&state=…`
+  (or `error=access_denied|mfa_assurance|link_refused|inactive|failed`). Redeem
+  the code within two minutes, once, with `POST
+  /api/v1/auth/mobile/keycloak/exchange` and `{"code": …, "code_verifier": …}`.
+
 Ticket attachment access uses the same bearer identity and `tickets:read`
 scope. `GET /api/v1/tickets/{number}/attachments` returns `id`, `fileName`,
 `contentType`, `byteSize`, `createdAt`, and an authenticated relative

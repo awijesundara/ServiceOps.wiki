@@ -637,7 +637,12 @@ flow and this redirect URI:
 
 ```text
 https://serviceops.example.com/auth/keycloak/callback
+https://serviceops.example.com/auth/keycloak/mobile/callback
 ```
+
+The second URI is for the iOS app: it signs in through the system browser and
+returns to the app (`serviceops://keycloak`) with a single-use code bound to
+the app's PKCE challenge. Leave it out if the app should not offer Keycloak.
 
 Enable `openid profile email` and include realm roles in the ID token when
 role mapping is needed. `KEYCLOAK_ROLE_MAPPINGS` maps realm role names to
