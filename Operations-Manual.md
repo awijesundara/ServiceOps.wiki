@@ -1134,6 +1134,43 @@ Off until an administrator turns on **Enable project management** (Administratio
 - **Live updates:** boards and work items show a notice when someone else changes them.
 - **Search:** global search finds work items by key or words. People see only projects they can view.
 
+**Phase 2 additions** ([B-449](Backlog)):
+
+- **Resolution:** set when a work item reaches a done status (the organisation's default, or the one chosen) and cleared when it is reopened. Administrators manage the list under *Projects → Project settings*.
+- **Components:**
+  - each has an optional lead and a default assignee (component lead, project lead, unassigned, or the project default);
+  - the project's own default assignee is *unassigned* or *project lead*;
+  - new work with nobody chosen goes to that default.
+- **Releases (versions):**
+  - fix and affects versions on work items;
+  - the Releases tab shows progress per version;
+  - releasing can move unfinished work to another version;
+  - versions can be unreleased, archived, merged or deleted (choosing where their work goes);
+  - each version has a page with its work items and release notes.
+- **Time tracking:**
+  - original and remaining estimates, and logged time, written like Jira (`1w 2d 4h 30m`);
+  - *Log work* records time spent and adjusts the remaining estimate automatically, leaves it, sets it, or reduces it;
+  - the working day and week behind `d` and `w` are set under Project settings.
+- **More work item fields and actions:**
+  - environment, flag (blocked), votes (not on work you reported or on resolved work) and stars;
+  - assign to me, and changing the reporter (project administrators);
+  - clone, with subtasks, links and attachments; each copied attachment is its own file;
+  - move to another project: a new key, the old key keeps working, subtasks move with it, and components and versions are removed;
+  - convert between subtask and standard types;
+  - share with people, and a printable view.
+- **Comments:**
+  - Markdown, as are descriptions;
+  - restricted to members or administrators when needed;
+  - editable and deletable by their author or a project administrator;
+  - emoji reactions.
+- **Activity:** tabs for *All*, *Comments*, *History* and *Work log*.
+- **Link types:** Jira's set (blocks, clones, duplicates, relates, causes) plus the organisation's own. Renaming a type keeps its links.
+- **Bulk change:** select work items on the list to change status, assignee or priority, add a label, watch or stop watching, or delete (administrators).
+- **Your work:** what you worked on, viewed, are assigned to or starred, with starred and recent projects.
+- **Create work item:** available from the menu or with the `c` key.
+- **Keyboard shortcuts:** press `?` for the list.
+- **Notifications:** people can mute work item notifications under Preferences, and administrators can change their wording with notification templates.
+
 ### 24. Explicit boundaries
 
 ServiceOps does **not** claim these as complete built-in capabilities:

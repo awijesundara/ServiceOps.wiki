@@ -41,6 +41,24 @@ Follows `20261013_0123`. **Contract** revision (runs after 1.113.40): replaces t
 
 Follows `20261013_0124`. Additive: tables `project`, `project_member`, `project_status`, `work_item`, `work_item_assignee`, `work_item_watcher`, `work_item_label`, `work_item_comment`, `work_item_history` and `work_item_link`, plus the nullable `file_attachment.work_item_id`. Every table carries `tenant_id`; project keys are unique per tenant and work item numbers unique per project. The downgrade drops them, looking up constraint names so it works on a migrated database and on one built fresh by the baseline revision. Verified on PostgreSQL 17 from both.
 
-Current head: `20261014_0125`.
+## Project management phase 2 — 20261014_0126
+
+Follows `20261014_0125`. Additive.
+
+New tables:
+- `work_item_resolution`, `work_item_link_type`;
+- `project_component`, `project_version`;
+- `work_item_component`, `work_item_fix_version`, `work_item_affects_version`;
+- `work_item_worklog`, `work_item_vote`, `project_star`, `work_item_view`;
+- `work_item_comment_reaction`, `work_item_key_alias`.
+
+New columns:
+- `project`: category, default assignee;
+- `work_item`: remaining and spent time, environment, resolution, flag;
+- `work_item_comment`: visibility.
+
+Resolutions and link types are created with Jira's defaults the first time a tenant needs them. The downgrade drops the tables and columns, looking up constraint names. Verified on PostgreSQL 17 from a migrated and a freshly built schema.
+
+Current head: `20261014_0126`.
 
 Take and restore-test a backup before deployment. Run the chart's migration job, then roll out matching application and worker images. Helm upgrades use `--wait` without `--atomic`, because committed migrations must not automatically roll back to an incompatible application image. Never manually stamp the schema version. [Deployment and recovery](Deployment-and-Recovery) records the acceptance process.

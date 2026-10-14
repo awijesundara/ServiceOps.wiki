@@ -46,7 +46,7 @@
 
 **Project management (started 2026-10-14)**
 
-A twelve-phase programme brings every Jira Software project management capability into ServiceOps (scope narrowed to Jira by the owner on 2026-10-14), connected to incidents, problems and changes: [Project management plan](Project-Management-Plan), with a complete Jira inventory (B-443, B-449 to B-459). Phase 1 is implemented and tested on a branch; phase 2 (work item completeness) is in progress.
+A twelve-phase programme brings every Jira Software project management capability into ServiceOps (scope narrowed to Jira by the owner on 2026-10-14), connected to incidents, problems and changes: [Project management plan](Project-Management-Plan), with a complete Jira inventory (B-443, B-449 to B-459). Phases 1 and 2 (projects and work items; Jira work item completeness) are implemented and tested on a branch; phase 3 (JQL and filters) is next.
 
 **Next engineering work**
 

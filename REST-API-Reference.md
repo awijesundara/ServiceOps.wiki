@@ -742,6 +742,13 @@ Requires project management to be enabled. The API client acts as its acting use
 | `GET /api/v1/work-items/{key}` | `projects:read` | One work item with comments |
 | `PATCH /api/v1/work-items/{key}` | `projects:write` | Change the fields sent |
 | `POST /api/v1/work-items/{key}/comments` | `projects:write` | `{"body": "..."}`; `@username` mentions notify |
+| `GET /api/v1/work-items/{key}/worklogs` | `projects:read` | Work logs |
+| `POST /api/v1/work-items/{key}/worklogs` | `projects:write` | Log work: `time_spent` (`"2h 30m"`), optional `started_at`, `comment`, `remaining_mode` (`auto`, `leave`, `new`, `reduce`) with `new_remaining` or `reduce_by` |
+| `POST /api/v1/work-items/{key}/votes` | `projects:write` | Vote or remove your vote |
+| `GET /api/v1/projects/{key}/components` | `projects:read` | Components |
+| `GET /api/v1/projects/{key}/versions` | `projects:read` | Versions (releases) |
+
+Work items also carry and accept `remaining_minutes`, `component_ids`, `fix_version_ids`, `affects_version_ids`, `environment`, `resolution_id` and `flagged`. Responses include the component and version names, the resolution and `spent_minutes`.
 
 ```bash
 curl -s -X POST "$BASE/api/v1/projects/WEB/work-items" \

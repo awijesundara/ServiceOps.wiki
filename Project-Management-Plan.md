@@ -25,8 +25,8 @@ Backlog entries: B-443 (phase 1, done) and B-449 to B-459 (phases 2 to 12). Stat
 | Phase | Backlog | Content | Status |
 |---|---|---|---|
 | 1 | B-443 | Projects, work items, comments, history, attachments, links, overview, board, list, search, notifications, REST API | Done (branch) |
-| 2 | B-449 | Work item completeness: resolution, components, versions, votes, flag, environment, time tracking and work logs, clone, move, convert, comment editing and visibility, more link types, rich text, Your work, starred and recent, keyboard shortcuts, bulk change | Next |
-| 3 | B-450 | JQL, the issue navigator, saved and shared filters, favourite filters, filter subscriptions, CSV export | Planned |
+| 2 | B-449 | Work item completeness: resolution, components, versions, votes, flag, environment, time tracking and work logs, clone, move, convert, comment editing and visibility, more link types, rich text, Your work, starred and recent, keyboard shortcuts, bulk change | Done (branch) |
+| 3 | B-450 | JQL, the issue navigator, saved and shared filters, favourite filters, filter subscriptions, CSV export | Next |
 | 4 | B-451 | Scrum and Kanban boards (several per project, filter-based), backlog, sprints (including parallel sprints), estimation | Planned |
 | 5 | B-452 | Reports: burndown, burnup, sprint, velocity, cumulative flow, control chart, epic, version, release burndown, created vs resolved and the issue reports | Planned |
 | 6 | B-453 | Timeline: epics and child items, dependencies, drag to schedule, releases and sprints | Planned |
