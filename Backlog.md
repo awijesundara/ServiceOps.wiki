@@ -1,6 +1,6 @@
 # ServiceOps current backlog
 
-Updated 2026-10-13 (Asia/Tokyo). This register separates current work from historical evidence.
+Updated 2026-10-14 (Asia/Tokyo). This register separates current work from historical evidence.
 Implementation and verification are separate states; an older “Verified” entry does not prove the current deployment or every external dependency.
 
 - [Current implementation plan](Implementation-Plan)
@@ -17,6 +17,8 @@ Current runtime: **candidate `60fc1cb`** (B-438 to B-441 before final QA fixes),
 | B-416 | P1 | Verified: v1.113.13 deployed, Helm 167 | Preserve supplier/owner/CI selections outside picker limits; filter contracts before the display limit; retry notices when no recipient exists. |
 | B-417 | P2 | Verified: v1.113.13 deployed, Helm 167 | CCB/executive assigned-user lists and searchable Add user dropdowns; per-user removal; validated same-page returns; open group retention and visible save confirmation. |
 | B-418 | P2 | Complete | Consolidate this register and implementation plan, retain historical evidence, remove verified disposable artifacts, and record the administration UI convention. |
+| B-461 | P1 | Implemented and tested on branch (not yet released) | Requesters withdraw a request or a single requested item while it is open, with a reason: the running approval chain is cancelled (votes become No Longer Required), open SCTASKs close as Skipped, SLAs stop, the REQ settles to Cancelled, history and audit are recorded, and pending approvers, assignees and the requester are notified (`request.withdrawn`, editable wording). Only the person it was raised by or for, or an administrator, can withdraw. |
+| B-460 | P1 | Implemented and tested on branch (not yet released) | Configurable approval policies, replacing every fixed approval route: **Administration → Approval policies** defines ordered stages per tenant for catalog requests, changes and other enterprise records (approver source, decision rule, condition, fallback, duplicate skipping), shown in plain language. Catalog items choose a policy. The defaults reproduce the previous change and enterprise routes; the catalog default now asks the item's **own fulfilment team** after the line manager, instead of always the Service Desk (fixes a Unix-routed item going to "Fulfillment authorization"). Migration `20261014_0127`. |
 | B-459 | P3 | Planned | Jira Plans (Advanced Roadmaps): cross-project plans, hierarchy above epic, team capacity, scenarios, dependencies report. [Plan](Project-Management-Plan) |
 | B-458 | P2 | Planned | Development integration and smart commits, Jira and CSV import, webhooks, REST API parity, project templates, trash, AI (summaries, natural language to JQL, epic breakdown), iOS work items. [Plan](Project-Management-Plan) |
 | B-457 | P2 | Planned | Automation rules: triggers, conditions, actions, branches, smart values, templates, audit log. [Plan](Project-Management-Plan) |

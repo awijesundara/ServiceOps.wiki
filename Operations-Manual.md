@@ -148,6 +148,13 @@ Opening a RITM shows its own approval → fulfillment → completion journey,
 plus every fulfillment task (SCTASK) needed to actually deliver it — the
 RITM only completes once all of those do.
 
+Changed your mind? While a request is still open, the person who raised it
+or the person it is for can **Withdraw** the whole request (on the REQ) or a
+single item (on the RITM), giving a reason. Pending approvals stop, open
+fulfilment tasks close as skipped, and the approvers and assignees who were
+waiting are told. A withdrawn item cannot be reopened; order it again if
+you need it later.
+
 <a id="section-operations_manual--everything-outstanding-in-one-place"></a>
 #### Everything outstanding, in one place
 
@@ -194,6 +201,34 @@ Approvers can be people or groups. Under **Service configuration**:
   records that need approval go to every active member of the chosen teams
   except the requester; the first decision settles the record. Without a
   group, an administrator approves.
+
+**Approval policies** (Administration → Service configuration) decide who
+approves what; nothing about approvers is fixed in the code. A policy is an
+ordered list of stages, and each stage says:
+
+- **Approvers**: the requester's line manager, the fulfilment team's manager
+  (or its approval group), every member of the fulfilment team, the owning
+  team's manager, the managers of other teams owning affected CIs or sharing
+  an affected service, a chosen group (optionally one group role, plus its
+  manager), the groups linked to an approval authority, chosen people, or
+  every administrator.
+- **Decision**: any one approver, every approver, a majority, or the group's
+  own approval rule.
+- **Applies when**: always, or for changes only of a given type or when CCB
+  review is needed.
+- **If nobody qualifies**: refuse to start, the team's own members, the first
+  administrator, or any administrator.
+- Optionally, skip the stage when an earlier stage already asks exactly the
+  same people.
+
+Each organization starts with editable defaults: catalog requests go to the
+line manager and then the item's own fulfilment team (its catalog routing,
+or the Service Desk for unrouted items); changes follow the owning team,
+other CI-owning and service co-owning teams, CCB and executive stages; other
+records go to the Record approval groups. Choose a different policy for any
+catalog item under **Catalog & fulfillment routing**. Only one policy per
+record kind is the default, and the default can be neither deactivated nor
+deleted.
 
 Group members are resolved when an approval starts, so later membership
 changes affect only new approvals, never an open one.
@@ -611,10 +646,13 @@ global-search results, analytics, and overdue reporting where applicable.
 - Request/RITM detail, lifecycle progress, opened/opened-by, approval, task,
   attachment, and item information.
 - Approval prerequisites validated before record creation.
-- Approval-required RITMs route first to the requested-for employee's active,
-  same-tenant line manager, including AD/LDAP managers provisioned before first
-  login; the target is an immutable submission-time snapshot and never falls
-  back to an arbitrary administrator.
+- Approval-required RITMs follow the item's approval policy (or the tenant's
+  default): by default the requested-for employee's active, same-tenant line
+  manager, including AD/LDAP managers provisioned before first login, then the
+  item's own fulfilment team. Approvers are an immutable submission-time
+  snapshot.
+- Requesters (or administrators) withdraw an open REQ or RITM with a reason;
+  approvals are cancelled, open SCTASKs skipped and SLAs stopped.
 - Catalogue tasks support assignment, notes, controls, attachments, state,
   and audit history.
 - Production work can require a linked approved change.
@@ -792,6 +830,9 @@ global-search results, analytics, and overdue reporting where applicable.
 ### 13. Approvals and service governance
 
 - Ordered approval chains and gates.
+- Administrator-defined approval policies per tenant for catalog requests,
+  changes and enterprise records: stage sources, decision rules, conditions,
+  fallbacks and duplicate skipping; per-item catalog policy.
 - Gate approver source, policy, individual votes, actor, decision, and time.
 - My Approvals and chain-status views.
 - Catalogue and change approval flows and notifications.

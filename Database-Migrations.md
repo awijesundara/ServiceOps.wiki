@@ -59,6 +59,10 @@ New columns:
 
 Resolutions and link types are created with Jira's defaults the first time a tenant needs them. The downgrade drops the tables and columns, looking up constraint names. Verified on PostgreSQL 17 from a migrated and a freshly built schema.
 
-Current head: `20261014_0126`.
+## Approval policies — 20261014_0127
+
+Follows `20261014_0126`. Additive: tables `approval_policy` (name unique per tenant and record kind, default and active flags) and `approval_policy_stage` (ordered stages; deleting a policy deletes its stages), plus the nullable `catalog_item.approval_policy_id` (set to null when its policy is deleted). Default policies are created by the application per tenant the first time they are needed, not by the migration. The downgrade drops the column, looking up its foreign key name, and both tables. Verified on PostgreSQL 17: downgrade to `20261014_0126` removed the tables, column and foreign key, and the upgrade from that schema recreated them.
+
+Current head: `20261014_0127`.
 
 Take and restore-test a backup before deployment. Run the chart's migration job, then roll out matching application and worker images. Helm upgrades use `--wait` without `--atomic`, because committed migrations must not automatically roll back to an incompatible application image. Never manually stamp the schema version. [Deployment and recovery](Deployment-and-Recovery) records the acceptance process.
