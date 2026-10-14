@@ -1,183 +1,281 @@
 # Project management plan
 
-Started 2026-10-14. Goal: give ServiceOps the project management capabilities of Jira and ClickUp, built into the same platform as service management, so that delivery work and operational work share people, teams, permissions, search, notifications and reporting.
+Revised 2026-10-14. Goal: every project management capability of **Jira Software**, built into ServiceOps as a module of its own and connected to incidents, problems and changes. The owner narrowed the scope on 2026-10-14 to Jira only (no ClickUp target), and to its project management section:
 
-Backlog entries: B-443 to B-448 (one per phase). Status is tracked in the [backlog](Backlog) and the [implementation plan](Implementation-Plan).
+- **Out of scope:** Jira Service Management (ServiceOps is the ITSM platform), Confluence, Jira Product Discovery, Compass and the Atlassian Marketplace.
+- **Kept from phase 1:** features beyond Jira, such as multiple assignees and the project overview, stay as they are.
+
+Backlog entries: B-443 (phase 1, done) and B-449 to B-459 (phases 2 to 12). Status is tracked in the [backlog](Backlog) and the [implementation plan](Implementation-Plan).
 
 ## Principles
 
-1. **A module of its own, connected to ITSM.** Work items are not ITIL tickets: they have project keys (`WEB-123`), per-project workflows, sprints and estimates. They link both ways to incidents, problems and changes. A change can carry its implementation tasks, and a problem can become an engineering bug. Neither Jira nor ClickUp has this built in.
-2. **Reuse the platform.** Tenancy, roles, audit, notifications and Web Push, attachments and storage modes, live updates, global search, the REST API (with OpenAPI), the AI assistant, translations and themes all apply unchanged.
-3. **Off until enabled.** `PROJECTS_ENABLED` (Administration → Settings) turns the module on per tenant. Existing installations see no change until an administrator enables it.
-4. **Each phase is a release.** Every phase ships through the governed release with the full QA used for v1.113.40:
-   - full suite;
-   - browser smoke and accessibility;
+1. **A module of its own, connected to ITSM.** Work items link both ways to incidents, problems and changes.
+2. **Reuse the platform.** Tenancy, roles, audit, notifications, attachments and storage modes, live updates, search, the REST API with OpenAPI, AI, translations and themes all apply.
+3. **Off until enabled.** `PROJECTS_ENABLED` turns the module on.
+4. **Each phase is a release.** Every phase gets the full QA:
+   - the full suite;
+   - browser and accessibility checks;
    - stability fuzz on SQLite and PostgreSQL;
-   - cross-tenant sweep;
-   - a 500-user load check of the new pages.
-5. **Built for 500 users.** The target is 100,000 work items per tenant. List, board and backlog queries are measured on that size before release.
-
-## Who can do what
-
-| Role | Access |
-|---|---|
-| Tenant administrator | Every project; create projects; settings, templates and permission schemes |
-| Project administrator | Project settings, members, workflow, fields, sprints and releases |
-| Project member | Create and edit work items; comment; log time; manage sprints when allowed by the project |
-| Project viewer | Read and comment |
-| Everyone else | Projects marked *open to the organisation* can be read; private projects are invisible |
-
-Any active user can be a project member, including users whose ServiceOps role is requester. Project roles are separate from the ITSM roles.
-
-## Feature coverage
-
-The table maps Jira and ClickUp capabilities to the phase that delivers them.
-
-| Capability | Jira | ClickUp | Phase |
-|---|---|---|---|
-| Projects / spaces, folders, members, private projects | ✓ | ✓ | 1 |
-| Work item types: epic, story, task, bug, subtask | ✓ | ✓ | 1 |
-| Per-project workflow: statuses, categories, transitions | ✓ | ✓ | 1 (statuses), 3 (transition rules) |
-| Priority, labels, assignee, reporter, watchers, start and due dates, estimates | ✓ | ✓ | 1 |
-| Multiple assignees | – | ✓ | 1 |
-| Comments with @mentions, activity history, attachments | ✓ | ✓ | 1 |
-| List view with sort, filter, group and inline edit | ✓ | ✓ | 1 |
-| Kanban board, drag and drop, swimlanes, WIP limits | ✓ | ✓ | 1 |
-| Work item links: blocks, relates, duplicates, ITSM records | ✓ | ✓ | 1 |
-| Backlog ranking, sprints, sprint board, story points | ✓ | ✓ | 2 |
-| Velocity, burndown, burnup, sprint report | ✓ | ✓ | 2 |
-| Releases / versions, release notes | ✓ | – | 2 |
-| Roadmap / timeline (Gantt) with dependencies, milestones | ✓ | ✓ | 2 |
-| Custom fields (text, number, select, multi-select, date, user, checkbox, URL) | ✓ | ✓ | 3 |
-| Query language and saved filters (`assignee = currentUser() AND status != Done`) | ✓ | ✓ | 3 |
-| Calendar, table / spreadsheet and workload views | ✓ | ✓ | 3 |
-| Checklists, recurring work, project and work item templates | ✓ | ✓ | 3 |
-| Bulk edit and bulk move | ✓ | ✓ | 3 |
-| Time tracking: timer, manual logs, timesheets, estimate vs actual | ✓ | ✓ | 3 |
-| Intake forms that create work items | ✓ | ✓ | 3 |
-| Project docs / wiki pages linked to work items | Confluence | ✓ | 4 |
-| Dashboards and widgets; cumulative flow, cycle and lead time | ✓ | ✓ | 4 |
-| Goals / OKRs with progress from work items | – | ✓ | 4 |
-| Portfolio view across projects | Plans | ✓ | 4 |
-| No-code automation rules (trigger, condition, action) | ✓ | ✓ | 5 |
-| Git integration (commits, branches, pull requests by key) | ✓ | ✓ | 5 |
-| Import from Jira and ClickUp; CSV import and export | ✓ | ✓ | 5 |
-| Email to work item; chat notifications (Slack, Teams, Google Chat) | ✓ | ✓ | 5 |
-| Fine-grained permission schemes, guest access | ✓ | ✓ | 6 |
-| AI: summaries, break an epic into stories, sprint suggestions | ✓ | ✓ | 6 |
-| iOS app: my work items, comment, transition | ✓ | ✓ | 6 |
-
-**Deliberately not included**:
-- real-time collaborative whiteboards;
-- simultaneous multi-cursor document editing;
-- in-app chat and video clips.
-
-These are large separate products. The docs in phase 4 are edited by one person at a time, with version history and live "someone else changed this" notices.
+   - the cross-tenant sweep;
+   - timing at 500 users and at least 10,000 work items per project.
+5. **Jira's model, ServiceOps' rules.** Jira concepts are kept (schemes, JQL, boards, sprints, versions, components) so Jira users feel at home and Jira data can be imported. Authorization, audit and tenancy follow ServiceOps.
 
 ## Phases
 
-### Phase 1 — Projects and work items (B-443)
+| Phase | Backlog | Content | Status |
+|---|---|---|---|
+| 1 | B-443 | Projects, work items, comments, history, attachments, links, overview, board, list, search, notifications, REST API | Done (branch) |
+| 2 | B-449 | Work item completeness: resolution, components, versions, votes, flag, environment, time tracking and work logs, clone, move, convert, comment editing and visibility, more link types, rich text, Your work, starred and recent, keyboard shortcuts, bulk change | Next |
+| 3 | B-450 | JQL, the issue navigator, saved and shared filters, favourite filters, filter subscriptions, CSV export | Planned |
+| 4 | B-451 | Scrum and Kanban boards (several per project, filter-based), backlog, sprints (including parallel sprints), estimation | Planned |
+| 5 | B-452 | Reports: burndown, burnup, sprint, velocity, cumulative flow, control chart, epic, version, release burndown, created vs resolved and the issue reports | Planned |
+| 6 | B-453 | Timeline: epics and child items, dependencies, drag to schedule, releases and sprints | Planned |
+| 7 | B-454 | Workflow engine (transitions, conditions, validators, post functions), custom issue types, custom fields, screens, field configurations and the schemes that bind them | Planned |
+| 8 | B-455 | Permission schemes, custom project roles, issue security levels, notification schemes | Planned |
+| 9 | B-456 | Dashboards and gadgets | Planned |
+| 10 | B-457 | Automation rules | Planned |
+| 11 | B-458 | Development integration and smart commits, Jira import, CSV import, webhooks, REST API parity, project templates, trash, AI | Planned |
+| 12 | B-459 | Plans (Jira's Advanced Roadmaps): cross-project plans, hierarchy above epic, capacity, scenarios | Planned |
 
-**Status 2026-10-14:** implemented and tested on branch `pm-20261014`; not yet released. See the [backlog](Backlog) entry for the evidence.
+The order follows dependencies:
+- boards are built on filters and JQL;
+- reports read sprints and versions;
+- automation needs the workflow engine.
 
-**Built beyond the original list:**
-- a project overview: progress, open work by person, type and priority, epic progress, overdue items and recent activity;
-- board columns that show the first 50 cards, with the rest on the list.
+## Jira inventory
 
-**Deferred to later phases:**
-- keyboard drag on the board. Keyboard users change status on the work item page or the list;
-- notification preference entries for work item events.
+Status: **Done** (built), **P*n*** (phase that builds it), **Adapted** (provided differently, with the reason).
 
-- **Projects:**
-  - key, name, description, lead, colour, visibility (private or open to the organisation), archive;
-  - members with project roles.
-- **Workflow:** statuses per project, each in a category (To do, In progress, Done) with an order. A default workflow is created with each project.
-- **Work items:**
-  - type, title, description, status, priority, reporter, assignees, watchers, labels;
-  - start and due dates, story points, original estimate, parent (epic or parent task), rank;
-  - comments with @mentions, history of every change, attachments (using the existing storage modes);
-  - links to other work items and to ITSM incidents, problems and changes.
-- **Views:**
-  - project list;
-  - project overview;
-  - list view (filter, sort, group, inline status and assignee);
-  - board (drag between statuses, swimlanes by assignee or epic, WIP limits);
-  - work item page.
-- **Platform:**
-  - global search;
-  - notifications (assigned, mentioned, watched item changed);
-  - live board and list updates;
-  - audit;
-  - REST API (`/api/v1/projects`, `/api/v1/work-items`) in OpenAPI;
-  - translations and themes;
-  - "My work items" in My work.
+### Projects and administration
 
-### Phase 2 — Agile delivery and planning (B-444)
-
-- Backlog with drag ranking and sprint planning.
-- Sprints: goal, dates, start, complete (unfinished items move to the next sprint or the backlog).
-- Sprint board, velocity, burndown, burnup and the sprint report.
-- Releases (versions) with release notes.
-- Roadmap / timeline: bars for epics and items, dependency arrows, milestones, drag to reschedule.
-
-### Phase 3 — Fields, queries, views and time (B-445)
-
-- Custom fields per project and type.
-- A query language with saved and shared filters.
-- Calendar, table (bulk edit) and workload views.
-- Checklists, recurring work and templates.
-- Transition rules: required fields, who may move, approval through the existing approval chains.
-- Time tracking with a timer and timesheets.
-- Intake forms.
-
-### Phase 4 — Docs, dashboards, goals and portfolio (B-446)
-
-- Project docs with version history, linked to work items.
-- Configurable dashboards.
-- Cumulative flow, cycle time and lead time.
-- Goals and OKRs.
-- Portfolio view across projects.
-
-### Phase 5 — Automation and integrations (B-447)
-
-- **Automation rules:**
-  - triggers: created, transitioned, field changed, scheduled, due soon;
-  - conditions;
-  - actions: assign, transition, set field, comment, notify, create item, webhook.
-- **Git:** GitHub and GitLab webhooks link commits, branches and pull requests by key.
-- **Import and export:** importers for Jira and ClickUp exports; CSV import and export.
-- **Messaging:** email to work item; chat notifications through the existing integration connections.
-
-### Phase 6 — Enterprise and AI (B-448)
-
-- Permission schemes and guest access.
-- AI summaries and breakdowns through the existing AI module.
-- iOS work item support.
-- A 500-user load evaluation on 100,000 work items.
-
-## Data model (phase 1)
-
-| Table | Purpose |
+| Jira capability | Status |
 |---|---|
-| `project` | key (unique per tenant), name, description, lead, colour, visibility, next item number, archived |
-| `project_member` | project, user, role (admin, member, viewer) |
-| `project_status` | project, name, category, position, WIP limit |
-| `work_item` | project, number, type, title, description, status, priority, reporter, parent, rank, dates, points, estimate, resolved time |
-| `work_item_assignee`, `work_item_watcher`, `work_item_label` | many-to-many |
-| `work_item_comment` | threaded comments with @mentions |
-| `work_item_history` | field, old value, new value, actor, time |
-| `work_item_link` | source, target (work item or ITSM ticket), link type |
-| `file_attachment.work_item_id` | attachments through the existing storage |
+| Project key, name, description, lead, avatar or colour | Done |
+| Private and open projects | Done |
+| Archive and restore a project | Done |
+| Project category | P2 |
+| Default assignee (unassigned, project lead, component lead) | P2 |
+| Components with component lead and default assignee | P2 |
+| Versions: create, edit, start and release dates, release (moving unresolved items), archive, merge, delete | P2 |
+| Project roles: administrators, members, viewers | Done |
+| Custom project roles | P8 |
+| Project templates: Scrum, Kanban, bug tracking | P11 (Scrum and Kanban defaults come with P4) |
+| Trash: deleted projects kept 60 days before removal | P11 |
+| Project features on/off (backlog, sprints, estimation, reports, releases, components, code) | P4 |
+| Team-managed (simplified) and company-managed (scheme-based) projects | Adapted: projects start simple, and schemes become available per project in P7 and P8 |
+| Global settings: issue types, priorities, resolutions, statuses, link types, time tracking | P2 (resolutions, link types, time tracking), P7 (the rest) |
 
-Every table carries `tenant_id`, and every query is tenant-scoped, as in the rest of ServiceOps.
+### Work items (issues)
+
+| Jira capability | Status |
+|---|---|
+| Epic, story, task, bug, subtask | Done |
+| Custom issue types, issue type schemes, icons | P7 |
+| Summary, description, priority, labels, due date, start date, parent | Done |
+| Assignee | Done (several assignees allowed) |
+| Reporter | Done (changeable in P2) |
+| Resolution (set on done, cleared on reopen) | P2 |
+| Components, fix versions, affects versions | P2 |
+| Environment | P2 |
+| Story points and original estimate | Done |
+| Remaining estimate and time spent | P2 |
+| Watchers | Done |
+| Votes | P2 |
+| Flag (impediment) with comment | P2 |
+| Rich text: headings, lists, tables, code, links, mentions, emoji, pasted images | P2 (Markdown with a toolbar and preview) |
+| Create another, inline edit | Done |
+| Assign to me | P2 |
+| Clone (with or without subtasks, attachments and links) | P2 |
+| Move to another project or type | P2 |
+| Convert between subtask and standard type | P2 |
+| Delete | Done |
+| Link types: blocks, relates, duplicates | Done |
+| Link types: clones, causes; custom link types | P2 |
+| Links to ITSM incidents, problems, changes | Done (beyond Jira) |
+| Log work: time spent, date, comment, remaining estimate handling | P2 |
+| Activity tabs: all, comments, history, work log | P2 (comments and history done) |
+| Edit and delete comments; comment visible to a project role only | P2 |
+| Emoji reactions on comments | P2 |
+| Share by notification; print view; export to Word or XML | P2 (share and print); Adapted: CSV and JSON export instead of Word and XML (P3) |
+| Attachments (drag and drop, preview) | Done (drag and drop and image preview in P2) |
+| Development panel (branches, commits, pull requests, builds, deployments) | P11 |
+
+### Search and filters
+
+| Jira capability | Status |
+|---|---|
+| Quick search by key and text | Done |
+| Basic search (field pickers) | Done on the list; becomes the navigator's basic mode in P3 |
+| JQL fields and custom fields | P3 (custom fields after P7) |
+| JQL operators: `=`, `!=`, `>`, `>=`, `<`, `<=`, `~`, `!~`, `IN`, `NOT IN`, `IS EMPTY`, `IS NOT EMPTY` | P3 |
+| JQL history operators: `WAS`, `WAS IN`, `WAS NOT`, `CHANGED` with `FROM`, `TO`, `BY`, `DURING`, `BEFORE`, `AFTER` | P3 |
+| JQL functions | P3 |
+| JQL `AND`/`OR`/`NOT`, parentheses, `ORDER BY` | P3 |
+| JQL autocomplete and syntax errors with positions | P3 |
+| Saved filters with owner, shared with a project, role or everyone; favourites | P3 |
+| Filter subscriptions (scheduled email) | P3 |
+| Issue navigator: list and detail views, choosing columns | P3 |
+| Export to CSV (all fields or current fields) | P3 |
+| Bulk change: edit, transition, move, delete, watch, stop watching | P2 (edit, transition, delete, watch), P3 (from any filter result) |
+
+JQL functions in P3:
+- people: `currentUser()`, `membersOf()`;
+- sprints: `openSprints()`, `closedSprints()`, `futureSprints()`;
+- versions: `releasedVersions()`, `unreleasedVersions()`, `latestReleasedVersion()`, `earliestUnreleasedVersion()`;
+- time: `now()`, `startOfDay()`, `endOfDay()`, `startOfWeek()`, `endOfWeek()`, `startOfMonth()`, `endOfMonth()`, `startOfYear()`, `endOfYear()`;
+- links and history: `linkedIssues()`, `issueHistory()`, `watchedIssues()`, `votedIssues()`, `updatedBy()`, `parentEpic()`, `issuesWithRemoteLinks()`.
+
+### Boards, backlog and sprints
+
+| Jira capability | Status |
+|---|---|
+| One board per project | Done |
+| Several boards per project; boards across projects from a filter | P4 |
+| Scrum and Kanban board types | P4 |
+| Columns mapped to one or more statuses | P4 (today one column per status) |
+| Column constraints: minimum and maximum, by item count or story points | P4 (maximum by count done) |
+| Swimlanes: none, assignee, epic | Done |
+| Swimlanes: stories (parent), projects, JQL queries | P4 |
+| Quick filters (JQL) | P4 (fixed filters done) |
+| Card layout (extra fields) and card colours (by type, priority, assignee or query) | P4 |
+| Days in column on cards | P4 |
+| Detail panel on the board | P4 |
+| Kanban backlog; released work hidden from the board | P4 |
+| Estimation statistic (story points, original estimate, item count) and time tracking statistic | P4 |
+| Working days and non-working dates for charts | P4 |
+| Backlog: drag ranking, epics and versions panels, sums per sprint | P4 |
+| Sprints: create, edit, start (name, duration, dates, goal), complete (move unfinished work to backlog or another sprint) | P4 |
+| Parallel sprints | P4 |
+| Sprint scope change tracking | P4 |
+
+### Reports
+
+| Jira capability | Status |
+|---|---|
+| Burndown, burnup, sprint report, velocity | P5 |
+| Cumulative flow diagram | P5 |
+| Control chart (cycle time) with rolling average | P5 |
+| Epic report, epic burndown | P5 |
+| Version report, release burndown | P5 |
+| Created vs resolved, pie chart, recently created, resolution time, average age, time since | P5 |
+| Single-level group by, user workload, time tracking report | P5 |
+| Sprint health on the board | P5 |
+
+### Timeline (roadmap)
+
+| Jira capability | Status |
+|---|---|
+| Epics and child items as bars; collapse and expand | P6 |
+| Dependencies drawn between bars; create by dragging | P6 |
+| Drag and resize to change start and due dates | P6 |
+| Progress bars, release and sprint markers | P6 |
+| Week, month and quarter scales; filters; today marker | P6 |
+
+### Workflows, fields and schemes
+
+| Jira capability | Status |
+|---|---|
+| Statuses with categories, per project | Done |
+| Workflows with named transitions | P7 |
+| Global transitions ("from any status") | P7 |
+| Transition screens | P7 |
+| Conditions: permission, project role, only assignee, only reporter, subtasks done | P7 |
+| Validators: required fields, permission, date ordering | P7 |
+| Post functions: assign, set or clear a field, set resolution, add comment, notify | P7 |
+| Workflow per issue type through a workflow scheme | P7 |
+| Workflow editor (diagram and text views) | P7 |
+| Custom fields: text, paragraph, number, date, date-time, select, multi-select, radio, checkboxes, cascading select, user, multi-user, group, URL, version, labels, project | P7 |
+| Field configurations (required, hidden, description) | P7 |
+| Screens and screen schemes (create, edit, view) | P7 |
+| Issue type and priority schemes | P7 |
+
+### Permissions, security and notifications
+
+| Jira capability | Status |
+|---|---|
+| Fixed roles: administer, edit, comment, view | Done |
+| Permission schemes: per-permission grants to roles, groups, users, reporter, assignee | P8 |
+| Permissions covered: browse, create, edit, transition, assign, assignable, resolve, close, delete, link, move, schedule, set security, comments (add, edit own and all, delete own and all), attachments (create, delete own and all), work logs (add, edit and delete own and all), manage sprints, manage watchers, view voters and watchers, administer | P8 |
+| Issue security levels and schemes | P8 |
+| Notification schemes: events × recipients (reporter, assignee, watchers, role, group, user, component lead) | P8 |
+| Personal notification preferences per event | P2 |
+
+### Dashboards
+
+| Jira capability | Status |
+|---|---|
+| Personal and shared dashboards, layouts, several per user | P9 |
+| Gadgets: filter results, assigned to me, activity stream, pie chart, created vs resolved, two-dimensional filter statistics, issue statistics, heat map, calendar, sprint burndown, sprint health, average age, resolution time, watched issues, voted issues, road map, labels | P9 |
+
+### Automation
+
+| Jira capability | Status |
+|---|---|
+| Rules per project or across projects; rule audit log | P10 |
+| Triggers: created, transitioned, field changed, commented, assigned, work logged, scheduled (with JQL), sprint started or completed, version released, manual, incoming webhook | P10 |
+| Conditions: JQL, field compare, user, related items, if/else | P10 |
+| Actions: transition, edit fields, assign, comment, create, clone, link, log work, notify, send email, webhook, set variable | P10 |
+| Branches: subtasks, parent, epic, linked items, JQL | P10 |
+| Smart values (`{{issue.key}}`, `{{issue.summary}}`, …) | P10 |
+| Rule templates | P10 |
+
+### Integration, import and API
+
+| Jira capability | Status |
+|---|---|
+| REST API: projects, work items, comments | Done |
+| REST API: search (JQL), transitions, work logs, attachments, links, watchers, votes, components, versions, boards, sprints, filters, dashboards | Matching phases (P2 to P9) |
+| Webhooks for work item events | P11 |
+| Development tools: link commits, branches and pull requests by key (GitHub, GitLab); smart commits (`WEB-12 #comment … #time 2h #done`) | P11 |
+| Jira import (JSON or CSV export, keeping keys, links, comments, history, attachments, sprints and versions) | P11 |
+| CSV import with field mapping | P11 |
+| Email to work item | P11 |
+| AI: summarise a work item and its comments, natural language to JQL, break an epic into stories | P11 |
+| Mobile: work items in the iOS app | P11 |
+
+### Plans (Advanced Roadmaps)
+
+| Jira capability | Status |
+|---|---|
+| Plans across projects and boards | P12 |
+| Hierarchy levels above epic (for example initiative) | P12 |
+| Teams and capacity per sprint | P12 |
+| Scenarios and auto-scheduling | P12 |
+| Dependencies report | P12 |
+
+### Your work and productivity
+
+| Jira capability | Status |
+|---|---|
+| Your work: worked on, viewed, assigned to me, starred | P2 (assigned to me done) |
+| Starred projects, filters and boards; recent items | P2 (projects and items), later phases (filters, boards) |
+| Keyboard shortcuts | P2 |
+| Global create button | P2 |
+
+## Data model
+
+Phase 1 tables:
+- `project`, `project_member`, `project_status`;
+- `work_item` with `work_item_assignee`, `work_item_watcher`, `work_item_label`;
+- `work_item_comment`, `work_item_history`, `work_item_link`;
+- `file_attachment.work_item_id`.
+
+Phase 2 adds:
+- `project_component`;
+- `project_version` with `work_item_fix_version` and `work_item_affects_version`;
+- `work_item_worklog`, `work_item_vote`, `work_item_component`, `work_item_star`, `work_item_view`;
+- `comment_reaction`, `link_type`, `resolution`;
+- new columns on `work_item`: resolution, environment, flag, remaining and spent time;
+- new columns on `project`: category and default assignee.
+
+Later phases add sprints, boards, filters, subscriptions, workflows, transitions, custom fields, screens, schemes, permission and notification schemes, dashboards, gadgets, automation rules and plans, each with `tenant_id`.
 
 ## Acceptance for each phase
 
-- Each new behaviour has tests that fail without it.
-- Browser QA runs at desktop and phone width, with axe (WCAG 2.1 AA, no violations).
-- Both themes are checked.
-- No cross-tenant or cross-project leaks: private projects are included in the sweep.
-- Stability fuzz finds 0 failing routes.
-- The 500-user load mix includes the new pages.
-- The OpenAPI document is complete.
-- Documentation is updated: the user guide, the REST reference, migrations and this page.
+- Each new behaviour has tests that fail without it, including negative authorization and other-tenant cases.
+- Browser QA at desktop and phone width, with axe WCAG 2.1 AA and no violations, in light and dark themes.
+- Stability fuzz reports 0 failing routes on SQLite and PostgreSQL.
+- The cross-tenant sweep is clean.
+- Every page stays under about 150 ms at 500 users and 10,000 work items per project on PostgreSQL.
+- The OpenAPI document is complete; a reversible migration is verified on PostgreSQL.
+- Documentation is updated.

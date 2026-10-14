@@ -46,7 +46,7 @@
 
 **Project management (started 2026-10-14)**
 
-A six-phase release programme brings Jira and ClickUp capabilities into ServiceOps as a module of its own, connected to incidents, problems and changes: [Project management plan](Project-Management-Plan) (B-443 to B-448). Phase 1 (projects, work items, overview, board, list, API) is implemented and tested on a branch, ready for release with B-442; phase 2 (sprints, backlog, releases, roadmap) is next.
+A twelve-phase programme brings every Jira Software project management capability into ServiceOps (scope narrowed to Jira by the owner on 2026-10-14), connected to incidents, problems and changes: [Project management plan](Project-Management-Plan), with a complete Jira inventory (B-443, B-449 to B-459). Phase 1 is implemented and tested on a branch; phase 2 (work item completeness) is in progress.
 
 **Next engineering work**
 
