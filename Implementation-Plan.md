@@ -1,5 +1,11 @@
 # ServiceOps implementation plan
 
+## Current acceptance — 2026-10-14 (Asia/Tokyo)
+
+Current runtime: **local acceptance candidate `cand-review-final-20261014`**, image `localhost:32000/serviceops@sha256:474213e01d88fb37f7c2b18093f2ec6238a4832c11fea004f627401423a2cb76`, MicroK8s Helm revision **195**, migration `20261014_0127`. Based on source version `1.113.41`; this candidate is not a new governed release. Web, worker and events rollouts, health/readiness, retained Helm test and public Cloudflare Access are verified. Database counts remain 1,068 users and 487 tickets. [Review evidence](Review-Remediation).
+
+B-462 is complete in the `pm-20261014` working tree and deployed for local acceptance. No commit, push, tag, version edit or release was made. The older status sections below are historical snapshots.
+
 ## Status and next steps — 2026-10-13
 
 **Released:** **v1.113.40** (release commit `7411091`, image `ghcr.io/awijesundara/serviceops-server@sha256:eaceee78…ea0b`, SLSA provenance verified). It contains B-438 to B-441 and migration `20261013_0122`.

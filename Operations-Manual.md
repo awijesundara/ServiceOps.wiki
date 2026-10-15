@@ -54,6 +54,11 @@ account. If both directory and local sign-in are available, a dropdown lets
 you pick. Directory usernames work in any familiar form —
 `jsmith`, `jsmith@company.com`, or `CORP\jsmith`.
 
+Behind Cloudflare Access you are signed in automatically as your Access
+identity. **Sign out** turns that off for the browser session, so the login
+form appears and you can sign in as another account; **Continue as your
+Cloudflare Access identity** on the login page turns it back on.
+
 <a id="section-operations_manual--finding-your-way-around"></a>
 ### Finding your way around
 
@@ -183,6 +188,8 @@ invalid move (like skipping a required approval) is rejected the same way.
 If you're a manager or CCB member, **My approvals** lists everything waiting
 on your decision in one place, instead of you having to check every change
 or request individually. A sidebar badge tells you when something's there.
+Each request waiting for you shows the record's number as a link, with its
+title, so you can open the change or request before deciding.
 
 Approvers can be people or groups. Under **Service configuration**:
 
@@ -242,6 +249,12 @@ Each team you manage gets its own panel in the **manager portal**: who's
 active, how much is open against them, what they've resolved in the last 30
 days, and their SLA performance. **Export CSV** and **Print / Save as PDF**
 turn this straight into a report for a status meeting.
+
+Every number is a link: open incidents and changes, resolved in the last 30
+days, and SLA breached or at risk open the incident or change list filtered
+to that person (the filter shows in the list's breadcrumb and can be edited);
+open tasks open that person's task queue, which only their team manager or
+an administrator can see.
 
 ![A vertically indented org chart showing manager-to-report reporting lines, with each person's name, title, department and a role badge.](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/screenshots/org_chart.png)
 
@@ -665,6 +678,8 @@ global-search results, analytics, and overdue reporting where applicable.
 
 - Searchable knowledge base with categories.
 - Article create, view, edit, archive, author, active state, and timestamps.
+  Any agent can publish a new version; archiving (which hides the article) is
+  for its author, managers and administrators.
 - Article version history.
 - Role-aware authoring and administration.
 - Knowledge available from self-service and operational contexts.
@@ -1492,7 +1507,7 @@ Open **Administration → Platform & security → AI assistance** (`/admin/ai`).
 <a id="section-ai_operations--operator-workflow"></a>
 ### Operator workflow
 
-Active agents, managers and administrators open an incident and select **Investigate with AI**. The confirmation screen identifies the provider mode/model and records that will be considered. Start investigation, refresh status, then review the draft and evidence links. Cancel queued or running work if no longer needed. Only the requesting operator can view that run; the current tenant, role, incident visibility and all source permissions are rechecked. Drafts are escaped plain text.
+The incident's assignee, or the manager or a member of its assignment group, opens the incident and selects **Investigate with AI**; seeing an incident is not enough to investigate it or to act on an investigation. The confirmation screen identifies the provider mode/model and records that will be considered. Start investigation, refresh status, then review the draft and evidence links. Cancel queued or running work if no longer needed. Only the requesting operator can view that run; the current tenant, role, incident visibility and all source permissions are rechecked. Drafts are escaped plain text.
 
 Retrieval is bounded: current incident and five recent comments, up to three matching published knowledge articles, two title-matching resolved incidents, and three permitted linked CIs. Title keyword matching is intentionally simple; it does not establish semantic similarity or guarantee the best match. Supplied sources are listed separately; `[S1]` references must name supplied evidence, but citation presence alone cannot prove a claim is supported. Verify all recommendations. Unless the separately controlled approved-action feature is enabled, the assistant cannot change state, priority, assignments, comments, approvals or infrastructure.
 

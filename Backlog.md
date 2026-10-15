@@ -10,10 +10,11 @@ Implementation and verification are separate states; an older “Verified” ent
 
 ## Current delivery
 
-Current runtime: **candidate `60fc1cb`** (B-438 to B-441 before final QA fixes), MicroK8s Helm revision **188**, migration `20261013_0122`, events service and nginx edge enabled. **v1.113.40** is released (GHCR digest `sha256:eaceee78…ea0b`, provenance verified) and awaits the owner's go-ahead for the production upgrade; a restore-tested backup is ready. Earlier rollout results remain historical.
+Current runtime: **local acceptance candidate `cand-review-final-20261014`**, image `localhost:32000/serviceops@sha256:474213e01d88fb37f7c2b18093f2ec6238a4832c11fea004f627401423a2cb76`, MicroK8s Helm revision **195**, migration `20261014_0127`. Based on source version `1.113.41`; this candidate is not a new governed release. Web, worker and events rollouts, health/readiness, retained Helm test and public Cloudflare Access are verified. Database counts remain 1,068 users and 487 tickets. [Review evidence](Review-Remediation).
 
 | ID | Priority | Status | Work / acceptance |
 |---|---|---|---|
+| B-462 | P1 | Verified locally: Helm 195; uncommitted, not released | Finish the whole-application authorization review: only article authors, managers and administrators may archive knowledge; an active change without an approval chain cannot advance. Complete regression, localization, privilege-replay, PostgreSQL fuzz, browser/accessibility, restore and live rollout checks. [Evidence](Review-Remediation). |
 | B-416 | P1 | Verified: v1.113.13 deployed, Helm 167 | Preserve supplier/owner/CI selections outside picker limits; filter contracts before the display limit; retry notices when no recipient exists. |
 | B-417 | P2 | Verified: v1.113.13 deployed, Helm 167 | CCB/executive assigned-user lists and searchable Add user dropdowns; per-user removal; validated same-page returns; open group retention and visible save confirmation. |
 | B-418 | P2 | Complete | Consolidate this register and implementation plan, retain historical evidence, remove verified disposable artifacts, and record the administration UI convention. |

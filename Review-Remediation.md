@@ -118,3 +118,69 @@ CPU or re-run with a think time that matches real usage.
 [Deployment guide](Deployment-and-Recovery) · [Current backlog](Backlog)
 
 [Local acceptance evidence](docs/evidence/20261011-review-remediation/result.json).
+
+
+## Whole-application review resumed — 2026-10-14 (Asia/Tokyo)
+
+The active source is the `pm-20261014` worktree at
+`/home/coder/.cache/serviceops-workbench/worktrees/so-pm`. The older uncommitted
+performance work in the main checkout is a separate task and was preserved.
+
+Two actionable authorization findings from the interrupted review are fixed:
+
+- Knowledge archiving now requires the article author, a manager, or an administrator,
+  in addition to the existing role and tenant checks. The Archive action follows the
+  same rule in the page. Content and audit history remain preserved.
+- An active change with no approval chain cannot advance through implementation or
+  completion. Cancellation remains available. Existing approval and required-task
+  lifecycle checks remain in force.
+
+Regression coverage checks permitted authors/managers/administrators, refused agents
+and requesters, unchanged content, audit effects, hidden actions, and cross-tenant
+refusal. Synthetic approved-change fixtures must include their claimed approval chain.
+
+The earlier review swept 99 pages and 159 forms with malformed input on SQLite and
+PostgreSQL with no failing route. Its tenant sweep checked 4,110 requests; the two
+reported user-page responses refer to the sweep's own newly created tenant user,
+not a foreign record. Static closure warnings in `ai_note.py` concern helpers called
+synchronously within each block; they are not deferred callbacks. The networking
+`timeout` parameter is deliberate, and the models' dynamic export extension is valid.
+
+Acceptance candidate built by Kaniko:
+`localhost:32000/serviceops@sha256:474213e01d88fb37f7c2b18093f2ec6238a4832c11fea004f627401423a2cb76`.
+Pre-upgrade backup: `serviceops-backup-review-20261014-1400`, dump
+`/backups/serviceops-20261014T134813Z.dump`. Restored into a disposable database:
+1,068 users, 487 tickets, Alembic `20261014_0127`, `RESTORE_OK`.
+
+Final validation and delivery:
+
+- Broad suite: 1,867 passed, 152 skipped. Its two initial failures were corrected:
+  the synthetic approved-change webhook fixture lacked its approval chain, and
+  the new translated denial message was missing from the extracted source catalogue.
+  The final targeted rerun passed all 58 tests, including both failed cases and all
+  added authorization/lifecycle cases. The broader governance/knowledge subset
+  passed 34 tests; no-chain advancement and cancellation passed from four states.
+- Real Chromium responsive, keyboard and axe gates: 100 passed; six rack tests
+  skipped because their isolated fixture was not configured. Additional knowledge
+  page checks as administrator and unrelated agent passed, with no axe violations
+  or page errors. Opt-in infrastructure tests skipped by the broad run are not
+  claimed as verified.
+- Repeated privilege replay: 202 forms; unrelated agents cannot archive other
+  authors' articles. Permitted manager archives still succeed.
+- Fresh disposable PostgreSQL 17 fuzz: 99 pages, 159 forms, malformed API requests,
+  and submissions under four roles; zero distinct failing routes. The old local
+  PostgreSQL socket was unavailable, so this run used a new isolated UTF-8 database.
+- Ruff, compile, version consistency, migration safety (no migration changes),
+  supply-chain policy and Helm chart lint passed.
+- Helm revision **195** is **deployed**, using the final digest above. The migration
+  hook succeeded; web, outbox worker and events rollouts passed. The prior disabled
+  AI-worker footprint was restored to zero after Helm recreated its fixed replica.
+- `/health`, application `/ready`, and private `/ready` returned 200. The retained
+  Helm test succeeded. Live counts remain 1,068 users and 487 tickets, with Alembic
+  head `20261014_0127`. Source/template/catalogue hashes match the final worktree.
+- Live Chromium sign-in plus dashboard, knowledge list/article, task board and
+  incident list returned 200 with no page errors. Recent web/worker/events logs had
+  no errors or tracebacks. Public health redirects to Cloudflare Access (302).
+- Existing API-token-pepper configuration warnings remain; this review did not
+  rotate keys or reissue tokens. No new performance/capacity claim is made.
+This is local acceptance work; no commit, push, version edit or governed release is authorized.

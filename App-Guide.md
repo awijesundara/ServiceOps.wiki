@@ -50,6 +50,8 @@ Configure users, teams, roles, service settings and integrations. Permission-ass
 
 ## 8. Share knowledge and support clients
 
+Only a knowledge article’s author, a manager or an administrator can archive it. Other agents can review and publish an updated version. An active change without its required approval chain cannot advance; it can still be cancelled.
+
 ![Knowledge base](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/screenshots/knowledge.png)
 
 Reuse documented solutions and maintain client organizations, contacts and supported mailbox workflows. Managers review team workload and service performance. Browser/PWA and the iOS client provide access to supported workflows. Native ticket views expose linked infrastructure and expandable operational evidence; see [Native ticket details](Native-Ticket-Details).
