@@ -6,6 +6,10 @@ Current runtime: **local acceptance candidate `cand-review-final-20261014`**, im
 
 B-462 is complete in the `pm-20261014` working tree and deployed for local acceptance. No commit, push, tag, version edit or release was made. The older status sections below are historical snapshots.
 
+## Status and next steps — 2026-10-15
+
+**Released and running:** **v1.113.46** (release commit `d66ae3e`, image `ghcr.io/awijesundara/serviceops-server@sha256:943801fa…10fd`, SLSA provenance verified), Helm revision **198**, migration `20261014_0127`. It combines v1.113.42–45 with configurable approval policies (B-460), requester withdrawal (B-461), the whole-application review fixes (B-462) and the B-463 interface and permission changes. Deploy later releases from this line; v1.113.45 and earlier cannot run against migration `0127`.
+
 ## Status and next steps — 2026-10-13
 
 **Released:** **v1.113.40** (release commit `7411091`, image `ghcr.io/awijesundara/serviceops-server@sha256:eaceee78…ea0b`, SLSA provenance verified). It contains B-438 to B-441 and migration `20261013_0122`.
