@@ -10,7 +10,7 @@ Implementation and verification are separate states; an older “Verified” ent
 
 ## Current delivery
 
-Current runtime: **v1.113.46** (release commit `d66ae3e`, image `ghcr.io/awijesundara/serviceops-server@sha256:943801fa…10fd`, SLSA provenance verified), MicroK8s Helm revision **198**, migration `20261014_0127`, deployed 2026-10-15 after a restore-tested backup (`serviceops-backup-pre-1-113-46-202610150547`). Revision 197 (an attempt to deploy v1.113.45) failed safely in its migration hook because the database was already at `0127`; v1.113.46 contains both lines of work.
+Current runtime: **v1.113.48** (release commit `debe4ca`, image `ghcr.io/awijesundara/serviceops-server@sha256:b0b1d7c6…08ef`, SLSA provenance verified), MicroK8s Helm revision **203**, migration `20261016_0128`, deployed 2026-10-16 after a restore-tested backup (`serviceops-backup-pre-1-113-48-202610160840`).
 
 | ID | Priority | Status | Work / acceptance |
 |---|---|---|---|
