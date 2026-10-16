@@ -63,6 +63,10 @@ Resolutions and link types are created with Jira's defaults the first time a ten
 
 Follows `20261014_0126`. Additive: tables `approval_policy` (name unique per tenant and record kind, default and active flags) and `approval_policy_stage` (ordered stages; deleting a policy deletes its stages), plus the nullable `catalog_item.approval_policy_id` (set to null when its policy is deleted). Default policies are created by the application per tenant the first time they are needed, not by the migration. The downgrade drops the column, looking up its foreign key name, and both tables. Verified on PostgreSQL 17: downgrade to `20261014_0126` removed the tables, column and foreign key, and the upgrade from that schema recreated them.
 
-Current head: `20261014_0127`.
+## Dashboards — 20261016_0128
+
+Follows `20261014_0127`. Additive: tables `dashboard` (personal, owned by a user, or shared by a support group; deleting the user or group deletes its dashboards), `dashboard_widget` (widget key, title, width, position and options; deleted with the dashboard) and `dashboard_home` (which dashboard opens first for a person). `user_workspace_layout` is unchanged: a person's first dashboard is made from it by the application. The downgrade drops the three tables. Verified on PostgreSQL 17: upgrade, downgrade to `20261014_0127` and upgrade again.
+
+Current head: `20261016_0128`.
 
 Take and restore-test a backup before deployment. Run the chart's migration job, then roll out matching application and worker images. Helm upgrades use `--wait` without `--atomic`, because committed migrations must not automatically roll back to an incompatible application image. Never manually stamp the schema version. [Deployment and recovery](Deployment-and-Recovery) records the acceptance process.

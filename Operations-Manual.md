@@ -87,10 +87,49 @@ breached**/**SLA at risk** only show up when something needs attention, and
 **Recently updated** shows the last records touched across everything you
 can see — handy for picking back up after a context switch.
 
-![My Workspace: a per-user, drag-configurable landing page built from widgets -- ticket stats, my open tickets, recent tickets, SLA-at-risk, approvals awaiting me, favorites, recently viewed, and notifications.](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/screenshots/my_workspace.png)
+#### Dashboards: yours and your team's
 
-**My Workspace** (`/workspace`) is a personal alternative to the shared
-dashboard — pick which widgets you want and lay them out however suits you.
+**Dashboards** (sidebar; `/dashboards`, and the old `/workspace` address)
+are pages you build from widgets. There are two kinds:
+
+- **Your own.** Make as many as you like (for example "My day" and
+  "Changes this week"). Only you see them.
+- **Your team's.** Every group you belong to can have shared dashboards,
+  shown as a tab under the group's name. Everyone in the group sees them;
+  the group's manager (or an administrator) creates and changes them.
+  **Copy** turns any dashboard into an editable one of your own.
+
+**Open first** makes a dashboard the one that opens when you choose
+Dashboards; set **Start page** to *My dashboards* in Preferences to land
+there after sign-in. Your first dashboard is made from your earlier My
+Workspace widgets, or from a suggested set.
+
+Choose **Customize** to change a dashboard: add widgets from the list,
+drag them (or use the arrows) to reorder, and open **Configure** on a widget
+to set its title, width (one third, two thirds or full) and options:
+
+| Widget | What it shows | Options |
+|---|---|---|
+| Ticket counts | Open, priority 1 and 2, unassigned and SLA-breached tickets; each opens the list | Whose (me, a team, everything I can see); incidents, changes or both |
+| Ticket list | Open, unassigned, SLA at risk, SLA breached or recently updated tickets | Whose; records; which; sort; rows |
+| Ticket chart | Open tickets as bars by priority, state, category or assignee | Whose; records; group by |
+| Opened and resolved | Tickets opened and resolved per day | Whose; records; 7, 14 or 30 days |
+| Team workload | Open tickets and tasks per team member | Team |
+| Open tasks | Change, problem and catalog tasks | Mine or my team's; rows |
+| Approvals awaiting me | Your pending decisions, linked to their records | Rows (own dashboards only) |
+| Upcoming changes | Changes planned to start within a window | Whose; 24 hours, 7 or 30 days; rows |
+| Catalog requests | Your requests, or requested items your team fulfils | Mine or my team's; open or all; rows |
+| New knowledge | Recently published articles | Rows |
+| My work items | Open project work items assigned to you | Rows (own dashboards only) |
+| Favorites, Recently viewed, Notifications | Your own shortcuts and alerts | Rows (own dashboards only) |
+| Note | Text, such as an on-call rota or an announcement | Text |
+| Links | Shortcuts to ServiceOps pages, one `Label \| /path` per line | Links (ServiceOps pages only) |
+
+On a team dashboard, "my team" means that group; on your own dashboards you
+choose which of your teams a widget shows. A widget always shows records as
+the person looking at it may see them, so sharing a dashboard never gives
+anyone access to more. Administrators can turn any widget off for everyone
+under **Administration → Platform & security → Dashboard widgets**.
 
 <a id="section-operations_manual--working-with-tickets"></a>
 ### Working with tickets
