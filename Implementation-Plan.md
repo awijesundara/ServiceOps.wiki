@@ -1,5 +1,11 @@
 # ServiceOps implementation plan
 
+## Review fixes — 2026-10-16 (B-465)
+
+**Released and deployed: v1.113.49**, signed source `abce4b5`, governed release `01db050`, MicroK8s Helm **205**, immutable GHCR digest `sha256:ae3db567c8653ea0963cfbcab1b381188f19adb2c68c53451fee051a509255ad`. All five review defects are fixed: API comment visibility, rollback-aware request permission caches, last-project-administrator protection, explicit remaining estimates, and access-checked moved keys. The owner's earlier performance work is preserved and reconciled with the newer notification ETag behavior.
+
+Validation: **1,916 passed, 151 skipped**, five desktop/mobile Chromium/accessibility checks, 25 regressions rerun from the mounted checkout. Hosted source, CodeQL, versioned application/browser/security, image signature/SBOM/provenance, and all five RPM build/install/checksum/provenance checks passed. Live health/readiness, retained Helm test, deployed source hashes, public API, Cloudflare Access and logs passed. Schema remains `20261016_0128`; database/uploads PVC identities are preserved. The pre-release backup restored 160 tables and 487 tickets. Source, wiki and deployment pins are published as authorized; unrelated capacity/Cloudflare edits remain local. See [delivery evidence](Review-Fixes-2026-10-16).
+
 ## Current acceptance — 2026-10-14 (Asia/Tokyo)
 
 Current runtime: **local acceptance candidate `cand-review-final-20261014`**, image `localhost:32000/serviceops@sha256:474213e01d88fb37f7c2b18093f2ec6238a4832c11fea004f627401423a2cb76`, MicroK8s Helm revision **195**, migration `20261014_0127`. Based on source version `1.113.41`; this candidate is not a new governed release. Web, worker and events rollouts, health/readiness, retained Helm test and public Cloudflare Access are verified. Database counts remain 1,068 users and 487 tickets. [Review evidence](Review-Remediation).

@@ -765,6 +765,8 @@ Requires project management to be enabled. The API client acts as its acting use
 
 Work items also carry and accept `remaining_minutes`, `component_ids`, `fix_version_ids`, `affects_version_ids`, `environment`, `resolution_id` and `flagged`. Responses include the component and version names, the resolution and `spent_minutes`.
 
+As of v1.113.49, work-item responses include only comments visible to the acting user under the same project-role rules as the web interface. Creation preserves an explicit `remaining_minutes` value, including zero; when omitted, it starts at the original estimate. After a project move, old work-item keys continue to resolve to the canonical key for API reads and writes, provided the acting user can access the destination project; otherwise the API returns 404.
+
 ```bash
 curl -s -X POST "$BASE/api/v1/projects/WEB/work-items" \
   -H "Authorization: Bearer $TOKEN" -H "Idempotency-Key: $(uuidgen)" \

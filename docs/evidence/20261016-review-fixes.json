@@ -1,0 +1,229 @@
+{
+  "release": {
+    "version": "v1.113.49",
+    "release_commit": "01db050896136bb24a6ff07cf545d9defa390a87",
+    "source_commit": "abce4b57dc3b4f2fe591475eddf92ff9b6c42dff",
+    "digest": "sha256:ae3db567c8653ea0963cfbcab1b381188f19adb2c68c53451fee051a509255ad",
+    "image": "ghcr.io/awijesundara/serviceops-server@sha256:ae3db567c8653ea0963cfbcab1b381188f19adb2c68c53451fee051a509255ad",
+    "tag_verified": true,
+    "commit_verified": true,
+    "image_signature_verified": true,
+    "image_provenance_verified": true,
+    "sbom_attestation_verified": true,
+    "rpms": [
+      {
+        "name": "serviceops-1.113.49-1.el10.noarch.rpm",
+        "sha256": "5cd0c1050e97288c71aab2ed2256690c5ac1c056f2d46be52af8e2f9829eb636",
+        "provenance_verified": true
+      },
+      {
+        "name": "serviceops-1.113.49-1.el8.noarch.rpm",
+        "sha256": "36e4f6cd5c69e877bbfa024e91e421be0d07daffc25c3d561a15dadd67e0b269",
+        "provenance_verified": true
+      },
+      {
+        "name": "serviceops-1.113.49-1.el9.noarch.rpm",
+        "sha256": "813e348c34f0b2892e707852f4ad7f1a59da9e01c0aa73c8e110c5a8e4d7ef86",
+        "provenance_verified": true
+      },
+      {
+        "name": "serviceops-1.113.49-1.fc43.noarch.rpm",
+        "sha256": "c48ca3ab68e262f82e2477de4cd702e8eb71f0e96ead5db22e050dcc96d9bfde",
+        "provenance_verified": true
+      },
+      {
+        "name": "serviceops-1.113.49-1.fc44.noarch.rpm",
+        "sha256": "bcb799bf32e780cdcac9b56216471506ea53dbf041c5bb698c9825c98ee780bf",
+        "provenance_verified": true
+      }
+    ],
+    "release_url": "https://github.com/awijesundara/ServiceOps/releases/tag/v1.113.49"
+  },
+  "live_acceptance": {
+    "version": "v1.113.49",
+    "release_commit": "01db050896136bb24a6ff07cf545d9defa390a87",
+    "digest": "sha256:ae3db567c8653ea0963cfbcab1b381188f19adb2c68c53451fee051a509255ad",
+    "helm_revision": 205,
+    "workloads": [
+      {
+        "name": "serviceops",
+        "ready": 1
+      },
+      {
+        "name": "serviceops-worker",
+        "ready": 1
+      },
+      {
+        "name": "serviceops-events",
+        "ready": 1
+      }
+    ],
+    "ready": true,
+    "source_hashes_match": true,
+    "storage_preserved": true,
+    "database": {
+      "schema": "20261016_0128",
+      "tickets": 487,
+      "users": 1068,
+      "public_tables": 160
+    },
+    "public_api_http": 200,
+    "website_access_http": 302,
+    "recent_logs": [
+      {
+        "deployment": "serviceops",
+        "container": "serviceops",
+        "errors": 0
+      },
+      {
+        "deployment": "serviceops",
+        "container": "static-edge",
+        "errors": 0
+      },
+      {
+        "deployment": "serviceops-worker",
+        "container": null,
+        "errors": 0
+      },
+      {
+        "deployment": "serviceops-events",
+        "container": null,
+        "errors": 0
+      }
+    ],
+    "backup_job": "serviceops-release-backup-20261016",
+    "backup": "/backups/serviceops-20261016T125142Z.dump",
+    "restore_job": "serviceops-release-restore-20261016"
+  },
+  "candidate_acceptance": {
+    "base_version": "1.113.48",
+    "candidate": "review-20261016",
+    "digest": "sha256:568369d5ad2d433daee57fae6260683bca45010ae0b90ffbdf76d2e9469c766f",
+    "helm_revision": 204,
+    "workloads": [
+      {
+        "name": "serviceops",
+        "ready": 1
+      },
+      {
+        "name": "serviceops-worker",
+        "ready": 1
+      },
+      {
+        "name": "serviceops-events",
+        "ready": 1
+      }
+    ],
+    "ready": true,
+    "source_hashes_match": true,
+    "storage_preserved": true,
+    "database": {
+      "schema": "20261016_0128",
+      "tickets": 487,
+      "users": 1068,
+      "public_tables": 160
+    },
+    "public_api_http": 200,
+    "website_access_http": 302,
+    "recent_logs": [
+      {
+        "deployment": "serviceops",
+        "container": "serviceops",
+        "errors": 0
+      },
+      {
+        "deployment": "serviceops",
+        "container": "static-edge",
+        "errors": 0
+      },
+      {
+        "deployment": "serviceops-worker",
+        "container": null,
+        "errors": 0
+      },
+      {
+        "deployment": "serviceops-events",
+        "container": null,
+        "errors": 0
+      }
+    ],
+    "backup_job": "serviceops-review-backup-20261016",
+    "backup": "/backups/serviceops-20261016T122915Z.dump",
+    "restore_job": "serviceops-review-restore-20261016"
+  },
+  "hosted_release": {
+    "conclusion": "success",
+    "jobs": [
+      {
+        "conclusion": "success",
+        "name": "version"
+      },
+      {
+        "conclusion": "success",
+        "name": "supply-chain / verify-build-publish"
+      },
+      {
+        "conclusion": "success",
+        "name": "supply-chain / Browser and accessibility quality gate"
+      },
+      {
+        "conclusion": "success",
+        "name": "rpm / Build and install-test Fedora 43 RPM"
+      },
+      {
+        "conclusion": "success",
+        "name": "rpm / Build and install-test EL10 RPM"
+      },
+      {
+        "conclusion": "success",
+        "name": "rpm / Build and install-test EL9 RPM"
+      },
+      {
+        "conclusion": "success",
+        "name": "rpm / Build and install-test Fedora 44 RPM"
+      },
+      {
+        "conclusion": "success",
+        "name": "rpm / Build and install-test EL8 RPM"
+      },
+      {
+        "conclusion": "success",
+        "name": "publish"
+      }
+    ],
+    "status": "completed",
+    "url": "https://github.com/awijesundara/ServiceOps/actions/runs/38902936532"
+  },
+  "source_quality_run": 38901965680,
+  "codeql_run": 38901965635,
+  "infrastructure_commit": "cb009edc721662c3cf4b05af1bbb85af9f4420e1",
+  "infrastructure_ci_run": 38905453052,
+  "validation": {
+    "passed": 1916,
+    "skipped": 151,
+    "browser_accessibility_passed": 5,
+    "mounted_regressions_passed": 25
+  },
+  "source_fingerprints": {
+    "base": "debe4ca9c7c6179215faf3bcfb1b89a4f5bbfa47",
+    "files": {
+      "app.py": "02e05869ecc0163e912705a16a8c40f4239a37fbf22043886e4423559b2080b8",
+      "serviceops_core/projects/service.py": "7eeb2fee90448d2612ed0b2e73b0584150bab0d689bb3c34cbf69d6ebeb00d80",
+      "serviceops_core/web/projects.py": "f2db14f2df14c03e5cf68fa5eab3ff7b64dd373d45a3548d12392a818bb3cf9c",
+      "serviceops_core/web/projects_api.py": "0dcc9f638f8fab265c0e1b4faa084decbb8a3182f80717b0fb90e69d79be34cc",
+      "serviceops_core/web/tickets.py": "9458ecc2c7f9eb7c9fa84c270200af480bf7c8390d5379acb6297887824a43cd",
+      "serviceops_core/web/workspace.py": "8c7ae362b34e253aa1f7dc75777184be4ae858cd4b3da5d01a3b12ce23641d6c",
+      "tools/gunicorn-entrypoint.sh": "8a443c4227a653e3356e2250ed2ddb6c15a255e0a8d13d06e47947cc4f2c13bb"
+    },
+    "candidate": "review-20261016",
+    "source_fingerprint": "fd737961dd5a"
+  },
+  "release_retention": {
+    "retained": "v1.113.49",
+    "removed_releases": 18,
+    "removed_tags": 19,
+    "ghcr_images_preserved": true,
+    "source_history_preserved": true,
+    "authorization": "Explicit prior user instruction in this conversation to delete older releases and tags."
+  }
+}
