@@ -77,6 +77,8 @@ role (if you have more than one), or sign out.
 <a id="section-operations_manual--the-dashboard"></a>
 ### The dashboard
 
+Opening a filtered ticket list from a dashboard keeps the selected conditions applied and shows them in the breadcrumb. The filter editor stays closed; choose **Filter** to inspect or change those conditions. **Run** applies them and closes the editor on the resulting list; **Clear filter** removes them. Press Escape or click outside to dismiss the editor without submitting changes.
+
 ![The ServiceOps dashboard: stat tiles for Incidents, Requests, Changes and Open work across the top, followed by Assigned to me, SLA breached, SLA at risk and Recently updated panels.](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/screenshots/dashboard.png)
 
 The dashboard is your landing page after sign-in. The stat tiles across the

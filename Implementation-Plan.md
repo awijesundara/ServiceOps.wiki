@@ -1,5 +1,9 @@
 # ServiceOps implementation plan
 
+## Dashboard filter editor — 2026-10-16 (B-466)
+
+Implemented locally: dashboard drill-down keeps its applied conditions and breadcrumb while the shared filter editor starts closed. Filter explicitly opens it; Escape and outside clicks close it and update `aria-expanded`. Applying or clearing conditions returns to a closed editor. Two real Chromium journeys (1440 px and 390 px) and all 11 dashboard tests pass; JavaScript syntax, Ruff and diff checks pass. No schema or authorization changes. Deployed and verified as local candidate `cand-filter-20261016` on the v1.113.49 base, Helm **206**, digest `sha256:fe27391a93218b3d92d872241890eaf4508bdb6172be4acc4a596f497b83efca`. Health/readiness, retained Helm test, deployed script hash, schema `20261016_0128`, all 487 tickets and 1,068 users, PVC identities, public API (200), website Access (302), and recent web/outbox/events logs pass. Backup `serviceops-filter-backup-20261016` restored 160 tables and 487 tickets before upgrade. Source is published as signed commit `1287a72` on 2026-10-17. The governed release and replacement of the temporary candidate are in progress. Browser behavior was checked against the disposable local application, not an authenticated production browser session.
+
 ## Review fixes — 2026-10-16 (B-465)
 
 **Released and deployed: v1.113.49**, signed source `abce4b5`, governed release `01db050`, MicroK8s Helm **205**, immutable GHCR digest `sha256:ae3db567c8653ea0963cfbcab1b381188f19adb2c68c53451fee051a509255ad`. All five review defects are fixed: API comment visibility, rollback-aware request permission caches, last-project-administrator protection, explicit remaining estimates, and access-checked moved keys. The owner's earlier performance work is preserved and reconciled with the newer notification ETag behavior.
