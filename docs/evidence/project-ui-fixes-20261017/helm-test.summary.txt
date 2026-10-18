@@ -1,0 +1,4 @@
+Historical verification summary
+Source: helm-test.log
+Raw historical logs are retained locally.
+Helm test phase: Succeeded

@@ -1,0 +1,5 @@
+Historical verification summary
+Source: browser-fixes.log
+Raw historical logs are retained locally.
+Passed tests: 4
+Skipped tests: 0

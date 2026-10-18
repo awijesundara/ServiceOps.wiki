@@ -1,0 +1,5 @@
+Historical verification summary
+Source: functional.log
+Raw historical logs are retained locally.
+Passed tests: 87
+Skipped tests: 2

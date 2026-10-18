@@ -20,7 +20,7 @@ The changes are limited to three templates, project CSS, generated dark CSS, ext
 - Helm deployment and the retained Helm test succeeded. Web, outbox, events and AI workers are ready. Health/readiness passed, all **44 runtime source hashes** match, PostgreSQL/uploads/backups PVC identities are preserved, and recent new-pod logs contain no ERROR/CRITICAL records or tracebacks.
 - Public API OpenAPI returned 200; the website still redirects to the configured Cloudflare Access login. Public authenticated sign-in and live browser mutations were not retested; browser verification used disposable SQLite data and normal password login. No PostgreSQL concurrency or production-scale load test was needed for these template/CSS changes.
 
-[Live acceptance](docs/evidence/project-ui-fixes-20261017/acceptance.json) · [Runtime source manifest](docs/evidence/project-ui-fixes-20261017/source.json) · [Backup reference](docs/evidence/project-ui-fixes-20261017/backup.json) · [New browser regressions](docs/evidence/project-ui-fixes-20261017/browser-fixes.log) · [Functional results](docs/evidence/project-ui-fixes-20261017/functional.log) · [Helm test](docs/evidence/project-ui-fixes-20261017/helm-test.log)
+[Live acceptance](docs/evidence/project-ui-fixes-20261017/acceptance.json) · [Runtime source manifest](docs/evidence/project-ui-fixes-20261017/source.json) · [Backup reference](docs/evidence/project-ui-fixes-20261017/backup.json) · [New browser regressions](docs/evidence/project-ui-fixes-20261017/browser-fixes.summary.txt) · [Functional results](docs/evidence/project-ui-fixes-20261017/functional.summary.txt) · [Helm test](docs/evidence/project-ui-fixes-20261017/helm-test.summary.txt)
 
 ## Verified screenshots
 

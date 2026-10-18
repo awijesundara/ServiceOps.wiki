@@ -24,7 +24,7 @@ The visual direction follows familiar [Jira board/backlog organisation](https://
 - Browser QA used disposable SQLite data with normal password login and CSRF enabled. Public authenticated sign-in, a production browser session, PostgreSQL concurrency and production-scale load were not retested. No production credential extraction or authentication bypass was used.
 - Version remains **1.113.50**. No GitHub commit, push, tag or pipeline was requested or performed. The remaining Premium programme stays open.
 
-[Live acceptance](docs/evidence/project-workspace-20261017/acceptance.json) · [Source manifest](docs/evidence/project-workspace-20261017/source.json) · [Browser results](docs/evidence/project-workspace-20261017/browser-final.log) · [Functional results](docs/evidence/project-workspace-20261017/functional.log) · [Realistic UI review](docs/evidence/project-workspace-20261017/ui-report.json) · [Backup](docs/evidence/project-workspace-20261017/backup.json) · [Helm health test](docs/evidence/project-workspace-20261017/helm-test.log)
+[Live acceptance](docs/evidence/project-workspace-20261017/acceptance.json) · [Source manifest](docs/evidence/project-workspace-20261017/source.json) · [Browser results](docs/evidence/project-workspace-20261017/browser-final.summary.txt) · [Functional results](docs/evidence/project-workspace-20261017/functional.summary.txt) · [Realistic UI review](docs/evidence/project-workspace-20261017/ui-report.json) · [Backup](docs/evidence/project-workspace-20261017/backup.json) · [Helm health test](docs/evidence/project-workspace-20261017/helm-test.summary.txt)
 
 ## Screenshots
 

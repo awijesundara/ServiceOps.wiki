@@ -1,0 +1,5 @@
+Historical verification summary
+Source: browser-final.log
+Raw historical logs are retained locally.
+Passed tests: 18
+Skipped tests: 0
