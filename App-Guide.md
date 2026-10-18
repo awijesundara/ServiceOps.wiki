@@ -80,7 +80,7 @@ Expand **Delete** beside a ticket attachment, enter a reason (up to 1,000 charac
 
 ### Complete AI change drafts
 
-Ask for a change and specify the affected system and planned window. **Review and create** opens a draft with the supplied CI, an eligible owning team, planned dates and separate implementation, test and backout plans. Times are interpreted in your profile timezone and shown in UTC on the change form. Missing facts are listed for you to complete; risk stays server-calculated. Review all procedures before submitting: the assistant never creates the change by itself.
+Ask for a change and specify the affected system and planned window. **Review and create** opens a draft with the supplied CI, an eligible owning team, planned dates and separate implementation, test and backout plans. Times are interpreted in your profile timezone and shown in UTC on the change form. Missing facts are listed for you to complete; risk stays server-calculated. Review all procedures before submitting: the assistant never creates the change by itself. When a request names several systems (for example "confirm pay-api-01 is healthy, then upgrade pay-api-02"), the draft is attached to the system its title is about; check the configuration item before submitting.
 
 New comments and record events posted through the authenticated iOS app carry an **iOS** badge. It can appear alongside **AI-assisted**. Older activity keeps its existing attribution.
 

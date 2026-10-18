@@ -1,5 +1,11 @@
 # ServiceOps current backlog
 
+## AI draft hardening, sandbox log fix and 1.113.53 deployment — 2026-10-19
+
+Released **v1.113.53** (tag verified, 10 RPM assets, SLSA provenance verified) and deployed it to MicroK8s by GHCR digest `sha256:7ff9777a…d5ec`: **Helm 229**, schema **20261018_0133** unchanged. It includes the 1.113.52 project-control and deployment-recovery work. AI ticket drafts are now recognised when a model omits the `[[TICKET]]` marker (never shown as raw JSON); the CI named in the draft title wins when a request names several; invented numbers like `CHG0000XXX` are removed from new draft titles. The sandbox controller logs only method and status for rejected Kubernetes requests (CodeQL alert #52). **2157 tests passed** (213 opt-in skips); ruff clean. Backup `serviceops-20261018T211734Z.dump` restore-tested (181 tables, 487 tickets); all four deployments, readiness, Helm test, public Access (302) and logs verified.
+
+**Premium sandboxes are off.** Per owner decision, strict X.509 checking (chart default) is on; the MicroK8s cluster CA has no Key Usage extension and is rejected, so Helm 228 failed on the sandbox controller only, and Helm 229 deployed the same release with sandboxes disabled. Re-enable after the cluster CA is reissued. [AI change drafts](App-Guide#complete-ai-change-drafts).
+
 ## Review, QA and governed publication — 2026-10-18
 
 Upstream v1.113.51 reconciled with the local UI changes. Fixed migration-unsafe rollback paths, hostile numeric validation and off-screen selected tabs; expanded hosted regression coverage. Local QA and governed release verification in progress. [Review and evidence](Release-QA-2026-10-18).
