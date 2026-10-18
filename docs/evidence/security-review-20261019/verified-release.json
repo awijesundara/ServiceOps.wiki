@@ -1,0 +1,20 @@
+{
+  "tag": "v1.113.56",
+  "source_sha": "0c028c03c29b0e461ea08921b21b9c0bb58fb683",
+  "source_baseline": "d7ae596e5bdb0279e533421e6e73f876e79ed8f2",
+  "repository": "ghcr.io/awijesundara/serviceops-server",
+  "digest": "sha256:969404aab7dc6e5a9eb77f7b37d6b2f5870a45d46ed2d23190788f7a73f0214c",
+  "image": "ghcr.io/awijesundara/serviceops-server@sha256:969404aab7dc6e5a9eb77f7b37d6b2f5870a45d46ed2d23190788f7a73f0214c",
+  "image_provenance": true,
+  "image_signature": true,
+  "sbom": true,
+  "sbom_predicate_type": "https://cyclonedx.org/bom",
+  "rpm_checksums": true,
+  "rpm_provenance": true,
+  "rpm_count": 5,
+  "tag_signature_verified": true,
+  "release_commit_verified": true,
+  "hosted_release_success": true,
+  "release_url": "https://github.com/awijesundara/ServiceOps/releases/tag/v1.113.56",
+  "workflow_url": "https://github.com/awijesundara/ServiceOps/actions/runs/39176775455"
+}

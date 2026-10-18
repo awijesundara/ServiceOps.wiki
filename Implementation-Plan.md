@@ -1,8 +1,12 @@
 # ServiceOps implementation plan
 
+## Security and dependency completion — 2026-10-19
+
+Completed seven dependency PRs; no open GitHub security alerts. Signed fixes released as v1.113.56 and accepted on MicroK8s Helm 231. Local QA: 2161 application and 31 PostgreSQL checks passed; 47 browser checks on the dependency batch plus 37 focused checks on the final source passed. Branch deletion remains blocked by the active repository rule; no protection was weakened. [Review and status](Security-and-Dependency-Review-2026-10-19).
+
 ## Review, QA and governed publication — 2026-10-18
 
-Upstream v1.113.51 reconciled with the local UI changes. Fixed migration-unsafe rollback paths, hostile numeric validation and off-screen selected tabs; expanded hosted regression coverage. Local QA and governed release verification in progress. [Review and evidence](Release-QA-2026-10-18).
+Upstream v1.113.51 reconciled with the local UI changes. Fixed migration-unsafe rollback paths, hostile numeric validation and off-screen selected tabs; expanded hosted regression coverage. Shipped in v1.113.52 and included in the accepted v1.113.56 release. [Review and evidence](Release-QA-2026-10-18).
 
 ## Focused project menu and balanced controls — 2026-10-18
 

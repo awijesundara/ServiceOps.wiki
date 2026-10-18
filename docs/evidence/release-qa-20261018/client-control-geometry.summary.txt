@@ -1,0 +1,4 @@
+Verification result summary
+Passed: 6
+Skipped: 0
+Environment: isolated local application/test data

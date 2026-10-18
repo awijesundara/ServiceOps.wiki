@@ -103,3 +103,14 @@ Use **Projects → Search work items** to search accessible projects with boolea
 ### Backlog and sprints
 
 Open a project → **Backlog and sprints** to create, assign and rank work, run parallel sprints and inspect delivery charts. [Sprint guide](Project-Sprints).
+
+
+## Mobile dashboards and ticket drill-down
+
+The mobile API now returns personal/team dashboards and each widget's data using the same visibility rules and renderer as the web app. Dashboard counts and chart bars carry a ticket-list reference, so drilling down uses the web list's filters and full record count.
+
+- `GET /api/v1/mobile/dashboards`: visible dashboards and the home dashboard ID.
+- `GET /api/v1/mobile/dashboards/{dashboard_id}`: widget data; inaccessible dashboards return 404.
+- `GET /api/v1/mobile/ticket-list`: resolve a widget's `kind` and JSON `filter`; cursor pagination includes `meta.total`.
+
+These routes require a mobile user session. Project API access follows the user's existing project permissions; refreshing an older mobile session updates its server-defined scopes. The web OpenAPI document describes the routes. This server support does not by itself prove an installed iOS client renders every widget.

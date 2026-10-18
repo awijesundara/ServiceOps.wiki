@@ -1,0 +1,95 @@
+{
+  "version": "1.113.55",
+  "release_verification": {
+    "tag": "v1.113.55",
+    "source_sha": "397abc780edd25800272d8751f9f393e63d833b8",
+    "source_baseline": "ceb4032adb2be736c017985a77806bb32e598e4b",
+    "repository": "ghcr.io/awijesundara/serviceops-server",
+    "digest": "sha256:c1fe2a51671c0b65cf84f2526bcad709e202889e2ab7fcb244a4b725c14d5331",
+    "image": "ghcr.io/awijesundara/serviceops-server@sha256:c1fe2a51671c0b65cf84f2526bcad709e202889e2ab7fcb244a4b725c14d5331",
+    "image_provenance": true,
+    "image_signature": true,
+    "sbom": true,
+    "sbom_predicate_type": "https://cyclonedx.org/bom",
+    "rpm_checksums": true,
+    "rpm_provenance": true,
+    "rpm_count": 5,
+    "tag_signature_verified": true,
+    "release_commit_verified": true,
+    "hosted_release_success": true,
+    "release_url": "https://github.com/awijesundara/ServiceOps/releases/tag/v1.113.55",
+    "workflow_url": "https://github.com/awijesundara/ServiceOps/actions/runs/39172808072"
+  },
+  "helm_revision": 230,
+  "image": "ghcr.io/awijesundara/serviceops-server@sha256:c1fe2a51671c0b65cf84f2526bcad709e202889e2ab7fcb244a4b725c14d5331",
+  "health_ready": true,
+  "migration_head": "20261018_0133",
+  "runtime_files_verified": 687,
+  "storage_preserved": true,
+  "live_data": {
+    "schema": "20261018_0133",
+    "tickets": 487,
+    "projects": 4,
+    "work_items": 50,
+    "users": 1068,
+    "tables": 181
+  },
+  "workloads": [
+    {
+      "name": "serviceops",
+      "ready": 1
+    },
+    {
+      "name": "serviceops-worker",
+      "ready": 1
+    },
+    {
+      "name": "serviceops-events",
+      "ready": 1
+    },
+    {
+      "name": "serviceops-ai-worker",
+      "ready": 1
+    }
+  ],
+  "helm_test": "Succeeded",
+  "public_api_http": 200,
+  "public_website_access_http": 302,
+  "recent_logs": [
+    {
+      "name": "serviceops",
+      "container": "serviceops",
+      "error_records": 0
+    },
+    {
+      "name": "serviceops",
+      "container": "static-edge",
+      "error_records": 0
+    },
+    {
+      "name": "serviceops-worker",
+      "container": null,
+      "error_records": 0
+    },
+    {
+      "name": "serviceops-events",
+      "container": null,
+      "error_records": 0
+    },
+    {
+      "name": "serviceops-ai-worker",
+      "container": null,
+      "error_records": 0
+    }
+  ],
+  "backup": {
+    "job": "serviceops-final-backup-20261019",
+    "file": "/backups/serviceops-20261018T215611Z.dump"
+  },
+  "restore_job": "serviceops-final-restore-20261019",
+  "local_application_passed": 2157,
+  "local_browser_passed": 47,
+  "local_e2e_passed": 100,
+  "postgres_passed": 31,
+  "live_browser_signin": "not exercised; normal-login browser QA used isolated SQLite"
+}

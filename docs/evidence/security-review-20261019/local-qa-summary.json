@@ -1,0 +1,26 @@
+{
+  "source": "d7ae596e5bdb0279e533421e6e73f876e79ed8f2",
+  "application": {
+    "passed": 2161,
+    "skipped": 213
+  },
+  "postgres": {
+    "passed": 31
+  },
+  "focused_admin_ai_theme": {
+    "passed": 35,
+    "skipped": 2,
+    "skip_reason": "admin accessibility rerun separately with AXE"
+  },
+  "additional_admin_browser": {
+    "passed": 2
+  },
+  "prior_full_browser": {
+    "source": "ceb4032adb2be736c017985a77806bb32e598e4b",
+    "passed": 47,
+    "runner": "serial"
+  },
+  "lint": "passed",
+  "hosted_release": "https://github.com/awijesundara/ServiceOps/actions/runs/39176775455",
+  "hosted_codeql": "https://github.com/awijesundara/ServiceOps/actions/runs/39176130629"
+}

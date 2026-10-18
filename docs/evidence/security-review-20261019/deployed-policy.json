@@ -1,0 +1,5 @@
+{
+  "backup_reference": "serviceops-final-backup-20261019:/backups/serviceops-20261018T215611Z.dump",
+  "sandbox_enabled": false,
+  "strict_tls": true
+}

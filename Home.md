@@ -67,3 +67,5 @@ The web application and workers share PostgreSQL and managed uploads. Identity p
 Screenshots are interface examples; detailed guides retain the requirements and dated verification evidence.
 
 [Latest application review and release QA](Release-QA-2026-10-18).
+
+[Latest security, dependency and release acceptance review](Security-and-Dependency-Review-2026-10-19).

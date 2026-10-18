@@ -1,0 +1,12 @@
+{
+  "retained": "v1.113.56",
+  "removed_older_releases_and_tags": [
+    "v1.113.55",
+    "v1.113.54",
+    "v1.113.53",
+    "v1.113.52",
+    "v1.113.51",
+    "v1.113.50"
+  ],
+  "ghcr_packages_deleted": false
+}
