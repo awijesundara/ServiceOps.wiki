@@ -851,3 +851,13 @@ that change ordering. Older clients can continue decoding the `data` array;
 clients must follow the cursor to display more than the first 100 rows.
 
 Implementation and acceptance status: [Review remediation](Review-Remediation).
+
+
+## Project query and saved-filter API
+
+The [project search contract](Project-Search#rest-api) documents cross-project query, saved-filter CRUD and personal favourite endpoints. They reuse `projects:read` / `projects:write`, acting-user authorization and idempotent creation. Query results always retain current tenant/project visibility.
+
+
+## Project sprints and reports
+
+[The sprint API contract](Project-Sprints) covers paged sprint lifecycle, assignment/ranking, immutable events, membership, daily reports and velocity. It applies existing projects:read/projects:write scopes and project permissions. OpenAPI includes each endpoint.

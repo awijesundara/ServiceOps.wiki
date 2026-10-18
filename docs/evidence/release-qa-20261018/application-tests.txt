@@ -1,0 +1,61 @@
+bringing up nodes...
+bringing up nodes...
+
+...................ss................................................... [  3%]
+....................................................s.s................. [  6%]
+........................................................................ [  9%]
+........................................................................ [ 12%]
+............ssssssssssssssss............................................ [ 15%]
+...............................................................ss....... [ 18%]
+......................................ss................................ [ 21%]
+........................................................................ [ 24%]
+........................................................................ [ 27%]
+........................................................................ [ 30%]
+........................................................................ [ 33%]
+.................ssssssss............................................... [ 36%]
+...........sss.......................................................... [ 39%]
+................ssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 42%]
+sssssssssss............................................................. [ 45%]
+....................................ss.................................. [ 48%]
+........................................................................ [ 51%]
+..........................sssssssssssssssssssssssssssssssssssssss....... [ 54%]
+........................................................................ [ 57%]
+........................................................................ [ 60%]
+.....................sss................................................ [ 63%]
+......................................................s..s.s..s......... [ 67%]
+.........ssss...........sssssss......................................... [ 70%]
+....sssssssss...........................................ssss............ [ 73%]
+..........................................s....................ssssss... [ 76%]
+..........sssssss.............................sssssssssssss............. [ 79%]
+........................................................................ [ 82%]
+............................sss......................................... [ 85%]
+........................................................................ [ 88%]
+........................................................................ [ 91%]
+........................................................................ [ 94%]
+........................................................................ [ 97%]
+...........ss..........ss..............s..................s              [100%]
+=============================== warnings summary ===============================
+../../../Users/anushka/.virtualenvs/serviceops/lib/python3.14/site-packages/ldap3/utils/asn1.py:50
+../../../Users/anushka/.virtualenvs/serviceops/lib/python3.14/site-packages/ldap3/utils/asn1.py:50
+../../../Users/anushka/.virtualenvs/serviceops/lib/python3.14/site-packages/ldap3/utils/asn1.py:50
+../../../Users/anushka/.virtualenvs/serviceops/lib/python3.14/site-packages/ldap3/utils/asn1.py:50
+  /Users/anushka/.virtualenvs/serviceops/lib/python3.14/site-packages/ldap3/utils/asn1.py:50: DeprecationWarning: tagMap is deprecated. Please use TAG_MAP instead.
+    from pyasn1.codec.ber.encoder import tagMap, typeMap, AbstractItemEncoder
+
+../../../Users/anushka/.virtualenvs/serviceops/lib/python3.14/site-packages/ldap3/utils/asn1.py:50
+../../../Users/anushka/.virtualenvs/serviceops/lib/python3.14/site-packages/ldap3/utils/asn1.py:50
+../../../Users/anushka/.virtualenvs/serviceops/lib/python3.14/site-packages/ldap3/utils/asn1.py:50
+../../../Users/anushka/.virtualenvs/serviceops/lib/python3.14/site-packages/ldap3/utils/asn1.py:50
+  /Users/anushka/.virtualenvs/serviceops/lib/python3.14/site-packages/ldap3/utils/asn1.py:50: DeprecationWarning: typeMap is deprecated. Please use TYPE_MAP instead.
+    from pyasn1.codec.ber.encoder import tagMap, typeMap, AbstractItemEncoder
+
+tests/test_database_process_isolation.py::test_actual_fork_replaces_connection_and_parent_remains_usable
+  /opt/homebrew/Cellar/python@3.14/3.14.8_2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/popen_fork.py:76: DeprecationWarning: This process (pid=24447) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+
+tests/test_premium_platform.py::test_release_policy_window_retry_and_next_month
+  /Users/anushka/.virtualenvs/serviceops/lib/python3.14/site-packages/sqlalchemy/engine/default.py:1192: DeprecationWarning: The default datetime adapter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+    cursor.execute(statement, parameters)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2153 passed, 210 skipped, 10 warnings in 94.75s (0:01:34)

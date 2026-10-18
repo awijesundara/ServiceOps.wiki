@@ -1,0 +1,571 @@
+{
+  "target": "Disposable SQLite QA using the same source and scenario definitions; normal password sign-in with CSRF enabled. Live browser sign-in not tested.",
+  "pages": [
+    {
+      "name": "projects",
+      "width": 1440,
+      "http": 200,
+      "heading": [
+        "Projects"
+      ],
+      "seconds": 0.77,
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "a11y": []
+    },
+    {
+      "name": "cloud-overview",
+      "width": 1440,
+      "http": 200,
+      "heading": [
+        "[Demo] Cloud migration programme"
+      ],
+      "seconds": 0.78,
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "a11y": []
+    },
+    {
+      "name": "cloud-board",
+      "width": 1440,
+      "http": 200,
+      "heading": [
+        "[Demo] Cloud migration programme"
+      ],
+      "seconds": 0.78,
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "a11y": []
+    },
+    {
+      "name": "cloud-list",
+      "width": 1440,
+      "http": 200,
+      "heading": [
+        "[Demo] Cloud migration programme"
+      ],
+      "seconds": 0.78,
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "a11y": []
+    },
+    {
+      "name": "cloud-backlog",
+      "width": 1440,
+      "http": 200,
+      "heading": [
+        "[Demo] Cloud migration programme"
+      ],
+      "seconds": 0.81,
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "a11y": []
+    },
+    {
+      "name": "cloud-sprint-report",
+      "width": 1440,
+      "http": 200,
+      "heading": [
+        "[Demo] Cloud migration programme"
+      ],
+      "seconds": 0.77,
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "a11y": []
+    },
+    {
+      "name": "cloud-history",
+      "width": 1440,
+      "http": 200,
+      "heading": [
+        "[Demo] Cloud migration programme"
+      ],
+      "seconds": 0.73,
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "a11y": []
+    },
+    {
+      "name": "cloud-releases",
+      "width": 1440,
+      "http": 200,
+      "heading": [
+        "[Demo] Cloud migration programme"
+      ],
+      "seconds": 0.71,
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "a11y": []
+    },
+    {
+      "name": "cloud-components",
+      "width": 1440,
+      "http": 200,
+      "heading": [
+        "[Demo] Cloud migration programme"
+      ],
+      "seconds": 0.7,
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "a11y": []
+    },
+    {
+      "name": "deep-subtask",
+      "width": 1440,
+      "http": 200,
+      "heading": [
+        "Verify DNS resolution from the application"
+      ],
+      "seconds": 0.8,
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "a11y": []
+    },
+    {
+      "name": "blocked-story",
+      "width": 1440,
+      "http": 200,
+      "heading": [
+        "Migrate the sample application database"
+      ],
+      "seconds": 0.77,
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "a11y": []
+    },
+    {
+      "name": "planning",
+      "width": 1440,
+      "http": 200,
+      "heading": [
+        "Cross-project planning"
+      ],
+      "seconds": 0.73,
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "a11y": []
+    },
+    {
+      "name": "portal-board",
+      "width": 1440,
+      "http": 200,
+      "heading": [
+        "[Demo] Customer portal delivery"
+      ],
+      "seconds": 0.75,
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "a11y": []
+    },
+    {
+      "name": "audit-board",
+      "width": 1440,
+      "http": 200,
+      "heading": [
+        "[Demo] Security audit and remediation"
+      ],
+      "seconds": 0.74,
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "a11y": []
+    },
+    {
+      "name": "search",
+      "width": 1440,
+      "http": 200,
+      "heading": [
+        "Search work items"
+      ],
+      "seconds": 0.73,
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "a11y": []
+    },
+    {
+      "name": "projects",
+      "width": 390,
+      "http": 200,
+      "heading": [
+        "Projects"
+      ],
+      "seconds": 0.69,
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "a11y": []
+    },
+    {
+      "name": "cloud-overview",
+      "width": 390,
+      "http": 200,
+      "heading": [
+        "[Demo] Cloud migration programme"
+      ],
+      "seconds": 0.73,
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "a11y": []
+    },
+    {
+      "name": "cloud-board",
+      "width": 390,
+      "http": 200,
+      "heading": [
+        "[Demo] Cloud migration programme"
+      ],
+      "seconds": 0.73,
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "a11y": []
+    },
+    {
+      "name": "cloud-list",
+      "width": 390,
+      "http": 200,
+      "heading": [
+        "[Demo] Cloud migration programme"
+      ],
+      "seconds": 0.74,
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "a11y": []
+    },
+    {
+      "name": "cloud-backlog",
+      "width": 390,
+      "http": 200,
+      "heading": [
+        "[Demo] Cloud migration programme"
+      ],
+      "seconds": 0.71,
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "a11y": []
+    },
+    {
+      "name": "cloud-sprint-report",
+      "width": 390,
+      "http": 200,
+      "heading": [
+        "[Demo] Cloud migration programme"
+      ],
+      "seconds": 0.72,
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "a11y": []
+    },
+    {
+      "name": "cloud-history",
+      "width": 390,
+      "http": 200,
+      "heading": [
+        "[Demo] Cloud migration programme"
+      ],
+      "seconds": 0.68,
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "a11y": []
+    },
+    {
+      "name": "cloud-releases",
+      "width": 390,
+      "http": 200,
+      "heading": [
+        "[Demo] Cloud migration programme"
+      ],
+      "seconds": 0.71,
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "a11y": []
+    },
+    {
+      "name": "cloud-components",
+      "width": 390,
+      "http": 200,
+      "heading": [
+        "[Demo] Cloud migration programme"
+      ],
+      "seconds": 0.7,
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "a11y": []
+    },
+    {
+      "name": "deep-subtask",
+      "width": 390,
+      "http": 200,
+      "heading": [
+        "Verify DNS resolution from the application"
+      ],
+      "seconds": 0.75,
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "a11y": []
+    },
+    {
+      "name": "blocked-story",
+      "width": 390,
+      "http": 200,
+      "heading": [
+        "Migrate the sample application database"
+      ],
+      "seconds": 0.76,
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "a11y": []
+    },
+    {
+      "name": "planning",
+      "width": 390,
+      "http": 200,
+      "heading": [
+        "Cross-project planning"
+      ],
+      "seconds": 0.71,
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "a11y": []
+    },
+    {
+      "name": "portal-board",
+      "width": 390,
+      "http": 200,
+      "heading": [
+        "[Demo] Customer portal delivery"
+      ],
+      "seconds": 0.75,
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "a11y": []
+    },
+    {
+      "name": "audit-board",
+      "width": 390,
+      "http": 200,
+      "heading": [
+        "[Demo] Security audit and remediation"
+      ],
+      "seconds": 0.74,
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "a11y": []
+    },
+    {
+      "name": "search",
+      "width": 390,
+      "http": 200,
+      "heading": [
+        "Search work items"
+      ],
+      "seconds": 0.71,
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "a11y": []
+    }
+  ],
+  "errors": [],
+  "failed_responses": [],
+  "interactions": [
+    "Desktop board drag changes status and survives reload",
+    "Comment submission is saved and shown on the same task",
+    "Time entry saves and appears in Work log",
+    "Backlog bulk move assigns a task to the planned sprint",
+    "Planning schedule preview shows an explicit unsaved-preview notice",
+    "Deep subtask breadcrumbs expose all ancestors"
+  ],
+  "drag_diagnostics": {
+    "source": {
+      "x": 296,
+      "y": 395.5,
+      "width": 250.75,
+      "height": 140.78125
+    },
+    "target": {
+      "x": 576.75,
+      "y": 395.5,
+      "width": 250.75,
+      "height": 650.40625
+    },
+    "events": [
+      {
+        "type": "dragstart",
+        "key": "DEMOPORT-9",
+        "status": "5"
+      },
+      {
+        "type": "dragover",
+        "key": "DEMOPORT-9",
+        "status": "5"
+      },
+      {
+        "type": "dragover",
+        "key": "DEMOPORT-9",
+        "status": "5"
+      },
+      {
+        "type": "dragover",
+        "key": "DEMOPORT-9",
+        "status": "5"
+      },
+      {
+        "type": "dragover",
+        "key": "DEMOPORT-9",
+        "status": "5"
+      },
+      {
+        "type": "dragover",
+        "key": "DEMOPORT-9",
+        "status": "5"
+      },
+      {
+        "type": "dragover",
+        "key": "DEMOPORT-9",
+        "status": "5"
+      },
+      {
+        "type": "dragover",
+        "key": "DEMOPORT-9",
+        "status": "5"
+      },
+      {
+        "type": "dragover",
+        "key": "DEMOPORT-9",
+        "status": "5"
+      },
+      {
+        "type": "dragover",
+        "key": "DEMOPORT-9",
+        "status": "5"
+      },
+      {
+        "type": "dragover",
+        "key": "DEMOPORT-9",
+        "status": "5"
+      },
+      {
+        "type": "dragover",
+        "key": "DEMOPORT-9",
+        "status": "5"
+      },
+      {
+        "type": "dragover",
+        "key": "DEMOPORT-9",
+        "status": "5"
+      },
+      {
+        "type": "dragover",
+        "key": "DEMOPORT-9",
+        "status": "5"
+      },
+      {
+        "type": "dragover",
+        "key": "DEMOPORT-12",
+        "status": "6"
+      },
+      {
+        "type": "drop",
+        "key": "DEMOPORT-9",
+        "status": "6"
+      },
+      {
+        "type": "dragend",
+        "key": "DEMOPORT-9",
+        "status": "6"
+      }
+    ]
+  },
+  "live_image": "localhost:32000/serviceops-server@sha256:27130bd77a8fbf7e18347687c48ccb59cd0702c1792c91ae0c3aa0afacaabe9b",
+  "live_data_verified": {
+    "projects": [
+      "DEMOCLOUD",
+      "DEMOPORT",
+      "DEMOAUDIT"
+    ],
+    "private_projects": 3,
+    "work_items": 48,
+    "epics": 6,
+    "subtasks": 18,
+    "sprints": {
+      "planned": 3,
+      "active": 3,
+      "closed": 3
+    },
+    "unassigned_items": 48
+  },
+  "manual_findings": [
+    {
+      "priority": "P2",
+      "finding": "Flagged task has no visible flag indicator on its board card",
+      "evidence": "DEMOCLOUD-6 is flagged; inspect cloud-board-1440.png and templates/projects/board.html. Task detail offers Remove flag, but board card renders no flag state."
+    },
+    {
+      "priority": "P3",
+      "finding": "Search help incorrectly claims sprint queries are unsupported",
+      "evidence": "templates/projects/search.html Supported fields text; the openSprints() sample query returned HTTP 200 and results."
+    },
+    {
+      "priority": "P3",
+      "finding": "Phone sprint action links wrap awkwardly across lines",
+      "evidence": "cloud-backlog-390.png: Sprint report and charts / Open sprint board action links. Automated overflow and accessibility checks do not catch this visual layout problem."
+    }
+  ]
+}

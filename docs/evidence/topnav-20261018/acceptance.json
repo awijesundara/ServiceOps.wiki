@@ -1,0 +1,79 @@
+{
+  "helm_revision": 226,
+  "image": "localhost:32000/serviceops-server@sha256:5ea9d573f08926d174586cf442b2c660625bde6196ac35bea674ae1d24213694",
+  "health_ready": true,
+  "migration_head": "20261018_0133",
+  "runtime_files_verified": 93,
+  "storage_preserved": true,
+  "live_data": {
+    "schema": "20261018_0133",
+    "tickets": 487,
+    "projects": 4,
+    "work_items": 50,
+    "users": 1068,
+    "tables": 181
+  },
+  "workloads": [
+    {
+      "name": "serviceops",
+      "ready": 1
+    },
+    {
+      "name": "serviceops-worker",
+      "ready": 1
+    },
+    {
+      "name": "serviceops-events",
+      "ready": 1
+    },
+    {
+      "name": "serviceops-ai-worker",
+      "ready": 1
+    },
+    {
+      "name": "serviceops-sandbox-controller",
+      "ready": 1
+    }
+  ],
+  "helm_test": "Succeeded",
+  "public_api_http": 200,
+  "public_website_access_http": 302,
+  "recent_logs": [
+    {
+      "name": "serviceops",
+      "container": "serviceops",
+      "error_records": 0
+    },
+    {
+      "name": "serviceops",
+      "container": "static-edge",
+      "error_records": 0
+    },
+    {
+      "name": "serviceops-worker",
+      "container": null,
+      "error_records": 0
+    },
+    {
+      "name": "serviceops-events",
+      "container": null,
+      "error_records": 0
+    },
+    {
+      "name": "serviceops-ai-worker",
+      "container": null,
+      "error_records": 0
+    },
+    {
+      "name": "serviceops-sandbox-controller",
+      "container": null,
+      "error_records": 0
+    }
+  ],
+  "backup": {
+    "job": "serviceops-topnav-backup-20261018",
+    "file": "/backups/serviceops-20261018T115041Z.dump"
+  },
+  "restore_job": "serviceops-topnav-restore-20261018",
+  "live_browser_signin": "not exercised; normal-login browser QA used isolated SQLite"
+}

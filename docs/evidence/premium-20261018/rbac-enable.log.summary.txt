@@ -1,0 +1,3 @@
+homeserver-01 API ready; unauthorized Secret access denied.
+homeserver-02 API ready; unauthorized Secret access denied.
+Both control-plane nodes enforce RBAC; maintenance resources removed.

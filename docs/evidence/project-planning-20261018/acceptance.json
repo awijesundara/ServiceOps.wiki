@@ -1,0 +1,78 @@
+{
+  "helm_revision": 220,
+  "image": "localhost:32000/serviceops-server@sha256:0bd9d65ac965061e1f505b8671366e9b8a4049c04aa1603a6ce9c9a1458b8de1",
+  "health_ready": true,
+  "migration_head": "20261017_0131",
+  "runtime_files_verified": 58,
+  "storage_preserved": true,
+  "live_data": {
+    "schema": "20261017_0131",
+    "tickets": 487,
+    "projects": 4,
+    "work_items": 50,
+    "users": 1068,
+    "tables": 169
+  },
+  "workloads": [
+    {
+      "name": "serviceops",
+      "ready": 1
+    },
+    {
+      "name": "serviceops-worker",
+      "ready": 1
+    },
+    {
+      "name": "serviceops-events",
+      "ready": 1
+    },
+    {
+      "name": "serviceops-ai-worker",
+      "ready": 1
+    }
+  ],
+  "helm_test": "Succeeded",
+  "public_api_http": 200,
+  "public_website_access_http": 302,
+  "recent_logs": [
+    {
+      "name": "serviceops",
+      "container": "serviceops",
+      "error_records": 0
+    },
+    {
+      "name": "serviceops",
+      "container": "static-edge",
+      "error_records": 0
+    },
+    {
+      "name": "serviceops-worker",
+      "container": null,
+      "error_records": 0
+    },
+    {
+      "name": "serviceops-events",
+      "container": null,
+      "error_records": 0
+    },
+    {
+      "name": "serviceops-ai-worker",
+      "container": null,
+      "error_records": 0
+    }
+  ],
+  "backup": {
+    "job": "serviceops-planning-backup-20261018",
+    "file": "/backups/serviceops-20261018T025642Z.dump"
+  },
+  "restore_job": "serviceops-planning-restore-20261018",
+  "browser_passed": 22,
+  "visual_pages_checked": 16,
+  "focused_passed": 95,
+  "postgres_passed": 20,
+  "live_browser_signin": "not exercised; normal-login browser QA used isolated SQLite",
+  "functional_passed": 2122,
+  "functional_skipped": 190,
+  "localization_passed": 41,
+  "public_unauthenticated_planning_http": 401
+}

@@ -1,0 +1,327 @@
+{
+  "endpoints": [
+    {
+      "address": "192.168.68.111",
+      "mode": "RBAC,Node",
+      "ready": true,
+      "checks": [
+        {
+          "verb": "get",
+          "resource": "secrets",
+          "namespace": "operations",
+          "allowed": false
+        },
+        {
+          "verb": "create",
+          "resource": "deployments.apps",
+          "namespace": "operations",
+          "allowed": false
+        },
+        {
+          "verb": "patch",
+          "resource": "persistentvolume/serviceops-postgresql",
+          "namespace": "operations",
+          "allowed": false
+        },
+        {
+          "verb": "get",
+          "resource": "persistentvolumeclaims",
+          "namespace": "serviceops-sandboxes",
+          "allowed": true
+        },
+        {
+          "verb": "create",
+          "resource": "secrets",
+          "namespace": "serviceops-sandboxes",
+          "allowed": true
+        },
+        {
+          "verb": "patch",
+          "resource": "persistentvolume/serviceops-sandbox-db-slot1",
+          "namespace": "operations",
+          "allowed": true
+        }
+      ]
+    },
+    {
+      "address": "192.168.68.222",
+      "mode": "RBAC,Node",
+      "ready": true,
+      "checks": [
+        {
+          "verb": "get",
+          "resource": "secrets",
+          "namespace": "operations",
+          "allowed": false
+        },
+        {
+          "verb": "create",
+          "resource": "deployments.apps",
+          "namespace": "operations",
+          "allowed": false
+        },
+        {
+          "verb": "patch",
+          "resource": "persistentvolume/serviceops-postgresql",
+          "namespace": "operations",
+          "allowed": false
+        },
+        {
+          "verb": "get",
+          "resource": "persistentvolumeclaims",
+          "namespace": "serviceops-sandboxes",
+          "allowed": true
+        },
+        {
+          "verb": "create",
+          "resource": "secrets",
+          "namespace": "serviceops-sandboxes",
+          "allowed": true
+        },
+        {
+          "verb": "patch",
+          "resource": "persistentvolume/serviceops-sandbox-db-slot1",
+          "namespace": "operations",
+          "allowed": true
+        }
+      ]
+    }
+  ],
+  "workloads": [
+    {
+      "kind": "deployments",
+      "namespace": "ai",
+      "name": "ollama",
+      "desired": 0,
+      "ready": 0
+    },
+    {
+      "kind": "deployments",
+      "namespace": "cloudflare",
+      "name": "cloudflared",
+      "desired": 2,
+      "ready": 2
+    },
+    {
+      "kind": "deployments",
+      "namespace": "container-registry",
+      "name": "registry",
+      "desired": 1,
+      "ready": 1
+    },
+    {
+      "kind": "deployments",
+      "namespace": "development",
+      "name": "code-server",
+      "desired": 1,
+      "ready": 1
+    },
+    {
+      "kind": "deployments",
+      "namespace": "development",
+      "name": "code-session",
+      "desired": 1,
+      "ready": 1
+    },
+    {
+      "kind": "deployments",
+      "namespace": "development",
+      "name": "jump-host",
+      "desired": 0,
+      "ready": 0
+    },
+    {
+      "kind": "deployments",
+      "namespace": "identity",
+      "name": "openldap",
+      "desired": 1,
+      "ready": 1
+    },
+    {
+      "kind": "deployments",
+      "namespace": "kube-system",
+      "name": "calico-kube-controllers",
+      "desired": 1,
+      "ready": 1
+    },
+    {
+      "kind": "deployments",
+      "namespace": "kube-system",
+      "name": "coredns",
+      "desired": 1,
+      "ready": 1
+    },
+    {
+      "kind": "deployments",
+      "namespace": "longhorn-system",
+      "name": "csi-attacher",
+      "desired": 0,
+      "ready": 0
+    },
+    {
+      "kind": "deployments",
+      "namespace": "longhorn-system",
+      "name": "csi-provisioner",
+      "desired": 0,
+      "ready": 0
+    },
+    {
+      "kind": "deployments",
+      "namespace": "longhorn-system",
+      "name": "csi-resizer",
+      "desired": 0,
+      "ready": 0
+    },
+    {
+      "kind": "deployments",
+      "namespace": "longhorn-system",
+      "name": "csi-snapshotter",
+      "desired": 0,
+      "ready": 0
+    },
+    {
+      "kind": "deployments",
+      "namespace": "longhorn-system",
+      "name": "longhorn-driver-deployer",
+      "desired": 0,
+      "ready": 0
+    },
+    {
+      "kind": "deployments",
+      "namespace": "longhorn-system",
+      "name": "longhorn-ui",
+      "desired": 0,
+      "ready": 0
+    },
+    {
+      "kind": "deployments",
+      "namespace": "operations",
+      "name": "baseline",
+      "desired": 0,
+      "ready": 0
+    },
+    {
+      "kind": "deployments",
+      "namespace": "operations",
+      "name": "flowops",
+      "desired": 1,
+      "ready": 1
+    },
+    {
+      "kind": "deployments",
+      "namespace": "operations",
+      "name": "serviceops",
+      "desired": 1,
+      "ready": 1
+    },
+    {
+      "kind": "deployments",
+      "namespace": "operations",
+      "name": "serviceops-ai-worker",
+      "desired": 1,
+      "ready": 1
+    },
+    {
+      "kind": "deployments",
+      "namespace": "operations",
+      "name": "serviceops-events",
+      "desired": 1,
+      "ready": 1
+    },
+    {
+      "kind": "deployments",
+      "namespace": "operations",
+      "name": "serviceops-postgresql",
+      "desired": 1,
+      "ready": 1
+    },
+    {
+      "kind": "deployments",
+      "namespace": "operations",
+      "name": "serviceops-sandbox-controller",
+      "desired": 1,
+      "ready": 1
+    },
+    {
+      "kind": "deployments",
+      "namespace": "operations",
+      "name": "serviceops-worker",
+      "desired": 1,
+      "ready": 1
+    },
+    {
+      "kind": "deployments",
+      "namespace": "overleaf",
+      "name": "mongo",
+      "desired": 0,
+      "ready": 0
+    },
+    {
+      "kind": "deployments",
+      "namespace": "overleaf",
+      "name": "overleaf",
+      "desired": 0,
+      "ready": 0
+    },
+    {
+      "kind": "deployments",
+      "namespace": "overleaf",
+      "name": "redis",
+      "desired": 0,
+      "ready": 0
+    },
+    {
+      "kind": "deployments",
+      "namespace": "trip-vote",
+      "name": "vote",
+      "desired": 1,
+      "ready": 1
+    },
+    {
+      "kind": "deployments",
+      "namespace": "web",
+      "name": "website",
+      "desired": 0,
+      "ready": 0
+    },
+    {
+      "kind": "daemonsets",
+      "namespace": "kube-system",
+      "name": "calico-node",
+      "desired": 2,
+      "ready": 2
+    },
+    {
+      "kind": "daemonsets",
+      "namespace": "longhorn-system",
+      "name": "engine-image-ei-493e04e7",
+      "desired": 0,
+      "ready": 0
+    },
+    {
+      "kind": "daemonsets",
+      "namespace": "longhorn-system",
+      "name": "longhorn-csi-plugin",
+      "desired": 0,
+      "ready": 0
+    },
+    {
+      "kind": "daemonsets",
+      "namespace": "longhorn-system",
+      "name": "longhorn-manager",
+      "desired": 0,
+      "ready": 0
+    }
+  ],
+  "temporary_maintenance_removed": true,
+  "nodes": [
+    {
+      "name": "homeserver-01",
+      "ready": true
+    },
+    {
+      "name": "homeserver-02",
+      "ready": true
+    }
+  ]
+}

@@ -1,5 +1,10 @@
 # ServiceOps engineering and governance
 
+## Correctness review — 2026-10-17
+
+The [architecture review](Architecture-Review-2026-10-17) records reproduced defects and local acceptance. Shared authorization uses `identity_role()` (the selected acting role or an already-scoped identity); account-wide MFA uses the highest account role. Project permission caches live in the request environ and invalidate on model/bulk writes and rollback. Number allocation and time tracking refresh parent rows under locks; approval decisions serialize on the chain. MFA backup-code consumption uses a guarded conditional update, and mobile refresh/password recovery lock the single-use row. Optional PostgreSQL notifications run in a savepoint so a signaling error cannot silently roll back a business commit. The new PostgreSQL CI gate must run before future publication; it was validated locally without starting hosted workflows.
+
+
 Use the [documentation index](Home) to navigate the six maintained documents. Update this document directly; there is no generated master copy.
 
 ## Contents

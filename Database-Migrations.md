@@ -1,5 +1,7 @@
 # ServiceOps database migrations
 
+Current local acceptance head: **`20261017_0131`** (Helm 220, 2026-10-18). Four additive planning tables; PostgreSQL migration roundtrip and pre-upgrade backup restore passed. [Evidence](Project-Planning-2026-10-18).
+
 Kubernetes production deployments run an explicit migration Job before application rollout; application startup verifies the expected schema. Revision
 `20260726_0001` either creates a fresh schema or adopts a complete existing
 ServiceOps schema without rewriting operational data.

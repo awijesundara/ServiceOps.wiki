@@ -1,0 +1,428 @@
+{
+  "target": "Disposable SQLite QA using the same source and scenario definitions; normal password sign-in with CSRF enabled. Live browser sign-in not tested.",
+  "pages": [
+    {
+      "name": "projects",
+      "width": 1440,
+      "http": 200,
+      "heading": [
+        "Projects"
+      ],
+      "seconds": 0.71,
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "a11y": []
+    },
+    {
+      "name": "cloud-overview",
+      "width": 1440,
+      "http": 200,
+      "heading": [
+        "[Demo] Cloud migration programme"
+      ],
+      "seconds": 0.75,
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "a11y": []
+    },
+    {
+      "name": "cloud-board",
+      "width": 1440,
+      "http": 200,
+      "heading": [
+        "[Demo] Cloud migration programme"
+      ],
+      "seconds": 0.74,
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "a11y": []
+    },
+    {
+      "name": "cloud-list",
+      "width": 1440,
+      "http": 200,
+      "heading": [
+        "[Demo] Cloud migration programme"
+      ],
+      "seconds": 0.77,
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "a11y": []
+    },
+    {
+      "name": "cloud-backlog",
+      "width": 1440,
+      "http": 200,
+      "heading": [
+        "[Demo] Cloud migration programme"
+      ],
+      "seconds": 0.84,
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "a11y": []
+    },
+    {
+      "name": "cloud-sprint-report",
+      "width": 1440,
+      "http": 200,
+      "heading": [
+        "[Demo] Cloud migration programme"
+      ],
+      "seconds": 0.76,
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "a11y": []
+    },
+    {
+      "name": "cloud-history",
+      "width": 1440,
+      "http": 200,
+      "heading": [
+        "[Demo] Cloud migration programme"
+      ],
+      "seconds": 0.68,
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "a11y": []
+    },
+    {
+      "name": "cloud-releases",
+      "width": 1440,
+      "http": 200,
+      "heading": [
+        "[Demo] Cloud migration programme"
+      ],
+      "seconds": 0.68,
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "a11y": []
+    },
+    {
+      "name": "cloud-components",
+      "width": 1440,
+      "http": 200,
+      "heading": [
+        "[Demo] Cloud migration programme"
+      ],
+      "seconds": 0.68,
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "a11y": []
+    },
+    {
+      "name": "deep-subtask",
+      "width": 1440,
+      "http": 200,
+      "heading": [
+        "Verify DNS resolution from the application"
+      ],
+      "seconds": 0.81,
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "a11y": []
+    },
+    {
+      "name": "blocked-story",
+      "width": 1440,
+      "http": 200,
+      "heading": [
+        "Migrate the sample application database"
+      ],
+      "seconds": 0.84,
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "a11y": []
+    },
+    {
+      "name": "planning",
+      "width": 1440,
+      "http": 200,
+      "heading": [
+        "Cross-project planning"
+      ],
+      "seconds": 0.79,
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "a11y": []
+    },
+    {
+      "name": "portal-board",
+      "width": 1440,
+      "http": 200,
+      "heading": [
+        "[Demo] Customer portal delivery"
+      ],
+      "seconds": 0.74,
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "a11y": []
+    },
+    {
+      "name": "audit-board",
+      "width": 1440,
+      "http": 200,
+      "heading": [
+        "[Demo] Security audit and remediation"
+      ],
+      "seconds": 0.75,
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "a11y": []
+    },
+    {
+      "name": "search",
+      "width": 1440,
+      "http": 200,
+      "heading": [
+        "Search work items"
+      ],
+      "seconds": 0.74,
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "a11y": []
+    },
+    {
+      "name": "projects",
+      "width": 390,
+      "http": 200,
+      "heading": [
+        "Projects"
+      ],
+      "seconds": 0.69,
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "a11y": []
+    },
+    {
+      "name": "cloud-overview",
+      "width": 390,
+      "http": 200,
+      "heading": [
+        "[Demo] Cloud migration programme"
+      ],
+      "seconds": 0.75,
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "a11y": []
+    },
+    {
+      "name": "cloud-board",
+      "width": 390,
+      "http": 200,
+      "heading": [
+        "[Demo] Cloud migration programme"
+      ],
+      "seconds": 0.79,
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "a11y": []
+    },
+    {
+      "name": "cloud-list",
+      "width": 390,
+      "http": 200,
+      "heading": [
+        "[Demo] Cloud migration programme"
+      ],
+      "seconds": 0.77,
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "a11y": []
+    },
+    {
+      "name": "cloud-backlog",
+      "width": 390,
+      "http": 200,
+      "heading": [
+        "[Demo] Cloud migration programme"
+      ],
+      "seconds": 0.7,
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "a11y": []
+    },
+    {
+      "name": "cloud-sprint-report",
+      "width": 390,
+      "http": 200,
+      "heading": [
+        "[Demo] Cloud migration programme"
+      ],
+      "seconds": 0.73,
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "a11y": []
+    },
+    {
+      "name": "cloud-history",
+      "width": 390,
+      "http": 200,
+      "heading": [
+        "[Demo] Cloud migration programme"
+      ],
+      "seconds": 0.67,
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "a11y": []
+    },
+    {
+      "name": "cloud-releases",
+      "width": 390,
+      "http": 200,
+      "heading": [
+        "[Demo] Cloud migration programme"
+      ],
+      "seconds": 0.71,
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "a11y": []
+    },
+    {
+      "name": "cloud-components",
+      "width": 390,
+      "http": 200,
+      "heading": [
+        "[Demo] Cloud migration programme"
+      ],
+      "seconds": 0.68,
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "a11y": []
+    },
+    {
+      "name": "deep-subtask",
+      "width": 390,
+      "http": 200,
+      "heading": [
+        "Verify DNS resolution from the application"
+      ],
+      "seconds": 0.72,
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "a11y": []
+    },
+    {
+      "name": "blocked-story",
+      "width": 390,
+      "http": 200,
+      "heading": [
+        "Migrate the sample application database"
+      ],
+      "seconds": 0.76,
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "a11y": []
+    },
+    {
+      "name": "planning",
+      "width": 390,
+      "http": 200,
+      "heading": [
+        "Cross-project planning"
+      ],
+      "seconds": 0.7,
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "a11y": []
+    },
+    {
+      "name": "portal-board",
+      "width": 390,
+      "http": 200,
+      "heading": [
+        "[Demo] Customer portal delivery"
+      ],
+      "seconds": 0.76,
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "a11y": []
+    },
+    {
+      "name": "audit-board",
+      "width": 390,
+      "http": 200,
+      "heading": [
+        "[Demo] Security audit and remediation"
+      ],
+      "seconds": 0.72,
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "a11y": []
+    },
+    {
+      "name": "search",
+      "width": 390,
+      "http": 200,
+      "heading": [
+        "Search work items"
+      ],
+      "seconds": 0.69,
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "a11y": []
+    }
+  ],
+  "errors": [],
+  "failed_responses": [],
+  "interactions": []
+}

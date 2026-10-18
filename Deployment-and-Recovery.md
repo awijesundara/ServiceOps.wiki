@@ -1,5 +1,7 @@
 # ServiceOps deployment and recovery
 
+Latest local acceptance: **Helm 220**, schema `20261017_0131`, temporary immutable local candidate `cand-planning-20261018`. Backup/restore, storage, workers, source identity, health/readiness, Helm test and public protection verified. [Evidence](Project-Planning-2026-10-18).
+
 Use the [documentation index](Home) to navigate the six maintained documents. Update this document directly; there is no generated master copy.
 
 ## Contents
@@ -375,7 +377,7 @@ disabled persistent upload storage, and bundled PostgreSQL — the optional
 bundled PostgreSQL StatefulSet is not an approved production database
 architecture. The installer additionally deploys the pinned Sigstore policy
 controller and GitHub trust policy, enables attestation enforcement on the
-namespace, uses atomic Helm deployment, waits for rollout, and runs the
+namespace, waits for migration-aware Helm deployment and rollout, and runs the
 packaged health test.
 
 **What the chart guarantees:**
@@ -419,10 +421,12 @@ SERVICEOPS_VALUES=deploy/kubernetes/values-production.yaml \
 ```
 
 This changes the descriptive tag and governed digest together, uses
-`helm upgrade --atomic --wait`, waits for the web rollout, and runs the
-packaged readiness test. Atomic rollback restores Kubernetes resources when a
-hook, image pull, or readiness check fails; it does not reverse a database
-migration. A verified pre-migration backup and migration rehearsal remain
+`helm upgrade --wait`, waits for the web rollout, and runs the
+packaged readiness test. Automatic application rollback is disabled because
+migration hooks may already have committed. If a hook, image pull or readiness
+check fails, retain the failed release for diagnosis and roll forward with a
+compatible image. Application rollback requires a separately restored and
+validated database. A verified pre-migration backup and migration rehearsal remain
 mandatory. The updater fails closed unless the backup reference is supplied;
 the chart records it on the migration Job and application pods.
 
@@ -475,7 +479,7 @@ Secrets and must not contain plaintext application credentials.
 
 The job checks out the immutable release tag, resolves the corresponding GHCR
 manifest digest, verifies GitHub provenance, lints and renders the exact chart,
-and performs an atomic install/upgrade followed by both rollout checks and
+and performs a migration-aware install/upgrade with automatic rollback disabled, followed by rollout checks and
 `helm test --logs`. Keep required reviewers and deployment-branch protection
 enabled on the GitHub `production` environment.
 
@@ -960,8 +964,9 @@ The database and uploads must be recovered from the same logical backup window.
 ```mermaid
 flowchart LR
     A["serviceops backup"] --> B["rehearse-upgrade"] --> C["deploy / serviceops update"] --> D["verify health, login, workflows"]
-    D -- failed --> E["atomic rollback restores prior release"]
-    E -. "DB migrations are never auto-reversed" .-> F["restore from the verified backup"]
+    D -- failed --> E["retain failed release and inspect migration state"]
+    E --> F["roll forward with a compatible image"]
+    E -. "application rollback requires database recovery" .-> G["restore and validate the verified backup first"]
 ```
 
 Supported application upgrades move one released minor version at a time.

@@ -26,6 +26,10 @@
 
 [[Project management plan|Project-Management-Plan]]
 
+[[Sprint planning and reports|Project-Sprints]]
+[[Sample projects and UI review|Sample-Projects-Walkthrough]]
+[[Project workspace design|Project-Workspace-Design]]
+
 [[Current backlog|Backlog]]
 
 [[Backlog history|Backlog-History-2026-10-09]]

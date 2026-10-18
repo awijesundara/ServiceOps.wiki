@@ -1,5 +1,7 @@
 # App guide
 
+[Project planning: backlog, timeline, drafts, calendar, goals and team](Project-Planning).
+
 Use the sidebar to move between your workspace, service delivery, operations and administration. The following examples show the main workflows; configuration and permissions determine which screens each person can access.
 
 ## 1. Find and organize your work
@@ -81,3 +83,23 @@ Expand **Delete** beside a ticket attachment, enter a reason (up to 1,000 charac
 Ask for a change and specify the affected system and planned window. **Review and create** opens a draft with the supplied CI, an eligible owning team, planned dates and separate implementation, test and backout plans. Times are interpreted in your profile timezone and shown in UTC on the change form. Missing facts are listed for you to complete; risk stays server-calculated. Review all procedures before submitting: the assistant never creates the change by itself.
 
 New comments and record events posted through the authenticated iOS app carry an **iOS** badge. It can appear alongside **AI-assisted**. Older activity keeps its existing attribution.
+
+## Projects: nested work and portfolio planning
+
+Open a task, story or bug and use **Subtasks → Add**. Open the new subtask and repeat **Add** to break it down further. Each level retains its own status, assignees, dates, comments and history. Use the ancestor breadcrumb to go back up, or the child list to drill down. Project membership controls editing and board drag-and-drop; read-only boards explain how to request member access. Users without access cannot view a private project.
+
+Clone with **Include subtasks** to copy the entire nested branch. Moving a root task to another project carries all descendants. Deleting an intermediate subtask preserves its children under the next parent; deleting the root promotes direct subtasks to standalone tasks. Invalid cycles and cross-project parents are rejected.
+
+From **Projects → Cross-project planning**, compare progress, date ranges, overdue work and recorded remaining effort across visible projects. Review blocking dependencies and date conflicts. **Schedule preview** shifts displayed project dates without saving changes; **Reset** returns to recorded dates. Remaining effort is not available team capacity, and this baseline does not yet provide persistent Jira-style plans or automatic scheduling.
+
+[Capability inventory and remaining work](Jira-Premium-Assessment) · [Screenshots and verification](Nested-Project-Work-2026-10-17)
+
+
+## Search project work
+
+Use **Projects → Search work items** to search accessible projects with boolean queries, save private/project-shared filters, favourite them and export access-scoped CSV results. Query sharing does not grant record access. See [supported syntax, examples, sharing and API](Project-Search).
+
+
+### Backlog and sprints
+
+Open a project → **Backlog and sprints** to create, assign and rank work, run parallel sprints and inspect delivery charts. [Sprint guide](Project-Sprints).

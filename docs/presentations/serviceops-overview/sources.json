@@ -1,0 +1,131 @@
+{
+  "title": "ServiceOps product overview",
+  "created": "2026-10-17",
+  "slides": 14,
+  "assets": [
+    "/Volumes/project/ServiceOps.wiki/docs/readme/catalog.png",
+    "/Volumes/project/ServiceOps.wiki/docs/readme/dashboard.png",
+    "/Volumes/project/ServiceOps.wiki/docs/readme/incident_detail.png",
+    "/Volumes/project/ServiceOps.wiki/docs/readme/task_board.png",
+    "/Volumes/project/ServiceOps.wiki/docs/screenshots/cmdb.png",
+    "/Volumes/project/ServiceOps/static/brand/serviceops-mark.png",
+    "/Volumes/project/ServiceOps_iOS/docs/screenshots/iphone-home.png",
+    "/Volumes/project/ServiceOps_iOS/docs/screenshots/iphone-work.png"
+  ],
+  "notes": [
+    {
+      "slide": 1,
+      "notes": "Introduce ServiceOps as a connected operational workspace, built by Anushka Wijesundara. The deck illustrates product capabilities, not customer adoption or measured business outcomes. Screenshots are existing documentation examples; their visible versions and sample counts are not current production metrics.",
+      "sources": [
+        "ServiceOps/README.md",
+        "ServiceOps.wiki/Home.md"
+      ]
+    },
+    {
+      "slide": 2,
+      "notes": "Frame these as intended benefits of connected workflows, not quantified ROI claims. ServiceOps combines service work with infrastructure and governance.",
+      "sources": [
+        "ServiceOps.wiki/Home.md"
+      ]
+    },
+    {
+      "slide": 3,
+      "notes": "This is a product map. The iOS companion is introduced only on the final slide.",
+      "sources": [
+        "ServiceOps/README.md",
+        "ServiceOps.wiki/App-Guide.md"
+      ]
+    },
+    {
+      "slide": 4,
+      "notes": "Show the dashboard as an interface example. The counts shown are sample data from documentation, not live service statistics.",
+      "sources": [
+        "ServiceOps.wiki/App-Guide.md",
+        "docs/readme/dashboard.png"
+      ]
+    },
+    {
+      "slide": 5,
+      "notes": "Explain the end-to-end incident workflow. Records retain state and activity; access follows the signed-in user permissions.",
+      "sources": [
+        "ServiceOps.wiki/Operations-Manual.md",
+        "docs/readme/incident_detail.png"
+      ]
+    },
+    {
+      "slide": 6,
+      "notes": "Service requests, requested items and fulfillment tasks are separate records. Approval decisions are not ordinary work tasks.",
+      "sources": [
+        "ServiceOps.wiki/Operations-Manual.md",
+        "docs/readme/catalog.png"
+      ]
+    },
+    {
+      "slide": 7,
+      "notes": "Approval requirements vary with change type and configured governance. Do not imply that every change uses all approval paths. Planned dates, implementation, test and backout plans make change review concrete.",
+      "sources": [
+        "ServiceOps.wiki/Operations-Manual.md",
+        "ServiceOps.wiki/docs/diagrams/change_governance.png"
+      ]
+    },
+    {
+      "slide": 8,
+      "notes": "CMDB and asset data depend on the records maintained or imported into the platform. Rack/location capabilities do not imply automatic discovery of every physical dependency.",
+      "sources": [
+        "ServiceOps/README.md",
+        "ServiceOps.wiki/Operations-Manual.md",
+        "docs/screenshots/cmdb.png"
+      ]
+    },
+    {
+      "slide": 9,
+      "notes": "Task boards complement record workflows. Analytics, SLA tracking, knowledge and service status provide separate views for service performance. Do not describe a screenshot count as an adoption metric.",
+      "sources": [
+        "ServiceOps/README.md",
+        "docs/readme/task_board.png"
+      ]
+    },
+    {
+      "slide": 10,
+      "notes": "AI is optional. Provider selection, data-sharing policy and permissions are configured by administrators. Outputs need human review; this is not a claim of autonomous safe change execution or flawless field population.",
+      "sources": [
+        "ServiceOps/README.md",
+        "ServiceOps.wiki/Home.md"
+      ]
+    },
+    {
+      "slide": 11,
+      "notes": "Describe controls without claiming formal compliance certification. Consult the security and deployment guides for configuration responsibilities, MFA, passkeys and identity requirements.",
+      "sources": [
+        "ServiceOps.wiki/Security-and-Compliance.md",
+        "ServiceOps.wiki/Deployment-and-Recovery.md"
+      ]
+    },
+    {
+      "slide": 12,
+      "notes": "Conceptual architecture, not an exact deployment inventory. Web and background workers share PostgreSQL and managed uploads. Identity, notifications, NetBox and AI are configured external integrations. Actual topology depends on deployment choices.",
+      "sources": [
+        "ServiceOps.wiki/Home.md",
+        "ServiceOps.wiki/Deployment-and-Recovery.md",
+        "ServiceOps/README.md"
+      ]
+    },
+    {
+      "slide": 13,
+      "notes": "Use the repository and wiki to explore installation and workflows. This slide summarizes the web platform before the final iOS companion slide.",
+      "sources": [
+        "ServiceOps/README.md",
+        "ServiceOps.wiki/Home.md"
+      ]
+    },
+    {
+      "slide": 14,
+      "notes": "Close with the native SwiftUI iPhone companion. The mounted iOS README documents local/LDAP sign-in with MFA, rotating access/refresh tokens, passkeys, biometric app lock, Home, work, approvals, CMDB, knowledge, diagnostics and notification inbox. Capabilities depend on permissions and server configuration. Existing simulator screenshots use fixture records. iOS repository: https://github.com/awijesundara/ServiceOps_iOS .",
+      "sources": [
+        "ServiceOps_iOS/README.md",
+        "ServiceOps_iOS/docs/screenshots/iphone-home.png",
+        "ServiceOps_iOS/docs/screenshots/iphone-work.png"
+      ]
+    }
+  ]
+}

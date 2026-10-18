@@ -1,0 +1,232 @@
+{
+  "target": "Disposable SQLite QA using the same source and scenario definitions; normal password sign-in with CSRF enabled. Live browser sign-in not tested.",
+  "pages": [
+    {
+      "name": "timeline",
+      "width": 1440,
+      "http": 200,
+      "heading": [
+        "[Demo] Cloud migration programme"
+      ],
+      "seconds": 0.88,
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "a11y": []
+    },
+    {
+      "name": "portfolio",
+      "width": 1440,
+      "http": 200,
+      "heading": [
+        "Cross-project timeline"
+      ],
+      "seconds": 0.77,
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "a11y": []
+    },
+    {
+      "name": "calendar",
+      "width": 1440,
+      "http": 200,
+      "heading": [
+        "[Demo] Cloud migration programme"
+      ],
+      "seconds": 0.75,
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "a11y": []
+    },
+    {
+      "name": "team",
+      "width": 1440,
+      "http": 200,
+      "heading": [
+        "[Demo] Cloud migration programme"
+      ],
+      "seconds": 0.69,
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "a11y": []
+    },
+    {
+      "name": "goals",
+      "width": 1440,
+      "http": 200,
+      "heading": [
+        "[Demo] Cloud migration programme"
+      ],
+      "seconds": 0.75,
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "a11y": []
+    },
+    {
+      "name": "backlog-groups",
+      "width": 1440,
+      "http": 200,
+      "heading": [
+        "[Demo] Cloud migration programme"
+      ],
+      "seconds": 0.76,
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "a11y": []
+    },
+    {
+      "name": "backlog",
+      "width": 1440,
+      "http": 200,
+      "heading": [
+        "[Demo] Cloud migration programme"
+      ],
+      "seconds": 0.76,
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "a11y": []
+    },
+    {
+      "name": "board",
+      "width": 1440,
+      "http": 200,
+      "heading": [
+        "[Demo] Cloud migration programme"
+      ],
+      "seconds": 0.76,
+      "overflow": {
+        "viewport": 1440,
+        "width": 1440
+      },
+      "a11y": []
+    },
+    {
+      "name": "timeline",
+      "width": 390,
+      "http": 200,
+      "heading": [
+        "[Demo] Cloud migration programme"
+      ],
+      "seconds": 0.71,
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "a11y": []
+    },
+    {
+      "name": "portfolio",
+      "width": 390,
+      "http": 200,
+      "heading": [
+        "Cross-project timeline"
+      ],
+      "seconds": 0.79,
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "a11y": []
+    },
+    {
+      "name": "calendar",
+      "width": 390,
+      "http": 200,
+      "heading": [
+        "[Demo] Cloud migration programme"
+      ],
+      "seconds": 0.69,
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "a11y": []
+    },
+    {
+      "name": "team",
+      "width": 390,
+      "http": 200,
+      "heading": [
+        "[Demo] Cloud migration programme"
+      ],
+      "seconds": 0.69,
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "a11y": []
+    },
+    {
+      "name": "goals",
+      "width": 390,
+      "http": 200,
+      "heading": [
+        "[Demo] Cloud migration programme"
+      ],
+      "seconds": 0.7,
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "a11y": []
+    },
+    {
+      "name": "backlog-groups",
+      "width": 390,
+      "http": 200,
+      "heading": [
+        "[Demo] Cloud migration programme"
+      ],
+      "seconds": 0.7,
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "a11y": []
+    },
+    {
+      "name": "backlog",
+      "width": 390,
+      "http": 200,
+      "heading": [
+        "[Demo] Cloud migration programme"
+      ],
+      "seconds": 0.72,
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "a11y": []
+    },
+    {
+      "name": "board",
+      "width": 390,
+      "http": 200,
+      "heading": [
+        "[Demo] Cloud migration programme"
+      ],
+      "seconds": 0.7,
+      "overflow": {
+        "viewport": 390,
+        "width": 390
+      },
+      "a11y": []
+    }
+  ],
+  "errors": [],
+  "failed_responses": [],
+  "interactions": []
+}

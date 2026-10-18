@@ -1,5 +1,10 @@
 # ServiceOps privacy and security controls
 
+## Authentication and authorization hardening — 2026-10-17
+
+The local [architecture review candidate](Architecture-Review-2026-10-17) fixes concurrent reuse of MFA backup codes, mobile refresh tokens and password-recovery links; superadmins are included in mandatory administrative MFA. Request authorization follows the selected acting role and tenant, and project-role caching is invalidated after rollback and membership changes. Secret redaction covers quoted structured fields, prefixed environment names, authorization headers and connection-URL credentials. These tested controls do not establish a new compliance certification or fresh acceptance of external identity-provider integrations.
+
+
 Use the [documentation index](Home) to navigate the six maintained documents. Update this document directly; there is no generated master copy.
 
 These policies, templates, assessments and control mappings retain their original scope, dates and evidence limitations. Drafts and historical gaps do not establish legal compliance or ISO certification; confirm current implementation and controller details before relying on them.

@@ -54,3 +54,6 @@ AGENTS.md
 .codex/
 
 # Documentation tooling is maintained alongside the wiki pages.
+
+# Office editor lock files
+~$*

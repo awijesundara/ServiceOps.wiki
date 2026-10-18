@@ -1,5 +1,69 @@
 # ServiceOps implementation plan
 
+## Review, QA and governed publication — 2026-10-18
+
+Upstream v1.113.51 reconciled with the local UI changes. Fixed migration-unsafe rollback paths, hostile numeric validation and off-screen selected tabs; expanded hosted regression coverage. Local QA and governed release verification in progress. [Review and evidence](Release-QA-2026-10-18).
+
+## Focused project menu and balanced controls — 2026-10-18
+
+Removed the unrelated Dashboards link from project navigation; unified actual control heights/padding by density and aligned toolbars/timeline actions. Corrected desktop filter-toggle and hidden-action visibility. Accepted on MicroK8s **Helm 227**, unchanged version **1.113.50** and schema **20261018_0133**. **2143 regression tests and 29 focused/browser checks passed**, with 209/2 optional skips respectively. Backup/restore, 93 runtime hashes, all five deployments, readiness, retained Helm test, public Access, logs and unchanged production data/PVCs verified. Changes remain local; no GitHub publication requested. [Control standards](Interface-Control-Standards).
+
+## Workspace top-menu selection — 2026-10-18
+
+Implemented route-aware active-section backgrounds/underlines and responsive scrollable navigation. 20 focused checks passed (2 optional skips). Accepted on MicroK8s **Helm 226**, unchanged version/schema. Backup/restore, 93 runtime hashes, all five deployments, readiness, retained Helm test, public Access, logs and unchanged data/PVCs verified. Changes remain local; no GitHub publication requested. [Navigation standards](Interface-Control-Standards).
+
+## Consistent controls and clear project tabs — 2026-10-18
+
+Implemented shared action/form controls and a clearly highlighted current project tab. Accepted on MicroK8s **Helm 225**, unchanged version **1.113.50** and schema **20261018_0133**. **2143 regression tests and 22 focused/browser checks passed** (202 and 2 optional checks skipped respectively). Backup/restore, 92 runtime source hashes, web/workers/controller, readiness, retained Helm test, public Access and unchanged data/PVCs verified. No GitHub publication requested. [Control standards](Interface-Control-Standards).
+
+## Screenshot-aligned Premium workspace — accepted, 2026-10-18
+
+Accepted on MicroK8s **Helm 224**, schema **20261018_0133**, unchanged version **1.113.50**. The dark ServiceOps sidebar is retained. Summary, dense editable timelines, combined custom/work hierarchy, saved plans/views/scenarios, team capacity/program allocation, audited visual automation, Forms/Pages/Reports/Shortcuts and installation controls are implemented. Program dates are dependency-safe within their iteration and require review/apply.
+
+**2143 tests passed, 199 optional checks skipped; 29 browser checks, 22 PostgreSQL checks and 60 final focused checks passed.** Backup/restore, 91 deployed runtime hashes, web/workers/controller, readiness, retained Helm test, public Access and unchanged production data/PVCs verified. The owner explicitly approved cluster-wide RBAC; both API servers now enforce Node/RBAC and all 32 configured workloads were verified. Real synthetic sandbox creation, network/RBAC isolation, PostgreSQL program allocation/review/apply, deletion and clean storage reuse passed; temporary environments and maintenance resources were removed.
+
+[Usage](Project-Planning) · [Screenshots, design and acceptance](Premium-Workspace-2026-10-18) · [RBAC verification](MicroK8s-RBAC-Approval-2026-10-18). Broader Jira/JSM gaps remain explicit in the [capability assessment](Jira-Premium-Assessment); this is not a blanket parity claim. Changes remain local; no GitHub publication was requested.
+
+
+## Planning and consistent project navigation — 2026-10-18
+
+Accepted on MicroK8s **Helm 220**, additive schema **20261017_0131**, unchanged application version **1.113.50**. The screenshot scope is implemented: rich/grouped backlog controls, inline editing and personal preferences, hierarchy/dependency timelines, persistent scheduling drafts with selective review/apply, calendar, linked goals and team workload. Navigation uses the shared ServiceOps sidebar. **2122 functional tests passed, 190 skipped; 22 browser, 20 PostgreSQL and 16 realistic page checks passed**. Backup/restore, 58 deployed source hashes, web/workers, readiness, Helm test, storage/data, public Access and recent logs verified. [Usage](Project-Planning) · [Evidence](Project-Planning-2026-10-18). This advances B-451/B-453/B-459; broader Jira/JSM Premium capabilities remain tracked separately.
+
+
+## Jira-inspired project workspace — 2026-10-17
+
+Accepted on MicroK8s **Helm 219**: contextual project navigation, compact board controls/cards, sprint navigation beside the backlog and focused work-item layout. Admin/member/viewer permissions and existing workflows preserved. 112 focused tests, 18 browser cases and 30 realistic page/layout checks passed; two optional tests skipped. Backup/restore, 45 source hashes, workers, readiness, storage, Access and logs verified. [Design and evidence](Project-Workspace-Design). Version/schema unchanged; the complete Premium phases remain open.
+
+## Project UI review fixes — 2026-10-17
+
+Accepted on MicroK8s **Helm 218**: visible accessible board flags, accurate sprint-query help and separate responsive sprint actions. Schema and application version unchanged. 87 functional tests and 12 browser cases passed; two optional functional cases skipped. Backup/restore, source hashes, workers, readiness, Helm health test, storage, public Access and logs verified. [Evidence](Project-UI-Fixes-2026-10-17). These close the three sample-review findings; the remaining Premium programme is still open.
+
+## Sprint/backlog lifecycle and core reports — 2026-10-17 (B-450/B-451/B-452)
+
+Accepted on MicroK8s **Helm 217**, additive schema **20261017_0130**: parallel sprints, backlog assignment/ranking, start/closure/carry-over, frozen scope/velocity, daily charts and history, scoped REST and sprint JQL. The private-project stale-command race and dark select arrow rendering are fixed. [Delivery evidence](Project-Sprints-2026-10-17) · [Guide](Project-Sprints). Full default suite 2,095 passed; PostgreSQL 16; browser 14 with final sprint journeys rerun. The complete phases and B-453–B-459/B-470/B-471 remain open; no claim of full Jira/JSM parity or GitHub publication.
+
+## Search history and reporting — 2026-10-17 (B-450)
+
+Accepted on local MicroK8s Helm **214**, schema unchanged at `20261017_0129`: same-event CHANGED predicates, complete UTC reporting boundaries and increments, personal watch/vote/view collections and release-version functions. Existing offset date comparisons are corrected. [Evidence](Project-Search-Functions-2026-10-17). B-450 and B-451–B-459/B-470/B-471 remain open; this does not complete Jira/JSM Premium parity. No GitHub publication.
+
+## Project search foundation — 2026-10-17 (B-450)
+
+Core query parsing, the cross-project navigator, owned/shared saved filters, personal favourites, CSV export and matching REST interfaces are accepted on local MicroK8s Helm 213 (schema `20261017_0129`); no GitHub release was made. [Delivery evidence](Project-Search-Delivery-2026-10-17). Migration `20261017_0129` is additive. This is the first B-450 slice; the continuation above adds CHANGED and reporting functions. WAS predicates, autocomplete, role-specific sharing and subscriptions remain open. [User/API contract](Project-Search).
+
+
+## Previous acceptance: nested work and Premium comparison — 2026-10-17
+
+B-468/B-469 implement recursive project subtasks and a cross-project planning baseline. Accepted on MicroK8s Helm 212 using a restore-tested backup, unchanged schema and an immutable local-registry digest. This is a local candidate, not a GitHub release; full Jira Premium parity remains open. See [capability assessment and delivery order](Jira-Premium-Assessment) and [delivery evidence](Nested-Project-Work-2026-10-17). The existing B-450–B-459 foundations remain necessary; operational Premium controls are B-470 and JSM Premium assessment and implementation are B-471. The owner explicitly confirmed both products on 2026-10-17, superseding the previous project-only scope.
+
+
+## Previous acceptance: architecture and adversarial correctness — 2026-10-17 (B-467)
+
+Verified local candidate **`cand-architecture-20261017`**, based on **v1.113.50** (`8dacbcd`), MicroK8s Helm **210**, image `localhost:32000/serviceops-server@sha256:20a0f15fe390e9fb5640c92020d83829df53641125d35cff98c92699e179c8ec`. Schema remains `20261016_0128`; all 487 tickets, 1,068 users and database/uploads PVC identities are preserved. This review is implemented and deployed for local acceptance, with no commit, push, version edit or hosted pipeline execution.
+
+Validation: **1,994 passed, 161 skipped** in the full functional suite; **89 focused checks** (86 new regression cases, including eight real PostgreSQL cases, plus three query-budget checks); **9 Chromium/browser/accessibility** and **9 PostgreSQL real-time** checks; **155 final AI routing/privacy** checks after the diagnostic follow-up. Seeded malformed-input sweep: zero failing routes. Dependency audit: zero known vulnerabilities. Source/configuration/version/localization/Helm gates pass. Hosted execution of the new mandatory PostgreSQL CI step remains unverified until an authorized push.
+
+Thirteen finding groups are fixed: single-use authentication, transaction/savepoint safety, approval concurrency, role/tenant consistency, permission-cache invalidation, numbering/time counters, hierarchy/resolution integrity, typed input and diagnostics. The proposed next architectural slices are a shared command-invariant matrix, gradual command-service extraction and wider PostgreSQL fault/interleaving tests. These are structural follow-ups, not deferred fixes for the reproduced defects. [Detailed findings and evidence](Architecture-Review-2026-10-17).
+
 ## Dashboard filter editor — 2026-10-16 (B-466)
 
 **v1.113.50 released and deployed** (2026-10-17), signed source `1287a72`, governed release `8dacbcd`, GHCR image `ghcr.io/awijesundara/serviceops-server@sha256:eaf2eaacdbc4219f9dd11c3359e658f68342bfa977a7608f3159ad5823349760`, Helm **208**, unchanged schema `20261016_0128`. Browser regressions, hosted application/browser/security gates, all five RPM build/install/checksum/provenance checks, and live health/readiness/Helm/source/storage/public-access/log checks passed. All 487 tickets and 1,068 users remain present. Backup `serviceops-filter-release-backup-20261017` was restore-tested. [Delivery evidence](Filter-Editor-2026-10-17).

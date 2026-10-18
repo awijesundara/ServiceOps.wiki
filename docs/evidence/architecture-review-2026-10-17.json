@@ -1,0 +1,124 @@
+{
+  "date": "2026-10-17 (Asia/Tokyo)",
+  "publication": "local only; no commit, push or new version",
+  "acceptance": {
+    "version": "v1.113.50",
+    "base_commit": "8dacbcde1a2750e2543bc991429058865f35e215",
+    "candidate": "cand-architecture-20261017",
+    "digest": "sha256:20a0f15fe390e9fb5640c92020d83829df53641125d35cff98c92699e179c8ec",
+    "helm_revision": 210,
+    "workloads": [
+      {
+        "name": "serviceops",
+        "ready": 1
+      },
+      {
+        "name": "serviceops-worker",
+        "ready": 1
+      },
+      {
+        "name": "serviceops-events",
+        "ready": 1
+      },
+      {
+        "name": "serviceops-ai-worker",
+        "ready": 1
+      }
+    ],
+    "ready": true,
+    "source_hashes_match": true,
+    "storage_preserved": true,
+    "database": {
+      "schema": "20261016_0128",
+      "tickets": 487,
+      "users": 1068,
+      "public_tables": 160
+    },
+    "public_api_http": 200,
+    "website_access_http": 302,
+    "recent_logs": [
+      {
+        "deployment": "serviceops",
+        "container": "serviceops",
+        "errors": 0
+      },
+      {
+        "deployment": "serviceops",
+        "container": "static-edge",
+        "errors": 0
+      },
+      {
+        "deployment": "serviceops-worker",
+        "container": null,
+        "errors": 0
+      },
+      {
+        "deployment": "serviceops-events",
+        "container": null,
+        "errors": 0
+      },
+      {
+        "deployment": "serviceops-ai-worker",
+        "container": null,
+        "errors": 0
+      }
+    ],
+    "backup_job": "serviceops-arch-final-backup-20261017",
+    "backup": "/backups/serviceops-20261017T023205Z.dump",
+    "restore_job": "serviceops-arch-final-restore-20261017"
+  },
+  "reviewed_files": {
+    ".github/workflows/supply-chain.yml": "dd2de76c4d41fc3723f85ae10599e9a763057c917eac85e699f374ce4d9d77f7",
+    "app.py": "2043216962c417342de6fb9d5c6d71ea0a2140743c45e0781658c7cd64f4f5d9",
+    "serviceops_core/ai/routes.py": "e0f14742677be52bea7ca79a1acfd7f1b50dea22834d2bc6cea922b6169fa026",
+    "serviceops_core/approval_decisions.py": "574ffcd60c0a76b514da3ad209bfee746a0aa7cf50618ccf1473910bcf4aae91",
+    "serviceops_core/external_identity.py": "aff110880bbdd5550ca415a2834826001d2bf4d41cc615431534b37969fb687e",
+    "serviceops_core/ldap_sync.py": "0ce64a2e811f7ca4b02a4e4eb8785f39492ba9c5cec2144289d9a95fcb7c2813",
+    "serviceops_core/locales/source.json": "c33561f1f7ffbce32e1f9a1074d138b5b066485d7ac903a61324563ac8aeafd4",
+    "serviceops_core/mfa.py": "1ce518ce27c40c8f08786885c01209ef512af1aec9a9263b51a3271523855e03",
+    "serviceops_core/projects/operations.py": "d02f3200932035961a56f53347314efd25f102a37c57f5319e1094a9363f7e84",
+    "serviceops_core/projects/service.py": "fbefcdf624765c3211279375cafa241c230aba1f328a5248cd54b5e37c277ce2",
+    "serviceops_core/projects/tracking.py": "3d6af6c2e30fbca62688967d7fa6e4fd10895a265039af91a21a23482aa998e4",
+    "serviceops_core/realtime.py": "5153e3e50173d801dc48e69c495146547eeaea86153a00d10369f86f59e86913",
+    "serviceops_core/security.py": "ca973fbe97ef4fe3456baf4571f0ad4272af60d5219c1a6a120c1c84fa4d1ef3",
+    "serviceops_core/web/api.py": "c0351afdb411e5fa844e300b38f17692f15673703f4d6faadb31ebf3f5506757",
+    "serviceops_core/web/auth.py": "b5ded0a90c1d708bbce1031f554e6edc8f0ef3d1323b4814f9730b4653eed92c",
+    "serviceops_core/web/common.py": "e00986ed5acee1c8afe475917b5feb72560b1403547e548ccca1b39cb8456bb1",
+    "serviceops_core/web/projects.py": "959cde640546e81bdda17c7863e6dcbd3803cb97de80c7340fcc3eef685d03b8",
+    "serviceops_core/web/projects_api.py": "5177ad9ab0917dd1e055b983d5883e3a1bdf28aa934c87d869f0f324c44038d0"
+  },
+  "validation": {
+    "baseline": {
+      "passed": 1916,
+      "skipped": 153
+    },
+    "full_suite": {
+      "passed": 1994,
+      "skipped": 161
+    },
+    "new_regression_cases": 86,
+    "focused_with_query_budgets": 89,
+    "postgresql_adversarial_cases": 8,
+    "browser_accessibility": 9,
+    "postgresql_realtime": 9,
+    "final_ai_routing_privacy": 155,
+    "fuzz_failing_routes": 0,
+    "dependency_known_vulnerabilities": 0,
+    "bandit": {
+      "high": 0,
+      "medium": 16,
+      "low": 8
+    },
+    "new_ci_step": "YAML/shell and local tests verified; hosted execution not authorized"
+  },
+  "production_integrity_checks": {
+    "cross_project_parents": 0,
+    "counter_behind_items": 0,
+    "completed_votes_on_requested_gates": 0
+  },
+  "limits": [
+    "External SSO/LDAP/email/push and real external AI provider not revalidated",
+    "No physical iOS or authenticated production-browser session",
+    "No fresh capacity, independent penetration-test or certification result"
+  ]
+}

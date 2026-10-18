@@ -1,0 +1,67 @@
+{
+  "version": "v1.113.50",
+  "base_commit": "8dacbcde1a2750e2543bc991429058865f35e215",
+  "candidate": "cand-sprint-20261017",
+  "digest": "sha256:d286124a7335cc0a7595b4fb203e829b8666a1327cab24a63ae5d5db07c7b7f1",
+  "helm_revision": 215,
+  "workloads": [
+    {
+      "name": "serviceops",
+      "ready": 1
+    },
+    {
+      "name": "serviceops-worker",
+      "ready": 1
+    },
+    {
+      "name": "serviceops-events",
+      "ready": 1
+    },
+    {
+      "name": "serviceops-ai-worker",
+      "ready": 1
+    }
+  ],
+  "ready": true,
+  "source_hashes_match": true,
+  "storage_preserved": true,
+  "database": {
+    "schema": "20261017_0130",
+    "tickets": 487,
+    "users": 1068,
+    "public_tables": 165
+  },
+  "public_api_http": 200,
+  "website_access_http": 302,
+  "recent_logs": [
+    {
+      "deployment": "serviceops",
+      "container": "serviceops",
+      "errors": 0
+    },
+    {
+      "deployment": "serviceops",
+      "container": "static-edge",
+      "errors": 0
+    },
+    {
+      "deployment": "serviceops-worker",
+      "container": null,
+      "errors": 0
+    },
+    {
+      "deployment": "serviceops-events",
+      "container": null,
+      "errors": 0
+    },
+    {
+      "deployment": "serviceops-ai-worker",
+      "container": null,
+      "errors": 0
+    }
+  ],
+  "backup_job": "serviceops-sprint-backup-20261017",
+  "backup": "/backups/serviceops-20261017T092814Z.dump",
+  "restore_job": "serviceops-sprint-restore-20261017",
+  "projects_enabled": true
+}

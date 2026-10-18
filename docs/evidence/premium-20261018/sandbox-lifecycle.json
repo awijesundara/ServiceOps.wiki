@@ -1,0 +1,39 @@
+{
+  "first": 4,
+  "second": 5,
+  "slot": 1,
+  "synthetic": {
+    "counts": {
+      "tables": 181,
+      "tickets": 0,
+      "projects": 2,
+      "work_items": 14,
+      "users": 1
+    },
+    "health": {
+      "/health": "ok",
+      "/ready": "ready"
+    },
+    "isolation": {
+      "production_database_blocked": true,
+      "internet_blocked": true,
+      "dns_available": true
+    },
+    "planning_roundtrip": {
+      "allocated_review_apply": true,
+      "changed_work_items": 14,
+      "dependency_conflicts": 0
+    }
+  },
+  "rbac": {
+    "get secrets": false,
+    "create deployments.apps": false,
+    "patch persistentvolume/serviceops-postgresql": false,
+    "patch persistentvolume/serviceops-sandbox-db-slot1": true
+  },
+  "reuse": {
+    "database_reset": true,
+    "uploads_reset": true
+  },
+  "temporary_environments_deleted": true
+}

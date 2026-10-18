@@ -1,5 +1,7 @@
 # ServiceOps
 
+[Project planning: backlog, timeline, plans, structure, program board, automation and forms](Project-Planning) · [Latest screenshots and verified delivery](Premium-Workspace-2026-10-18).
+
 **Self-hosted IT service management, from request to resolution.**
 
 ServiceOps brings service-desk work, change approvals, configuration records and operational reporting into one application. Run it on your infrastructure with Python, PostgreSQL and Docker or Kubernetes.
@@ -63,3 +65,5 @@ The web application and workers share PostgreSQL and managed uploads. Identity p
 | Documentation maintenance | [Wiki maintenance](Wiki-Maintenance), [artwork attribution](Artwork-Attribution) |
 
 Screenshots are interface examples; detailed guides retain the requirements and dated verification evidence.
+
+[Latest application review and release QA](Release-QA-2026-10-18).

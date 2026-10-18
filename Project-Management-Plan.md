@@ -1,11 +1,26 @@
 # Project management plan
 
-Revised 2026-10-14. Goal: every project management capability of **Jira Software**, built into ServiceOps as a module of its own and connected to incidents, problems and changes. The owner narrowed the scope on 2026-10-14 to Jira only (no ClickUp target), and to its project management section:
+[Project planning: backlog, timeline, drafts, calendar, goals and team](Project-Planning).
 
-- **Out of scope:** Jira Service Management (ServiceOps is the ITSM platform), Confluence, Jira Product Discovery, Compass and the Atlassian Marketplace.
-- **Kept from phase 1:** features beyond Jira, such as multiple assignees and the project overview, stay as they are.
+Revised 2026-10-18. The owner explicitly confirmed **both Jira project planning and Jira Service Management** for the Premium capability programme. This supersedes the 2026-10-14 project-only scope.
+
+- **Project planning:** extend the Projects module and its existing B-450–B-459 foundations.
+- **Service management:** assess and implement confirmed JSM Premium gaps through the existing ServiceOps ITSM workflows (B-471).
+- **Shared capabilities:** reuse identity, permissions, audit, integrations, AI controls and operational infrastructure.
+- **Separate products:** Confluence, Jira Product Discovery, Compass and the Atlassian Marketplace are not automatically included by this scope confirmation.
+- **Retained enhancements:** multiple assignees, recursive subtasks and the project overview remain supported.
 
 Backlog entries: B-443 (phase 1, done) and B-449 to B-459 (phases 2 to 12). Status is tracked in the [backlog](Backlog) and the [implementation plan](Implementation-Plan).
+
+## Current accepted milestone — 2026-10-18
+
+Helm **224** delivers the screenshot-aligned workspace while retaining the dark ServiceOps sidebar: Summary, dense hierarchy/dependency timelines, custom portfolio structure, saved plans/views/scenarios, unit-safe team/program capacity, visual automation, Forms/Pages/Reports/Shortcuts and installation controls. Live sandboxes use separately seeded PostgreSQL/uploads and verified Node/RBAC on both control planes. See [screenshots, design, tests and limits](Premium-Workspace-2026-10-18).
+
+The [capability assessment](Jira-Premium-Assessment) distinguishes this accepted milestone from remaining workflow/security schemes, richer reporting, integration and broader Jira/JSM parity work. Earlier phase descriptions below are the programme design; current delivery status is the backlog's latest accepted milestone.
+
+## 2026-10-17 expansion
+
+The owner requested recursive subtasks from a colleague’s example and Jira Premium capabilities. See the [dated capability inventory](Jira-Premium-Assessment). B-468 adds nested subtasks below subtasks; B-469 starts a cross-project planning baseline. These do not complete B-459: custom hierarchy above epic, team/iteration capacity, saved scenarios and visual automation are now accepted on Helm 224; broader availability simulation and the remaining capability inventory stay open. Persistent date drafts, selective review/apply and bounded automatic scheduling are now implemented in the [planning workspace](Project-Planning). JSM Premium assessment and implementation are explicitly in scope under B-471, extending the existing ITSM module.
 
 ## Principles
 
@@ -26,16 +41,16 @@ Backlog entries: B-443 (phase 1, done) and B-449 to B-459 (phases 2 to 12). Stat
 |---|---|---|---|
 | 1 | B-443 | Projects, work items, comments, history, attachments, links, overview, board, list, search, notifications, REST API | Done (branch) |
 | 2 | B-449 | Work item completeness: resolution, components, versions, votes, flag, environment, time tracking and work logs, clone, move, convert, comment editing and visibility, more link types, rich text, Your work, starred and recent, keyboard shortcuts, bulk change | Done (branch) |
-| 3 | B-450 | JQL, the issue navigator, saved and shared filters, favourite filters, filter subscriptions, CSV export | Next |
-| 4 | B-451 | Scrum and Kanban boards (several per project, filter-based), backlog, sprints (including parallel sprints), estimation | Planned |
+| 3 | B-450 | JQL, the issue navigator, saved and shared filters, favourite filters, filter subscriptions, CSV export | In progress: [core dialect, navigator, saved filters, favourites, CSV and API](Project-Search); further functions/history/autocomplete/subscriptions remain open |
+| 4 | B-451 | Scrum and Kanban boards (several per project, filter-based), backlog, sprints (including parallel sprints), estimation | In progress: sprint lifecycle, grouped backlog, controls and preferences implemented; multiple filter-based boards remain open |
 | 5 | B-452 | Reports: burndown, burnup, sprint, velocity, cumulative flow, control chart, epic, version, release burndown, created vs resolved and the issue reports | Planned |
-| 6 | B-453 | Timeline: epics and child items, dependencies, drag to schedule, releases and sprints | Planned |
+| 6 | B-453 | Timeline: epics and child items, dependencies, drag to schedule, releases and sprints | In progress: hierarchy/dependencies/date drafts and calendar implemented; drag-to-schedule and sprint/release overlays remain open |
 | 7 | B-454 | Workflow engine (transitions, conditions, validators, post functions), custom issue types, custom fields, screens, field configurations and the schemes that bind them | Planned |
 | 8 | B-455 | Permission schemes, custom project roles, issue security levels, notification schemes | Planned |
 | 9 | B-456 | Dashboards and gadgets | Planned |
 | 10 | B-457 | Automation rules | Planned |
 | 11 | B-458 | Development integration and smart commits, Jira import, CSV import, webhooks, REST API parity, project templates, trash, AI | Planned |
-| 12 | B-459 | Plans (Jira's Advanced Roadmaps): cross-project plans, hierarchy above epic, capacity, scenarios | Planned |
+| 12 | B-459 | Plans (Jira's Advanced Roadmaps): cross-project plans, hierarchy above epic, capacity, scenarios | In progress: scoped timelines, persistent drafts, review/apply and bounded scheduling implemented; configurable hierarchy and broader availability/capacity remain open |
 
 The order follows dependencies:
 - boards are built on filters and JQL;
@@ -279,3 +294,13 @@ Later phases add sprints, boards, filters, subscriptions, workflows, transitions
 - Every page stays under about 150 ms at 500 users and 10,000 work items per project on PostgreSQL.
 - The OpenAPI document is complete; a reversible migration is verified on PostgreSQL.
 - Documentation is updated.
+
+
+### Search continuation — 2026-10-17
+
+B-450 now implements CHANGED event queries with same-event FROM/TO/BY/time qualifiers, complete UTC period-boundary functions and increments, personal watched/voted/viewed collections, released/unreleased version collections and configured-order latest/earliest version selection. UTC input normalization also fixes calendar-date comparisons across offset boundaries. [Supported contract](Project-Search). This does not complete the phase: WAS/state reconstruction, membership/linked-item/sprint functions, autocomplete, layouts, subscriptions and bulk operations remain open. Accepted on MicroK8s Helm 214; [validation and deployment evidence](Project-Search-Functions-2026-10-17).
+
+
+### Sprint/backlog and reporting continuation — 2026-10-17
+
+B-451's sprint lifecycle, paged backlog/history, parallel sprints, safe assignment/ranking and carry-over are accepted on Helm 217. B-452 now includes snapshot-backed sprint burndown/burnup, scope/work breakdown and velocity; other report families remain open. B-450 now supports sprint fields/functions and nested inheritance. [Contract](Project-Sprints) · [Evidence](Project-Sprints-2026-10-17). Multiple/cross-project boards, column mapping, card/swimlane/estimation/calendar configuration, epic/version panels and the other programme phases remain unimplemented; no item is closed merely because this milestone shipped.

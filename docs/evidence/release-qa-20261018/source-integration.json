@@ -1,0 +1,28 @@
+{
+  "upstream": "e441323ba1cb5c7381b5a9cafc664005a1453b25",
+  "files": {
+    ".github/workflows/deploy-kubernetes.yml": "9d121176842aff64c80806286f7aa85687a7028dfa0e23eb71f108d3c6c62588",
+    ".github/workflows/supply-chain.yml": "354f585208ec20805c80120f684bb28a47810186716277eb00d3d1a2c66e7bc1",
+    "serviceops_core/projects/advanced_plans.py": "713fc8dc60aa6e5a57a79a7332bd8504d35161e06cc13e73f281d674ce658a19",
+    "serviceops_core/projects/advanced_routes.py": "481c94fe735d3d73f5fa9621171042e73a442930efcd5950636db3c21b4af1d3",
+    "serviceops_core/projects/content.py": "a53ea56d0a2545eaabd3b746b6f2e8c4956360310280ed8f083415e138622c9f",
+    "serviceops_core/projects/content_routes.py": "aad88e508c716fdf7cb4c9860a79848ec583d7e8249e9069cbe5f8cd0c05dad7",
+    "static/controls.css": "2890301d68d627579f6f8f351c97eac6ea1a28f8327add5a94a929c8a04e03ad",
+    "static/dark.css": "faf3789965f409bdadfc6113a52662d52055b1a2e17513bc1e40adc0d159ee51",
+    "static/projects.css": "4c2560a28159a6977b6b1426f13a44569a0d8e3184eba930a48d165c80af1b6c",
+    "static/projects.js": "8e0e437cab8f0b868ac6fc0b5eb85e99fc8bf2fbc49e0bcf6c6922d8724e3fd5",
+    "templates/base.html": "87490de0fa8a15cd6b8414fa584ffdf225a2d1e340e413303bfb77689a2bb18c",
+    "templates/projects/_global_nav.html": "ed5f23e7a6f41ecd82a6b35737a72d6ab384d9d6b0dba6563be731c228107b1c",
+    "templates/projects/timeline.html": "8586befeb9fa649ab8bec8f3970dc074d1c6658dcff782cf43e3cb445f364fda",
+    "tests/test_control_standards_browser.py": "44951997b6309f0010144282a87eee8c340b053070e6c688f00a7c82d9583427",
+    "tests/test_kubernetes_delivery.py": "c6f2043603e1fa626466feb5223d7cf9f52d09eb569502b0ac622c45034cc31e",
+    "tests/test_project_control_geometry_browser.py": "c2d5eaaadc08e0fa3e94d92d4bcdafaf1c21549a875428cd80d32e286d61b12c",
+    "tests/test_project_topnav_browser.py": "eae9a501a1863643ba7a1dbfc7a565c99a6726081e8728c565f4822cdd88dbc1",
+    "tests/test_release_deployment_safety.py": "8550a2ef635db1add1860525fa4e834437a16957000818547146f8940c0bafeb",
+    "tests/test_release_review_validation.py": "aebf97cd82864699b86b18183fb3de3f8b9eb69ef8d345f30a84340bfcac7b2f",
+    "tools/build_dark_theme.py": "e76d38851930b6e82fa64d874c63a6bba84d31e4c41a3fa2f71ae4a4365eae35",
+    "tools/install/kubernetes.sh": "ed34bdfbbd8373f17a0f424fa67d42108ce0cfeeb5570c7308641c54c261395d",
+    "tools/safe_update_k8s.sh": "d4e7f11345f20fd8fda23d507349d56e11f96027d5e9fb81c1277c31b79f3dac",
+    "tools/verify_supply_chain.py": "79f9878b2cd1e0a07741cef9ce5fcf1c89a089c785ffc78afb78d9881f81a917"
+  }
+}
