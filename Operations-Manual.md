@@ -612,7 +612,7 @@ unverified capabilities are listed under “Explicit boundaries.”
 
 - Incident creation/editing with caller, contact type, impact, urgency,
   calculated priority, admin-configurable category/subcategory (ITIL v4/
-  ServiceNow-style, each subcategory optionally suggesting a service offering),
+  ITIL-style, each subcategory optionally suggesting a service offering),
   service/CI context, team, assignee, state,
   description, notes, and resolution information.
 - Incident queues, assigned views, dashboard counts, analytics, and export.
@@ -1369,7 +1369,7 @@ The administration information architecture follows this order:
 12. System
 
 Groups contain modules that open real ServiceOps pages or a precise section of
-a settings page. ServiceNow capabilities that ServiceOps does not implement are
+a settings page. Capabilities from other ITSM products that ServiceOps does not implement are
 not presented as non-functional menu items.
 
 <a id="section-administration_information_architecture--capability-ownership"></a>

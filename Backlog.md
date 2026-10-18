@@ -367,7 +367,7 @@ Retained for traceability. Current acceptance is recorded in the implementation 
 | B-248 | P1 | Historical verified | Identity and administration workspace (searchable user list, admin-only role/active/department control, preferences). [Evidence](Backlog-History-2026-10-09). |
 | B-247 | P1 | Historical verified | Governed record/list interaction model extended to Change/Problem/enterprise/REQ. [Evidence](Backlog-History-2026-10-09). |
 | B-246 | P0 | Historical verified | PWA service-worker cache-versioning fix (visual delivery bug). [Evidence](Backlog-History-2026-10-09). |
-| B-245 | P1 | Historical verified | ServiceNow-inspired incident record workspace (dense two-column form, Event history). [Evidence](Backlog-History-2026-10-09). |
+| B-245 | P1 | Historical verified | Incident record workspace (dense two-column form, Event history). [Evidence](Backlog-History-2026-10-09). |
 | B-201 | P0 | Historical verified | Foundation CSRF/session/cookie/deployment release. [Evidence](Backlog-History-2026-10-09). |
 | B-102 | P2 | Historical verified | Explicit isolated test-fixture loader (`tools/load_test_fixture.py`) [Evidence](Backlog-History-2026-10-09). |
 | B-101 | P2 | Historical verified | Consolidate lifecycle operations behind `./serviceops`. [Evidence](Backlog-History-2026-10-09). |

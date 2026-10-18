@@ -10,7 +10,7 @@ Use the [documentation index](Home) to navigate the six maintained documents. Up
 ## Contents
 
 - [Product governance and non-deviation policy](#section-governance)
-- [ITIL / ServiceNow-pattern ticket hierarchy reference](#section-itil_ticket_hierarchy)
+- [ITIL ticket hierarchy reference](#section-itil_ticket_hierarchy)
 - [ITIL categorisation standard](#section-itil_v5_categorisation)
 - [Australia UI guide capability mapping](#section-ui_capability_mapping)
 - [ServiceOps controlled blueprint registry](#section-blueprints-blueprint_registry)
@@ -30,8 +30,8 @@ Use the [documentation index](Home) to navigate the six maintained documents. Up
 ### Product boundary
 
 ServiceOps is an independently implemented service-management platform. It
-must not be described as ServiceNow, ServiceNow-compatible, certified, or as
-containing “all ServiceNow features.” Reference material may inform workflows
+must not be described as compatible with, certified by or equivalent to
+any other vendor's product. Reference material may inform workflows
 and usability; implementation status is proven only by repository evidence and
 tests in the traceability matrix.
 
@@ -69,13 +69,13 @@ owner, expiry date, impact, mitigation, and CCB approval.
 
 | ID | Date | Decision | Consequence |
 |---|---|---|---|
-| ADR-001 | 2026-07-25 | Product name is ServiceOps and is independent of ServiceNow. | No inherited branding, runtime, data, or parity claims. |
+| ADR-001 | 2026-07-25 | Product name is ServiceOps; it is an independent product. | No inherited branding, runtime, data, or parity claims. |
 | ADR-002 | 2026-07-25 | Runtime is production-only. | Demo mode, sample seeding, shared personas, and login hints are prohibited. |
 | ADR-003 | 2026-07-25 | Local admin is bootstrap/break-glass; AD/LDAP and Keycloak are enterprise identity sources. | Local auth can be disabled after enterprise identity verification. |
 | ADR-004 | 2026-07-25 | Team managers and CCB approvers are explicitly appointed named users. | Change submission fails closed when governance configuration is incomplete. |
 | ADR-005 | 2026-07-25 | Kubernetes production uses external HA PostgreSQL and shared attachment storage. | Bundled chart databases are not approved for production. |
 | ADR-006 | 2026-07-25 | Removed referenced identities are tombstoned. | Audit and approval foreign keys remain valid while login is impossible. |
-| ADR-007 | 2026-07-25 | The supplied 2026 ServiceNow UI PDF is a controlled UX reference. | Features remain gaps until implemented and verified. |
+| ADR-007 | 2026-07-25 | The supplied 2026 third-party ITSM UI PDF is a controlled UX reference. | Features remain gaps until implemented and verified. |
 | ADR-008 | 2026-07-25 | AD team membership synchronizes at login; manager and CCB authority remain explicit grants. | Automated membership can reconcile without overwriting governance decisions. |
 | ADR-009 | 2026-07-26 | BP-001 is a controlled multi-release product specification. | Every requirement requires traceability and evidence; blueprint wording alone never implies implementation or parity. |
 | ADR-010 | 2026-07-26 | Each installation initially serves one organisation, while tenant identifiers and tenant-aware authorization conventions are introduced now. | Existing data is assigned to the installation's default tenant through reversible migrations; new tenant-owned models must never omit tenant scope. |
@@ -124,13 +124,13 @@ warning banner, and must be destroyed before any production assessment.
 
 <a id="section-itil_ticket_hierarchy"></a>
 
-## ITIL / ServiceNow-pattern ticket hierarchy reference
+## ITIL ticket hierarchy reference
 
-<a id="section-itil_ticket_hierarchy--itil--servicenow-pattern-ticket-hierarchy-reference"></a>
+<a id="section-itil_ticket_hierarchy--itil-ticket-hierarchy-reference"></a>
 
 Reference material supplied by the product owner, preserved verbatim for future
 implementation decisions. ServiceOps is inspired by these patterns but does not
-claim full ServiceNow compatibility (see [GOVERNANCE.md](Engineering-Reference#section-governance)). Where ServiceOps'
+claim compatibility with any other product (see [GOVERNANCE.md](Engineering-Reference#section-governance)). Where ServiceOps'
 current data model or state machine differs from what is described here, that
 divergence is deliberate and documented in [TRACEABILITY_MATRIX.md](Backlog-History-2026-10-09#section-traceability_matrix); this file
 is the design reference, not a claim of current implementation status.
@@ -151,10 +151,10 @@ for the verified behavior.
 
 ---
 
-<a id="section-itil_ticket_hierarchy--1-the-servicenow-itsm-ticket-hierarchy"></a>
-### 1. The ServiceNow ITSM ticket hierarchy
+<a id="section-itil_ticket_hierarchy--1-the-reference-itsm-ticket-hierarchy"></a>
+### 1. The reference ITSM ticket hierarchy
 
-ServiceNow does not store every record as an independent, unrelated "ticket."
+A typical enterprise ITSM platform does not store every record as an independent, unrelated "ticket."
 Most operational records extend the base Task `[task]` table. This gives
 incidents, problems, changes, catalog tasks, and other task classes common
 fields such as number, state, priority, assignment group, assigned user,
@@ -243,7 +243,7 @@ incidents, Problem → Change, Incident → Change).
 <a id="section-itil_ticket_hierarchy--23-approval-record"></a>
 #### 2.3 Approval record
 
-A decision record, not an execution task (`sysapproval_approver` in ServiceNow;
+A decision record, not an execution task (a separate approver record in typical ITSM platforms;
 `ApprovalChain`/`ApprovalGate`/`ApprovalVote` in ServiceOps). Identifies what
 requires approval, who must approve, the decision state, comments, timestamp,
 and delegation information.
@@ -343,7 +343,7 @@ than every Normal Change stage.
 <a id="section-itil_ticket_hierarchy--64-typical-change-states-legacytraditional-model"></a>
 #### 6.4 Typical Change states (legacy/traditional model)
 New → Assess → Authorize → Scheduled → Implement → Review → Closed (or
-Canceled at any point). Current ServiceNow implementations may use
+Canceled at any point). Typical ITSM implementations may use
 configurable Change Models with different states/transitions.
 
 Detailed process per state — required information, permitted/blocked tasks,
@@ -476,7 +476,7 @@ RITM equally; flagged as a candidate follow-up, not implemented.
 | Permanent fix required for repeated failures | Problem plus Change |
 
 A Request can create an Incident or Change when fulfillment discovers an
-operational issue or requires controlled production modification. ServiceNow
+operational issue or requires controlled production modification. A typical ITSM platform
 maintains the relationship between the Requested Item and the generated
 Incident or Change Request; ServiceOps does this via `RecordLink`.
 
@@ -756,7 +756,7 @@ categories). Service requests are categorised through the service catalog
 
 <a id="section-ui_capability_mapping--australia-ui-guide-capability-mapping"></a>
 
-Source reviewed: *Australia ServiceNow AI Platform user interface*, 1,148 pages, updated July 7, 2026.
+Source reviewed: *a third-party ITSM AI platform user-interface guide*, 1,148 pages, updated July 7, 2026.
 
 This mapping uses the source guide as a behavioral reference. ServiceOps does not copy its text, images, product names, proprietary runtime, or implementation.
 
@@ -783,7 +783,7 @@ This mapping uses the source guide as a behavioral reference. ServiceOps does no
 | Guided help and onboarding | Help Center, contextual task guidance, and an interactive navigation tour |
 | Themes and branding | ServiceOps design tokens (light-only, no user-selectable theme, ADR-012); deployment-owned branding colors/logo via installer and admin settings |
 | Core UI developer tooling | Adapted as server-rendered Flask templates, reusable styles, routes, and automated tests |
-| CMS, UI Builder, widget developer APIs, Angular providers, Jelly, and ServiceNow scripting APIs | Not applicable: these are vendor-specific development runtimes. ServiceOps uses Flask, Jinja, SQLAlchemy, CSS, and JavaScript instead |
+| CMS, UI Builder, widget developer APIs, Angular providers, Jelly, and vendor scripting APIs | Not applicable: these are vendor-specific development runtimes. ServiceOps uses Flask, Jinja, SQLAlchemy, CSS, and JavaScript instead |
 | Advanced Work Assignment, Agent Chat, Virtual Agent, voice guidance, predictive recommendations | Requires external messaging, telephony, workforce-routing, or AI services and is not represented as locally operational |
 | Native mobile apps and offline distribution | Native iOS 1.3.0 workspace implements authenticated tickets, approvals, knowledge, CMDB, passkeys, biometric locking, app-version evidence, and APNs/inbox notifications; App Store/TestFlight distribution and offline record synchronization are not included |
 
@@ -810,7 +810,7 @@ is implemented. Delivery status is controlled through [BLUEPRINT_TRACEABILITY.md
 
 | ID | Title | Received | Source | Integrity |
 |---|---|---|---|---|
-| BP-001 | Blueprint for building your own ServiceNow-class ITSM platform | 2026-07-26 | Codex attachment `c43eee81-3c99-42be-8a2e-6cbdab3ae719/pasted-text.txt` | SHA-256 `4c4d4f0b6e589e277b7663e6e99e2699817dca567cdeda853585ab9cf759df48`; 2,060 lines; 43,034 bytes |
+| BP-001 | Blueprint for building your own enterprise-class ITSM platform | 2026-07-26 | Codex attachment `c43eee81-3c99-42be-8a2e-6cbdab3ae719/pasted-text.txt` | SHA-256 `4c4d4f0b6e589e277b7663e6e99e2699817dca567cdeda853585ab9cf759df48`; 2,060 lines; 43,034 bytes |
 
 <a id="section-blueprints-blueprint_registry--preservation-rule"></a>
 ### Preservation rule
@@ -1069,7 +1069,7 @@ mapping, and the controlled blueprint register. For product usage see
 
 1. [Governance and non-deviation policy](#section-engineering_reference--1-governance-and-non-deviation-policy)
 2. [Requirements traceability matrix](#section-engineering_reference--2-requirements-traceability-matrix)
-3. [ITIL / ServiceNow-pattern ticket hierarchy reference](#section-engineering_reference--3-itil--servicenow-pattern-ticket-hierarchy-reference)
+3. [ITIL ticket hierarchy reference](#section-engineering_reference--3-itil-ticket-hierarchy-reference)
 4. [UI capability mapping](#section-engineering_reference--4-ui-capability-mapping)
 5. [Blueprint registry and programme traceability](#section-engineering_reference--5-blueprint-registry-and-programme-traceability)
 
@@ -1082,8 +1082,8 @@ mapping, and the controlled blueprint register. For product usage see
 #### Product boundary
 
 ServiceOps is an independently implemented service-management platform. It
-must not be described as ServiceNow, ServiceNow-compatible, certified, or as
-containing "all ServiceNow features." Reference material may inform workflows
+must not be described as compatible with, certified by or equivalent to
+any other vendor's product. Reference material may inform workflows
 and usability; implementation status is proven only by repository evidence and
 tests in the traceability matrix (§2 below).
 
@@ -1117,13 +1117,13 @@ tests in the traceability matrix (§2 below).
 
 | ID | Date | Decision | Consequence |
 |---|---|---|---|
-| ADR-001 | 2026-07-25 | Product name is ServiceOps and is independent of ServiceNow. | No inherited branding, runtime, data, or parity claims. |
+| ADR-001 | 2026-07-25 | Product name is ServiceOps; it is an independent product. | No inherited branding, runtime, data, or parity claims. |
 | ADR-002 | 2026-07-25 | Runtime is production-only. | Demo mode, sample seeding, shared personas, and login hints are prohibited. |
 | ADR-003 | 2026-07-25 | Local admin is bootstrap/break-glass; AD/LDAP and Keycloak are enterprise identity sources. | Local auth can be disabled after enterprise identity verification. |
 | ADR-004 | 2026-07-25 | Team managers and CCB approvers are explicitly appointed named users. | Change submission fails closed when governance configuration is incomplete. |
 | ADR-005 | 2026-07-25 | Kubernetes production uses external HA PostgreSQL and shared attachment storage. | Bundled chart databases are not approved for production. |
 | ADR-006 | 2026-07-25 | Removed referenced identities are tombstoned. | Audit and approval foreign keys remain valid while login is impossible. |
-| ADR-007 | 2026-07-25 | The supplied 2026 ServiceNow UI PDF is a controlled UX reference. | Features remain gaps until implemented and verified. |
+| ADR-007 | 2026-07-25 | The supplied 2026 third-party ITSM UI PDF is a controlled UX reference. | Features remain gaps until implemented and verified. |
 | ADR-008 | 2026-07-25 | AD team membership synchronizes at login; manager and CCB authority remain explicit grants. | Automated membership can reconcile without overwriting governance decisions. |
 | ADR-009 | 2026-07-26 | BP-001 is a controlled multi-release product specification. | Every requirement requires traceability and evidence; blueprint wording alone never implies implementation or parity. |
 | ADR-010 | 2026-07-26 | Each installation initially serves one organisation, while tenant identifiers and tenant-aware authorization conventions are introduced now. | Existing data is assigned to the installation's default tenant through reversible migrations; new tenant-owned models must never omit tenant scope. |
@@ -1226,12 +1226,12 @@ AD/Keycloak systems, and load/soak results.
 
 ---
 
-<a id="section-engineering_reference--3-itil--servicenow-pattern-ticket-hierarchy-reference"></a>
-### 3. ITIL / ServiceNow-pattern ticket hierarchy reference
+<a id="section-engineering_reference--3-itil-ticket-hierarchy-reference"></a>
+### 3. ITIL ticket hierarchy reference
 
 Reference material supplied by the product owner, preserved verbatim for future
 implementation decisions. ServiceOps is inspired by these patterns but does not
-claim full ServiceNow compatibility (see §1 above). Where ServiceOps' current
+claim compatibility with any other product (see §1 above). Where ServiceOps' current
 data model or state machine differs from what is described here, that
 divergence is deliberate and documented in §2's traceability matrix; this
 section is the design reference, not a claim of current implementation status.
@@ -1239,8 +1239,8 @@ section is the design reference, not a claim of current implementation status.
 <a id="section-engineering_reference--governing-principle-implemented-in-serviceops-2026-07-29"></a>
 #### Governing principle implemented in ServiceOps (2026-07-29)
 
-<a id="section-engineering_reference--31-the-servicenow-itsm-ticket-hierarchy"></a>
-#### 3.1 The ServiceNow ITSM ticket hierarchy
+<a id="section-engineering_reference--31-the-reference-itsm-ticket-hierarchy"></a>
+#### 3.1 The reference ITSM ticket hierarchy
 
 A practical hierarchy looks like this:
 
@@ -1264,7 +1264,7 @@ its own lifecycle, assignment, priority, SLA, work notes, and closure
 information (e.g. parent/child incidents, Problem → Change, Incident → Change).
 
 **Approval record** — a decision record, not an execution task
-(`sysapproval_approver` in ServiceNow; `ApprovalChain`/`ApprovalGate`/
+(a separate approver record in typical ITSM platforms; `ApprovalChain`/`ApprovalGate`/
 `ApprovalVote` in ServiceOps). Identifies what requires approval, who must
 approve, the decision state, comments, timestamp, and delegation information.
 
@@ -1299,7 +1299,7 @@ toward Authorize rather than every Normal Change stage.
 
 **Typical Change states (legacy/traditional model)**: New → Assess →
 Authorize → Scheduled → Implement → Review → Closed (or Canceled at any
-point). Current ServiceNow implementations may use configurable Change Models
+point). Typical ITSM implementations may use configurable Change Models
 with different states/transitions.
 
 Detailed process per state — required information, permitted/blocked tasks,
@@ -1424,7 +1424,7 @@ For a requested service:
 | Guided help and onboarding | Help Center, contextual task guidance, and an interactive navigation tour |
 | Themes and branding | ServiceOps design tokens (light-only, no user-selectable theme, ADR-012); deployment-owned branding colors/logo via installer and admin settings |
 | Core UI developer tooling | Adapted as server-rendered Flask templates, reusable styles, routes, and automated tests |
-| CMS, UI Builder, widget developer APIs, Angular providers, Jelly, and ServiceNow scripting APIs | Not applicable: these are vendor-specific development runtimes. ServiceOps uses Flask, Jinja, SQLAlchemy, CSS, and JavaScript instead |
+| CMS, UI Builder, widget developer APIs, Angular providers, Jelly, and vendor scripting APIs | Not applicable: these are vendor-specific development runtimes. ServiceOps uses Flask, Jinja, SQLAlchemy, CSS, and JavaScript instead |
 | Advanced Work Assignment, Agent Chat, Virtual Agent, voice guidance, predictive recommendations | Requires external messaging, telephony, workforce-routing, or AI services and is not represented as locally operational |
 | Native mobile apps and offline distribution | Native iOS 1.3.0 workspace is implemented with user authentication, passkeys, biometric locking, operational workflows, app-version audit context, and APNs/inbox notifications; distribution and offline record synchronization remain external |
 
