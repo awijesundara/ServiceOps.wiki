@@ -1,6 +1,6 @@
 # Jira Premium capability assessment
 
-Reviewed 2026-10-18 (Asia/Tokyo). Current expanded implementation: [Premium workspace](Premium-Workspace-2026-10-18); accepted on Helm 224 with Node/RBAC-enabled sandboxes. Historical delivery slices below remain evidence, not the current feature inventory. This is a capability and delivery inventory, not a claim of complete Jira parity. The owner's screenshot specifically asks for **Task → subtask → subtask → further subtasks**, with drill-down and project-permission-controlled drag-and-drop.
+Reviewed 2026-10-18 (Asia/Tokyo). Current expanded implementation: [Premium workspace](Premium-Workspace-2026-10-18); accepted on Helm 224; its installation administration (sandboxes, release tracks, IP allowlist, admin insights) was removed in 1.113.57. Historical delivery slices below remain evidence, not the current feature inventory. This is a capability and delivery inventory, not a claim of complete Jira parity. The owner's screenshot specifically asks for **Task → subtask → subtask → further subtasks**, with drill-down and project-permission-controlled drag-and-drop.
 
 ## What the conversation means
 
@@ -52,10 +52,6 @@ Sources checked against Atlassian's current product and support pages. Product p
 | Development integrations, smart commits, deployment panel | Missing in project module | B-458 |
 | Jira import and CSV project import/export | Missing in project module | B-450/B-458; CMDB import is a separate feature |
 | Webhooks and API parity | Partial: scoped project/work-item REST API | B-458; schemas and delivery guarantees must be explicit |
-| Admin insights | 1/7/30-day distinct audited actors and operational counts | Passive usage analytics and retention controls remain distinct |
-| IP allowlisting | Install CIDR policy, trusted-proxy identity, stale-write and current-client guard | Operator recovery is documented; keep trusted admin access |
-| Sandbox environments | Private synthetic-only controller-managed instances, separate storage/database/secrets, TTL and delete | Production data copying is intentionally unsupported |
-| Release tracks | Continuous/bundled migration admission, monthly windows and immutable-image retry; preview sandboxes | Operator recovery override documented |
 | Unlimited storage | Not an application guarantee | Actual storage, quotas, growth monitoring and backup capacity are operator responsibilities |
 | 99.9% financially-backed uptime | Not a code feature | Requires HA design, SLO monitoring, incident process and a service contract |
 | 24/7 support / response-time commitment | Not a code feature | Requires staffed support and a support agreement |
@@ -73,7 +69,7 @@ The owner explicitly confirmed both Jira project planning and Jira Service Manag
 | Service catalog, requests, SLAs and knowledge | Existing | No assumption that all vendor form, portal and reporting options match |
 | AI virtual service agent | Existing human-reviewed assistant | Intent flows, customer-facing resolution tracking, confidence gates and human handoff are not established as equivalent |
 | Automation | Existing platform rules | Full cross-project and external-tool orchestration is not verified parity |
-| Sandboxes, storage, uptime and support | See operational rows above | Same product-versus-service distinction applies |
+| Storage, uptime and support | Not provided; installation administration was removed in 1.113.57 | Product-versus-service distinction applies |
 
 Track JSM Premium assessment and implementation as B-471; reuse the existing ITSM module. This scope confirmation does not mark any unimplemented feature complete.
 

@@ -1,5 +1,17 @@
 # ServiceOps current backlog
 
+## Minimal product, mobile dashboards and review fixes — 2026-10-19
+
+Released **v1.113.57** (SLSA provenance verified) and deployed it to MicroK8s by GHCR digest `sha256:8684fd3b…80a8`: **Helm 232**, contract migration **20261019_0134**. Backup `serviceops-20261019T011114Z.dump` was restore-tested first.
+
+- **Removed for a minimal product:** Platform administration (sandboxes, release tracks, IP allowlist, admin insights), the sandbox controller, the `platform:*` API scopes and the `project_sandbox` table.
+- **Security:** the project Markdown renderer no longer fails or splices markup on placeholder bytes; `/metrics` without a token answers only direct private scrapes.
+- **Mobile:** `/api/v1/mobile/dashboards`, `/mobile/dashboards/<id>` and `/mobile/ticket-list` serve the web dashboards to iOS, every number opening exactly the tickets it counts; mobile sessions gain project scopes. iOS **1.4.0 (build 9)** adds Dashboards and Projects (CI build passed).
+- **Performance:** CMDB list 7x faster (25-relationship preview); web pod 3 workers with a 2-CPU limit. Pages load in 100–280 ms with server time under 200 ms.
+- **Cleanup:** IPFS-era and other unreferenced code, two unused templates; no other vendor's product is named in code, docs or history.
+
+QA: 1875 + 377 application tests (110 optional skips), 79 browser checks, PostgreSQL and SQLite fuzz with no failing route, cross-tenant sweeps (5870 requests, 282 project requests) with no leaks.
+
 ## Security and dependency completion — 2026-10-19
 
 Completed seven dependency PRs; no open GitHub security alerts. Signed fixes released as v1.113.56 and accepted on MicroK8s Helm 231. Local QA: 2161 application and 31 PostgreSQL checks passed; 47 browser checks on the dependency batch plus 37 focused checks on the final source passed. Branch deletion remains blocked by the active repository rule; no protection was weakened. [Review and status](Security-and-Dependency-Review-2026-10-19).
