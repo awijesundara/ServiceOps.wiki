@@ -1,0 +1,49 @@
+{
+  "ruleset_was_absent_before_cleanup": true,
+  "restored_ruleset_id": 25396341,
+  "approved_branch_shas": {
+    "candidate-20261018": "4cc69a60228f106b9296b22c9b44d7f57ad76ca1",
+    "dependabot/docker/python-a2b82f3": "2cb3989c72623b1fa2dc887794bfb3e76f04e85c",
+    "dependabot/github_actions/actions/download-artifact-8.0.2": "1398dd0168d111c3c8574d03677c0c86cbe18439",
+    "dependabot/github_actions/actions/upload-artifact-7.0.2": "393c7f04a933ea74f67bb2a33a8b5361022d8799",
+    "dependabot/github_actions/github/codeql-action/analyze-4.38.3": "f41914d380d93521096272fca6e1552fe62b23b2",
+    "dependabot/github_actions/github/codeql-action/init-4.38.3": "bd386576ecedea9748ca3ac8f3e644b1592bc323",
+    "dependabot/pip/python-dependencies-2b0ad75089": "e0733d92f1a448126aef1fdc2970389161d34793",
+    "dependabot/pip/python-dependencies-67cc87aabd": "40b93b68709d4b9da0067e0e2aa696e38818cb63"
+  },
+  "deleted": [
+    "candidate-20261018",
+    "dependabot/docker/python-a2b82f3",
+    "dependabot/github_actions/actions/download-artifact-8.0.2",
+    "dependabot/github_actions/actions/upload-artifact-7.0.2",
+    "dependabot/github_actions/github/codeql-action/analyze-4.38.3",
+    "dependabot/github_actions/github/codeql-action/init-4.38.3",
+    "dependabot/pip/python-dependencies-2b0ad75089",
+    "dependabot/pip/python-dependencies-67cc87aabd"
+  ],
+  "protections_restored": true,
+  "temporary_rule_removed": true,
+  "remaining_branches": [
+    "copilot/fix-code-scanning-alerts",
+    "dependabot/pip/python-dependencies-406445d5ed",
+    "main"
+  ],
+  "final_rules": [
+    {
+      "type": "non_fast_forward"
+    },
+    {
+      "type": "required_signatures"
+    },
+    {
+      "type": "copilot_code_review",
+      "parameters": {
+        "review_on_push": true,
+        "review_draft_pull_requests": true
+      }
+    },
+    {
+      "type": "deletion"
+    }
+  ]
+}

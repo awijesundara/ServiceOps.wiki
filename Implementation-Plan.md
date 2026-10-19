@@ -2,7 +2,7 @@
 
 ## Security and dependency completion — 2026-10-19
 
-Completed seven dependency PRs; no open GitHub security alerts. Signed fixes released as v1.113.56 and accepted on MicroK8s Helm 231. Local QA: 2161 application and 31 PostgreSQL checks passed; 47 browser checks on the dependency batch plus 37 focused checks on the final source passed. Branch deletion remains blocked by the active repository rule; no protection was weakened. [Review and status](Security-and-Dependency-Review-2026-10-19).
+Completed seven dependency PRs; no open GitHub security alerts. Signed fixes released as v1.113.56 and accepted on MicroK8s Helm 231. Local QA: 2161 application and 31 PostgreSQL checks passed; 47 browser checks on the dependency batch plus 37 focused checks on the final source passed. Approved obsolete-branch cleanup is complete: eight branches deleted, full protections restored, unmerged work preserved. [Review and status](Security-and-Dependency-Review-2026-10-19).
 
 ## Review, QA and governed publication — 2026-10-18
 
