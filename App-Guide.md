@@ -18,6 +18,11 @@ Record impact and urgency, assign a support team, investigate with related confi
 
 ### Working an incident
 
+- **Work notes and replies.** Below an incident, support teams choose who sees what they write: a **work note** (the default) is for the support teams only; a **reply** goes to the caller. Work notes, their replies and their files are never shown to the caller, in the app or the mobile app, and never notify them.
+- **What the caller sees.** The caller sees a plain summary of her incident (status, priority, who handles it, her description) and the replies, not the teams' working form. When the team puts the incident on hold awaiting her, she sees "The support team is waiting for your reply"; replying puts it back in progress.
+- **Who hears about it.** A new incident notifies its team; whoever logged it follows it; a caller's reply on an unassigned incident reaches the whole team; incident tasks and reassignments reach every member of the receiving team.
+- **Lists.** Incident and change lists open on open work, with one-click views: Open, Assigned to me, My team, Unassigned and All.
+
 - **Caller and Opened by.** Agents logging a call choose the **Caller**, the person with the problem. **Opened by** records who logged it. Requesters are always their own caller.
 - **Templates.** Frequent incidents start from a template at the top of the new incident form. Every filled-in field stays editable. Administrators manage templates under **Administration → Incident handling**.
 - **Automatic assignment.** Once an administrator has added an active assignment rule, choose **Automatic (assignment rules)** as the assignment group. The first active rule matching the category, subcategory, CI class or service offering picks the team; without a match, the configuration item's support group is used. If nothing applies, the form asks you to choose a team. Rules are ordered and edited under **Administration → Incident handling**, and the incident history names the rule that routed it.
@@ -29,6 +34,8 @@ Record impact and urgency, assign a support team, investigate with related confi
 - **Counts at a glance.** The section tabs show how many related records, affected CIs, child incidents, incident tasks and attachments the incident has. **Opened by** also shows how often it was reassigned to another team or reopened.
 
 ## 3. Deliver catalog requests
+
+Employees land on their own home page: their open incidents and requests, anything waiting on their reply, and **Get help**, **Request something** and **Find an answer**. When someone has no line manager on file, the line-manager approval is skipped and the fulfilment team still approves; an administrator can make a policy strict again by setting that step's fallback to "Nobody".
 
 ![Service catalog](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/screenshots/catalog.png)
 
@@ -48,6 +55,9 @@ Capture risk, affected CIs, implementation and recovery plans. Required managers
 - **Teams sharing a service or doing a task** approve next, then the CCB and the executive when the change needs board review.
 - **Nobody is asked twice.** When the same people already decide an earlier step, a later step folds into it and the step's name lists both; someone who must approve an earlier step is not asked again later.
 - **Adding a CI** to a submitted change restarts its approval with that CI's owner included. The earlier round stays visible below the current one.
+- **At the same time.** The owning team, CI team and CI owner approvals run in parallel when each names one person, so nobody waits for another. A catalog request's line manager still decides before the fulfilment team.
+- **Deciding.** Pending decisions appear first on the approver's home page. Each decision shows the change window, type, risk, impact, CIs and any open incidents, and says whether every approver or any one decides.
+- **Open incidents do not block a change.** A change is how an incident gets fixed: open incidents on its CIs are noted on the change for the approvers, and **Create → Change from this incident** names the incident it resolves. Only another change at the same time on the same or a dependent CI is a conflict.
 
 ### Reading approval statuses
 

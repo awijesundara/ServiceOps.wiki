@@ -1,5 +1,19 @@
 # ServiceOps current backlog
 
+## Walkthrough fixes: 31 problems found by using the app — 2026-10-20
+
+Released **v1.113.65** (SLSA provenance verified) and deployed it to MicroK8s by GHCR digest `sha256:58d4ca59…f0c7`: **Helm 238**, expand migrations **20261020_0138** (work notes) and **20261020_0139** (missing line manager). Backup `serviceops-20261020T121441Z.dump` was restore-tested first (1068 users, 487 tickets). It includes v1.113.64 (each person's time zone, change tasks inside the change window).
+
+A walkthrough as agent, task team, caller, change manager and employee (Tokyo time, demo data) found 32 problems; 31 are fixed, one awaits a decision.
+
+- **Critical:** "Change from this incident" was always refused, and any open incident on a CI (or a dependent CI) blocked every change. Open incidents are now noted on the change for approvers; only another change at the same time on the same or a dependent CI is a conflict. A change whose approval cannot be routed keeps its form and is never half-saved.
+- **High:** work notes (support teams only) versus replies the caller sees; a plain caller view with "waiting for your reply"; an employee home page; team notifications for new incidents, caller replies, tasks and reassignments; a blocked resolve keeps the notes; people without a line manager can request items (the fulfilment team still approves).
+- **Medium:** each record kind numbers on its own; the CI's team becomes the default; resolution folds until resolving; saves are confirmed; change team and owner approvals run in parallel; pending approvals on the home page with a decision summary; lists open on open work with one-click views; managers start from their team's dashboard; dates read naturally in Japanese; phone lists show the state.
+- **Low:** calmer badges and tiles, "Clock running", task queue Take button and plain names, clearer wording.
+- **Decision needed:** 100 production changes created within one second on 2026-10-10 have no approval chain and cannot proceed (imported or load-test data).
+
+QA: 1944 + 377 application tests (110 optional skips), 100 end-to-end browser tests, browser checks in all themes, PostgreSQL migration rehearsal and a PostgreSQL test that a failed change leaves nothing behind, and the same walkthrough repeated on the fixed code.
+
 ## CI owner approval and clearer approval statuses — 2026-10-20
 
 Released **v1.113.63** (SLSA provenance verified) and deployed it to MicroK8s by GHCR digest `sha256:1922f19c…b4a9`: **Helm 236**, expand migration **20261020_0137**. Backup `serviceops-20261020T075329Z.dump` was restore-tested first (1068 users, 487 tickets). It includes v1.113.62, which was released but not deployed.
