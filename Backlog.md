@@ -1,5 +1,19 @@
 # ServiceOps current backlog
 
+## Second walkthrough: every team's view — 2026-10-20
+
+Released **v1.113.66** (SLSA provenance verified) and deployed it to MicroK8s by GHCR digest `sha256:4dfdc552…6e6a`: **Helm 239**, expand migration **20261020_0140** (workspace teams). Backup `serviceops-20261020T215842Z.dump` was restore-tested first (1068 users, 487 tickets).
+
+The app was used again as employee, line manager, HR agent and manager, Windows, Unix and DCM engineers, security operations and administrator, at desktop and phone width, and every page each person can reach was crawled two links deep.
+
+- **High:** HR cases reached nobody and employees could not find HR. Workspace teams now route each enterprise workspace (HR, security, risk, customer) to a team that is notified; employees get **Ask HR** and **My cases**. Requesters no longer see the agent task board and dashboards.
+- **High:** a fulfilment task's **Close Task** always failed from Open; quick tasks can now close directly, as incident and change tasks can. The employee is told when the request is approved, not approved, ready or closed incomplete.
+- **Medium:** approval cards show the request details and decisions are confirmed; task pages show the rack location of affected CIs (DCM); **My tasks** shows when a change task's window opens.
+- **Low:** change record tabs scroll instead of widening the page; users without a team read "No team".
+- **To configure in production:** choose the HR team (and any security, risk or customer team) under Administration → Workspace teams. The DCM team has no members or manager yet.
+
+QA: 1948 + 377 application tests (110 optional skips), 100 end-to-end browser tests, a role-by-role crawl of all reachable pages (no errors, overflow or slow pages), and a PostgreSQL migration rehearsal (upgrade from the released 1.113.65 with data, downgrade, upgrade).
+
 ## Walkthrough fixes: 31 problems found by using the app — 2026-10-20
 
 Released **v1.113.65** (SLSA provenance verified) and deployed it to MicroK8s by GHCR digest `sha256:58d4ca59…f0c7`: **Helm 238**, expand migrations **20261020_0138** (work notes) and **20261020_0139** (missing line manager). Backup `serviceops-20261020T121441Z.dump` was restore-tested first (1068 users, 487 tickets). It includes v1.113.64 (each person's time zone, change tasks inside the change window).

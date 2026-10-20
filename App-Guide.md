@@ -41,6 +41,11 @@ Employees land on their own home page: their open incidents and requests, anythi
 
 Employees select a service. Approval and fulfillment stages organize the request, requested items and service tasks.
 
+- **Approving.** The approval card shows what was asked for (the details the employee typed), and the approver is told the decision was recorded.
+- **Fulfilling.** The fulfilment team can close a quick task straight from Open. The request details are on the task page.
+- **Keeping the employee informed.** The person a request is for is notified when it is approved, not approved, ready, or closed without being completed.
+- **HR and other cases.** When an administrator has chosen an HR team, employees see **Ask HR** on their home page; their cases are listed under **My cases** with the team handling each one.
+
 ## 4. Review and approve changes
 
 ![Change management](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/screenshots/changes_list.png)
@@ -71,6 +76,10 @@ Capture risk, affected CIs, implementation and recovery plans. Required managers
 
 Cancelled, skipped, withdrawn and retired work uses the same grey, italic style wherever it is listed.
 
+### Data center and change tasks
+
+Task pages list the parent's affected CIs with their rack, site and U position, linked to the rack view, so a data center engineer working a task knows where to go. **My tasks** shows when a change task's window opens; the task can only be worked inside it.
+
 ## 5. Connect assets and services
 
 ![Configuration management](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/screenshots/cmdb.png)
@@ -88,6 +97,8 @@ Review SLA compliance, resolution time, satisfaction and backlog trends. Service
 ![Administration settings](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/screenshots/admin_settings.png)
 
 Configure users, teams, roles, service settings and integrations. Permission-assignment screens use searchable user additions and explicit removal; saves retain context and show confirmation. Optional AI providers and capabilities are controlled by administrators.
+
+**Workspace teams** (Administration → Workspace teams) choose which team handles each enterprise workspace: HR, security, risk and customer. New records go to that team and its members are notified; the setting can also hand over existing unassigned records. Without a team, records wait unassigned and the form says so.
 
 ![Identity architecture](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/diagrams/identity_flow.png)
 
