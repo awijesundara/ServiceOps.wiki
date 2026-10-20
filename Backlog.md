@@ -1,5 +1,16 @@
 # ServiceOps current backlog
 
+## Open counts, parent incident search and faster pages — 2026-10-20
+
+Released **v1.113.61** (SLSA provenance verified) and deployed it to MicroK8s by GHCR digest `sha256:8dd71af6…b367b`: **Helm 235**, schema **20261020_0136** unchanged. Backup `serviceops-20261020T053232Z.dump` was restore-tested first (1068 users, 487 tickets).
+
+- **Open counts:** the home tiles counted resolved, closed and cancelled records. They now count open incidents, changes and requests, each opening a list with exactly that many records; the requests list gains **Open only**. Rejected changes no longer count as open anywhere: one shared list of finished states drives every count.
+- **Parent incident search:** the field's search request was malformed, so typed text never reached the server. Every word now matches in any order, short numbers find the incident ("12", "inc12"), exact numbers and open incidents come first, and the incident itself and its children are not offered.
+- **Performance:** the server answers in about 5 ms, so the time was in transfer. Responses are now gzip-compressed at the origin (pages 4 to 8 times smaller, the CSS and JavaScript after a release about a quarter), and templates are compiled at startup (168 in 3.2 s), so first visits after a deploy are about three times faster.
+- List headers say "1 record" instead of "1 records".
+
+QA: 1916 + 377 application tests (110 optional skips), 100 end-to-end browser tests with compression on, and a browser check that types into the parent field (it fails on the previous release). Performance was measured on a production-sized synthetic dataset.
+
 ## Incident handling, parent incidents and change-task approval — 2026-10-20
 
 Released **v1.113.60** (SLSA provenance verified) and deployed it to MicroK8s by GHCR digest `sha256:b3a5d3b7…3320`: **Helm 234**, expand migrations **20261020_0135** and **20261020_0136**. Backup `serviceops-20261020T031803Z.dump` was restore-tested first (1068 users, 487 tickets); all 487 existing tickets were backfilled with their caller as the opener. v1.113.59 carried the same features without the dark-theme fix and was not deployed.
