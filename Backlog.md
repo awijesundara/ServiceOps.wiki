@@ -1,5 +1,16 @@
 # ServiceOps current backlog
 
+## CI owner approval and clearer approval statuses — 2026-10-20
+
+Released **v1.113.63** (SLSA provenance verified) and deployed it to MicroK8s by GHCR digest `sha256:1922f19c…b4a9`: **Helm 236**, expand migration **20261020_0137**. Backup `serviceops-20261020T075329Z.dump` was restore-tested first (1068 users, 487 tickets). It includes v1.113.62, which was released but not deployed.
+
+- **CI owners approve changes:** the owner of each affected CI approves, each different owner once however many CIs they own; one owner for every CI is a single request. The person who raised the change is not asked as an owner. Adding a CI restarts the approval with its owner included. The production change policy now runs owning team, CI teams, CI owners, service co-owners, change-task teams, then CCB and executive. [Who approves a change](App-Guide#who-approves-a-change).
+- **Nobody is asked twice:** a step the same people already decide folds into the earlier one, whose name lists both; someone who must approve an earlier step is not asked again.
+- **Statuses:** Requested amber, Approved green, Rejected red on every page. No Longer Required, Superseded, Cancelled, Skipped, Withdrawn and Retired are grey, italic and dashed, with italic rows listed after current decisions; steps not yet reached are dotted. The approvers list separates the replaced round with a labelled divider. [Reading approval statuses](App-Guide#reading-approval-statuses).
+- **Accessibility:** the grey badge text was darkened to meet contrast in every theme.
+
+QA: 1920 + 377 application tests (110 optional skips; one AI browser timing test passed on rerun), 100 end-to-end browser tests, approval-status browser checks with axe in all 11 themes, and a PostgreSQL migration up/down/up rehearsal.
+
 ## Open counts, parent incident search and faster pages — 2026-10-20
 
 Released **v1.113.61** (SLSA provenance verified) and deployed it to MicroK8s by GHCR digest `sha256:8dd71af6…b367b`: **Helm 235**, schema **20261020_0136** unchanged. Backup `serviceops-20261020T053232Z.dump` was restore-tested first (1068 users, 487 tickets).

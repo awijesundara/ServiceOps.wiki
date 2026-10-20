@@ -42,6 +42,25 @@ Capture risk, affected CIs, implementation and recovery plans. Required managers
 
 ![Change approval routing](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/diagrams/change_governance.png)
 
+### Who approves a change
+
+- **Owning team, CI teams and CI owners.** The owning team's manager approves, then the manager of every other team that owns an affected CI, then the **owner of each affected CI**. Each different owner is asked once, however many of the change's CIs they own; when every CI has the same owner, that is one request. The person who raised the change is not asked as an owner.
+- **Teams sharing a service or doing a task** approve next, then the CCB and the executive when the change needs board review.
+- **Nobody is asked twice.** When the same people already decide an earlier step, a later step folds into it and the step's name lists both; someone who must approve an earlier step is not asked again later.
+- **Adding a CI** to a submitted change restarts its approval with that CI's owner included. The earlier round stays visible below the current one.
+
+### Reading approval statuses
+
+| Status | Looks like | Meaning |
+|---|---|---|
+| Requested | amber | Waiting for this person's decision |
+| Approved | green | Decided in favour |
+| Rejected | red | Decided against |
+| Not Requested | dotted outline | A later step, not reached yet |
+| No Longer Required, Superseded | grey, italic, dashed outline; the row is italic | Replaced by a newer approval round; it no longer counts |
+
+Cancelled, skipped, withdrawn and retired work uses the same grey, italic style wherever it is listed.
+
 ## 5. Connect assets and services
 
 ![Configuration management](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/screenshots/cmdb.png)
