@@ -370,8 +370,20 @@ Idempotency-Key: resolver-inc41-progress-1
 Required scope: `tickets:update`
 
 Allowed fields are `state`, `priority`, `assigned_to_id`, `resolution_notes`,
-`closure_category`, and `closure_subcategory`. Use `null` to clear the
+`closure_category`, `closure_subcategory`, and `hold_reason`. Use `null` to clear the
 assignee. A non-null assignee must be active and belong to the owning team.
+
+`hold_reason` says why a Pending incident waits: `Awaiting caller`,
+`Awaiting vendor`, `Awaiting change` or `Awaiting problem`. It defaults to
+`Awaiting caller` when an incident moves to Pending without one, and is
+refused (400) for any other state. Leaving Pending clears it. A comment the
+caller posts through the API on an incident awaiting them returns it to
+In Progress.
+
+Incident documents also carry `caller` and `opened_by` (`{id, name}`),
+`hold_reason` and `parent_incident` (the parent's number when you may see it).
+Agents, managers and administrators also receive `reassignment_count` and
+`reopen_count`.
 
 Incidents record their categorisation twice: `category`/`subcategory` as
 logged, and `closure_category`/`closure_subcategory` at closure, so reporting

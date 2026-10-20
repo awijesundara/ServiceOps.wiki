@@ -16,6 +16,18 @@ Review assigned tasks and approvals, then open a record to update its owner, sta
 
 Record impact and urgency, assign a support team, investigate with related configuration items, and document resolution. Major incidents coordinate service impact; problems capture root cause and prevention.
 
+### Working an incident
+
+- **Caller and Opened by.** Agents logging a call choose the **Caller**, the person with the problem. **Opened by** records who logged it. Requesters are always their own caller.
+- **Templates.** Frequent incidents start from a template at the top of the new incident form. Every filled-in field stays editable. Administrators manage templates under **Administration → Incident handling**.
+- **Automatic assignment.** Once an administrator has added an active assignment rule, choose **Automatic (assignment rules)** as the assignment group. The first active rule matching the category, subcategory, CI class or service offering picks the team; without a match, the configuration item's support group is used. If nothing applies, the form asks you to choose a team. Rules are ordered and edited under **Administration → Incident handling**, and the incident history names the rule that routed it.
+- **Similar incidents.** While you type the short description, open incidents with similar wording appear under the form. **Use as parent** links the new incident to one of them instead of logging the same issue twice.
+- **Parent and child incidents.** The **Parent incident** field links an incident to the one it duplicates. A banner at the top of the record shows "Child of INC…" or "Parent of n incidents". When the parent goes on hold, is resolved or closes, its children follow, taking the hold reason and resolution notes. Tick **Also post to all child incidents** to copy a parent's comment to every open child.
+- **On hold reasons.** Moving an incident to **Pending** requires a reason: awaiting caller, vendor, change or problem. When the caller replies to an incident awaiting them, it returns to **In Progress** by itself.
+- **Incident tasks (ITASK).** Split work for other teams from the **Incident tasks** tab. Each task has a team, an optional due date and a **Required** flag; the incident cannot be resolved while a required task is open.
+- **Problem or change from an incident.** **Create → Problem from this incident** raises a problem with the incident's configuration items and links it as the underlying problem. **Create → Change from this incident** opens a change prefilled from the incident and linked to it.
+- **Counts at a glance.** The section tabs show how many related records, affected CIs, child incidents, incident tasks and attachments the incident has. **Opened by** also shows how often it was reassigned to another team or reopened.
+
 ## 3. Deliver catalog requests
 
 ![Service catalog](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/screenshots/catalog.png)

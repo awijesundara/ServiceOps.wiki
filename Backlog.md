@@ -1,5 +1,17 @@
 # ServiceOps current backlog
 
+## Incident handling, parent incidents and change-task approval — 2026-10-20
+
+Released **v1.113.60** (SLSA provenance verified) and deployed it to MicroK8s by GHCR digest `sha256:b3a5d3b7…3320`: **Helm 234**, expand migrations **20261020_0135** and **20261020_0136**. Backup `serviceops-20261020T031803Z.dump` was restore-tested first (1068 users, 487 tickets); all 487 existing tickets were backfilled with their caller as the opener. v1.113.59 carried the same features without the dark-theme fix and was not deployed.
+
+- **Change tasks:** a CTASK for another team asks that team's lead for approval.
+- **Parent and child incidents:** a Parent incident field, a "Child of" / "Parent of" banner in the record body, and a Child incidents tab. Children follow the parent on hold, resolution and closure, taking its hold reason and resolution notes. A parent's comment can be posted to every open child.
+- **Incident handling:** caller and Opened by; required on-hold reasons, with a caller's reply resuming the incident; incident tasks (ITASK) that gate resolution; a problem or change created from an incident; assignment rules with a CI support-group fallback; incident templates; similar-incident suggestions; reassignment and reopen counts. Tabs count related records, affected CIs, child incidents and tasks. [How to use them](App-Guide#working-an-incident).
+- **API:** `hold_reason` on PATCH; incident documents carry `caller`, `opened_by`, `hold_reason`, `parent_incident` and, for agents, the two counts. [Reference](REST-API-Reference#7-update-a-ticket).
+- **Dark theme:** ordinary selects no longer show two arrows; project-page dark rules stay on project pages.
+
+QA: 1907 + 377 application tests (110 optional skips), 100 end-to-end and 86 browser checks with axe in every theme, PostgreSQL migration up/down/up rehearsal, route fuzz with no failing route, and cross-tenant sweeps (5990 requests) with no leaks.
+
 ## Minimal product, mobile dashboards and review fixes — 2026-10-19
 
 Released **v1.113.57** (SLSA provenance verified) and deployed it to MicroK8s by GHCR digest `sha256:8684fd3b…80a8`: **Helm 232**, contract migration **20261019_0134**. Backup `serviceops-20261019T011114Z.dump` was restore-tested first.
