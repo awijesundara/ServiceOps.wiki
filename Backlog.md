@@ -1,5 +1,16 @@
 # ServiceOps current backlog
 
+## Tasks end with their record — 2026-10-21
+
+Released **v1.113.67** (SLSA provenance verified) and deployed it to MicroK8s by GHCR digest `sha256:b391e9c3…bd36`: **Helm 240**, data migration **20261021_0141**. Backup `serviceops-20261021T083024Z.dump` was restore-tested first (1068 users, 487 tickets).
+
+- **High:** cancelling, deleting or rejecting a change left its CTASKs open in My work, and only the task's team could remove them. Tasks now end with their record (changes, incidents, problems and other workspace records): unfinished tasks are cancelled, their assignees are told, and the record's history lists them. Finished tasks keep their outcome.
+- **High:** in Japanese, state, priority and other menus submitted their translated label, so records and tasks could not be moved (including cancelling a change). Menus now submit English values.
+- **Medium:** one rejection now releases every other approver and stops the record's SLA; a rejected catalog item closes its REQ; one item closed incomplete no longer closes a REQ whose other items are open; SLAs stop on items closed incomplete or skipped.
+- **Repaired in production by 0141:** 1 change task, 6 problem/event tasks, 11 stale approval requests and 3 running SLAs on rejected or cancelled records.
+
+QA: 1959 + 377 application tests (110 optional skips), 100 end-to-end browser tests, and PostgreSQL rehearsals of 0141 from the released 1.113.66, with seeded leftovers repaired as expected.
+
 ## Second walkthrough: every team's view — 2026-10-20
 
 Released **v1.113.66** (SLSA provenance verified) and deployed it to MicroK8s by GHCR digest `sha256:4dfdc552…6e6a`: **Helm 239**, expand migration **20261020_0140** (workspace teams). Backup `serviceops-20261020T215842Z.dump` was restore-tested first (1068 users, 487 tickets).

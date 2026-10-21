@@ -78,6 +78,8 @@ Cancelled, skipped, withdrawn and retired work uses the same grey, italic style 
 
 ### Data center and change tasks
 
+When a change is cancelled, deleted or rejected, or an incident or problem is closed or cancelled, its unfinished tasks are cancelled with it and leave everyone's work queue; their assignees are notified and the record's history lists them. One rejection ends an approval for everyone still asked.
+
 Task pages list the parent's affected CIs with their rack, site and U position, linked to the rack view, so a data center engineer working a task knows where to go. **My tasks** shows when a change task's window opens; the task can only be worked inside it.
 
 ## 5. Connect assets and services
