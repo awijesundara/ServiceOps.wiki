@@ -1,0 +1,18 @@
+{
+  "pattern": "(?:inc)?0*(\\d{1,7})",
+  "trailing_digit_upper_bound": 7,
+  "measurements": [
+    {
+      "zero_count": 10000,
+      "seconds": 0.0005289580003591254
+    },
+    {
+      "zero_count": 100000,
+      "seconds": 0.004850500001339242
+    },
+    {
+      "zero_count": 1000000,
+      "seconds": 0.04489937500329688
+    }
+  ]
+}

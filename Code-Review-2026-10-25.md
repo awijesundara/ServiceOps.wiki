@@ -47,3 +47,7 @@ An existing startup warning remains: `API_TOKEN_PEPPER` falls back to `SECRET_KE
 The temporary PostgreSQL test container was removed. The unsuccessful first backup-verification job was superseded by the successful fresh restore check; backup dump files and the successful job evidence are preserved.
 
 [Dependency audit](docs/evidence/20261025-code-review/dependency-audit.json) · [Quota reproduction](docs/evidence/20261025-code-review/reproduction.log) · [CSRF reproduction](docs/evidence/20261025-code-review/csrf-reproduction.log) · [PostgreSQL checks](docs/evidence/20261025-code-review/postgres.log) · [Final focused checks](docs/evidence/20261025-code-review/final-focused.log) · [Backup verification](docs/evidence/20261025-code-review/backup-final.log).
+
+## Governed publication follow-up
+
+The accepted candidate is superseded by signed **v1.114.0**, deployed on MicroK8s **Helm 259**. Hosted validation, release artifacts, provenance/source distinctions, live acceptance and the two still-open triaged CodeQL alerts are recorded in the [release evidence](Release-v1.114.0-2026-10-25).

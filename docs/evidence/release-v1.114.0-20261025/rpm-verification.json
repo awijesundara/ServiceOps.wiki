@@ -1,0 +1,32 @@
+[
+  {
+    "file": "serviceops-1.114.0-1.el9.noarch.rpm",
+    "sha256": "25ff691a75905529097a259abb41036126cc022c8767572b959f43bc4a98dca5",
+    "checksum_verified": true,
+    "provenance_verified": true
+  },
+  {
+    "file": "serviceops-1.114.0-1.fc43.noarch.rpm",
+    "sha256": "da36647ceb9fdd8ebc395277d674cd240664caacfd1f07d92deae82a228e1a4e",
+    "checksum_verified": true,
+    "provenance_verified": true
+  },
+  {
+    "file": "serviceops-1.114.0-1.fc44.noarch.rpm",
+    "sha256": "07db9acc382a3c16eb76e82ba382e6878bc9fb5e57e834151bc404f5e9da0092",
+    "checksum_verified": true,
+    "provenance_verified": true
+  },
+  {
+    "file": "serviceops-1.114.0-1.el10.noarch.rpm",
+    "sha256": "c74fca937e2afad65b8ff61f2312092dd7eb340fbf2fac11f24cf221df7fb1d8",
+    "checksum_verified": true,
+    "provenance_verified": true
+  },
+  {
+    "file": "serviceops-1.114.0-1.el8.noarch.rpm",
+    "sha256": "f65c48d248278803482c27670b8d15c891e31ef9fa797a3c7060fd8536c97448",
+    "checksum_verified": true,
+    "provenance_verified": true
+  }
+]

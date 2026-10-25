@@ -1,0 +1,16 @@
+{
+  "tag": "v1.114.0",
+  "source_commit": "4fa5b6b1861c45b4248618159a89f71ea55a8640",
+  "workflow_trigger_commit": "8fd433672bbeab8229dcd0cd5b39cd1bf71eb332",
+  "commit_signature_verified": true,
+  "tag_signature_verified": true,
+  "image": "ghcr.io/awijesundara/serviceops-server@sha256:73c8b9fbf76880ecc3d2006e1bf02dc9e283ae3a76b4d86479f592b8ceb91f67",
+  "image_signature_verified": true,
+  "image_provenance_verified": true,
+  "image_sbom_verified": true,
+  "runtime_files_verified_before_deployment": 732,
+  "rpm_checksums_and_provenance_verified": 5,
+  "hosted_run": 40150258745,
+  "hosted_conclusion": "success",
+  "scope_note": "Certificates and attestations identify the caller workflow commit 8fd4336. Release checkout 4fa5b6b is verified separately by the signed tag and direct file-hash comparison against the immutable image; it is not asserted to be the attestation source-context digest."
+}

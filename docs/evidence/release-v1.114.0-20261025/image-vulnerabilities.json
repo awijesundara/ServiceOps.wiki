@@ -1,0 +1,2142 @@
+{
+  "image": "ghcr.io/awijesundara/serviceops-server@sha256:73c8b9fbf76880ecc3d2006e1bf02dc9e283ae3a76b4d86479f592b8ceb91f67",
+  "counts": {
+    "LOW": 96,
+    "HIGH": 44,
+    "MEDIUM": 72,
+    "UNKNOWN": 1
+  },
+  "fixable_counts": {},
+  "findings": [
+    {
+      "VulnerabilityID": "CVE-2011-3374",
+      "PkgName": "apt",
+      "InstalledVersion": "3.0.3",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "It was found that apt-key in apt, all versions, do not correctly valid ...",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2011-3374"
+    },
+    {
+      "VulnerabilityID": "TEMP-0841856-B18BAF",
+      "PkgName": "bash",
+      "InstalledVersion": "5.2.37-2+b10",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "[Privilege escalation possible to other user than root]",
+      "PrimaryURL": "https://security-tracker.debian.org/tracker/TEMP-0841856-B18BAF"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-76642",
+      "PkgName": "bsdutils",
+      "InstalledVersion": "1:2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "HIGH",
+      "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-78408",
+      "PkgName": "bsdutils",
+      "InstalledVersion": "1:2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "HIGH",
+      "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-78409",
+      "PkgName": "bsdutils",
+      "InstalledVersion": "1:2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "HIGH",
+      "Title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-78410",
+      "PkgName": "bsdutils",
+      "InstalledVersion": "1:2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "HIGH",
+      "Title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-3184",
+      "PkgName": "bsdutils",
+      "InstalledVersion": "1:2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "util-linux: util-linux: Access control bypass due to improper hostname canonicalization",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-3184"
+    },
+    {
+      "VulnerabilityID": "CVE-2022-0563",
+      "PkgName": "bsdutils",
+      "InstalledVersion": "1:2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "util-linux: partial disclosure of arbitrary files in chfn and chsh when compiled with libreadline",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2022-0563"
+    },
+    {
+      "VulnerabilityID": "CVE-2017-18018",
+      "PkgName": "coreutils",
+      "InstalledVersion": "9.7-3",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "coreutils: race condition vulnerability in chown and chgrp",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2017-18018"
+    },
+    {
+      "VulnerabilityID": "CVE-2025-5278",
+      "PkgName": "coreutils",
+      "InstalledVersion": "9.7-3",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "coreutils: Heap Buffer Under-Read in GNU Coreutils sort via Key Specification",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-5278"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-56391",
+      "PkgName": "coreutils",
+      "InstalledVersion": "9.7-3",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "coreutils: GNU coreutils uniq: Denial of Service and information disclosure via out-of-bounds read with multibyte input",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-56391"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-56392",
+      "PkgName": "coreutils",
+      "InstalledVersion": "9.7-3",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "coreutils: GNU coreutils unexpand: Denial of Service via crafted tab stop values",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-56392"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-102473",
+      "PkgName": "dash",
+      "InstalledVersion": "0.5.12-12",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "dash: dash: Super-polynomial backtracking in pmatch when libc fnmatch is disabled",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-102473"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-102474",
+      "PkgName": "dash",
+      "InstalledVersion": "0.5.12-12",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "dash: dash: Heap out-of-bounds write in conv_escape via undersized Unicode escape reservation",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-102474"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-53910",
+      "PkgName": "diffutils",
+      "InstalledVersion": "1:3.10-4",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "diffutils: heap\u2011based buffer overflow due to multiple signed integer overflows in line\u2011mapping calculations",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-53910"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-102010",
+      "PkgName": "gcc-14-base",
+      "InstalledVersion": "14.2.0-19",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "gcc-toolset-15-gcc: gcc: gcc-toolset-16: gcc: Denial of Service via use-after-free in binary heap erase_if",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-102010"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-95619",
+      "PkgName": "gcc-14-base",
+      "InstalledVersion": "14.2.0-19",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "gcc: libstdc++ integer overflow in `new` operator",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-95619"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-54369",
+      "PkgName": "libacl1",
+      "InstalledVersion": "2.3.2-2+b1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "HIGH",
+      "Title": "acl: Symlink traversal privilege escalation via libacl functions",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-54369"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-54370",
+      "PkgName": "libacl1",
+      "InstalledVersion": "2.3.2-2+b1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "acl: TOCTOU Symlink Traversal via getfacl/setfacl",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-54370"
+    },
+    {
+      "VulnerabilityID": "CVE-2011-3374",
+      "PkgName": "libapt-pkg7.0",
+      "InstalledVersion": "3.0.3",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "It was found that apt-key in apt, all versions, do not correctly valid ...",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2011-3374"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-54371",
+      "PkgName": "libattr1",
+      "InstalledVersion": "1:2.5.2-3",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "attr: attr: Symlink Traversal Privilege Escalation via getfattr and setfattr",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-54371"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-76642",
+      "PkgName": "libblkid1",
+      "InstalledVersion": "2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "HIGH",
+      "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-78408",
+      "PkgName": "libblkid1",
+      "InstalledVersion": "2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "HIGH",
+      "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-78409",
+      "PkgName": "libblkid1",
+      "InstalledVersion": "2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "HIGH",
+      "Title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-78410",
+      "PkgName": "libblkid1",
+      "InstalledVersion": "2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "HIGH",
+      "Title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-3184",
+      "PkgName": "libblkid1",
+      "InstalledVersion": "2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "util-linux: util-linux: Access control bypass due to improper hostname canonicalization",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-3184"
+    },
+    {
+      "VulnerabilityID": "CVE-2022-0563",
+      "PkgName": "libblkid1",
+      "InstalledVersion": "2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "util-linux: partial disclosure of arbitrary files in chfn and chsh when compiled with libreadline",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2022-0563"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-42250",
+      "PkgName": "libbz2-1.0",
+      "InstalledVersion": "1.0.8-6",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "bzip2: bzip2: Denial of Service in bzip2recover via a specially crafted file",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-42250"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-18374",
+      "PkgName": "libc-bin",
+      "InstalledVersion": "2.41-12+deb13u4",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "glibc: glibc: Heap buffer overflow via attacker-controlled fopen mode string",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-18374"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-19499",
+      "PkgName": "libc-bin",
+      "InstalledVersion": "2.41-12+deb13u4",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "glibc: Buffer Overflow in strfmon right-justification padding",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-19499"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-19542",
+      "PkgName": "libc-bin",
+      "InstalledVersion": "2.41-12+deb13u4",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "glibc: Fix out-of-bounds array write in tdelete",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-19542"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-5435",
+      "PkgName": "libc-bin",
+      "InstalledVersion": "2.41-12+deb13u4",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "glibc: glibc: Out-of-bounds write via TSIG record processing",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-5435"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-6238",
+      "PkgName": "libc-bin",
+      "InstalledVersion": "2.41-12+deb13u4",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "glibc: glibc: Application crash or uninitialized memory read via crafted DNS response",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-6238"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-6368",
+      "PkgName": "libc-bin",
+      "InstalledVersion": "2.41-12+deb13u4",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "glibc: glibc: Process abort due to invalid memory in wordexp",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-6368"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-6791",
+      "PkgName": "libc-bin",
+      "InstalledVersion": "2.41-12+deb13u4",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "glibc: Glibc: Denial of Service via stack exhaustion during tilde expansion",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-6791"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-77117",
+      "PkgName": "libc-bin",
+      "InstalledVersion": "2.41-12+deb13u4",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "glibc: Non-progress DoS in SHIFT_JISX0213 -&gt",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-77117"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-80489",
+      "PkgName": "libc-bin",
+      "InstalledVersion": "2.41-12+deb13u4",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "glibc: Non-progress DoS in EUC_JISX0213 -> UCS-4 conversion state",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-80489"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-8674",
+      "PkgName": "libc-bin",
+      "InstalledVersion": "2.41-12+deb13u4",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "glibc: glibc DNS stub resolver: Denial of Service via long search domain in configuration",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-8674"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-86805",
+      "PkgName": "libc-bin",
+      "InstalledVersion": "2.41-12+deb13u4",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "glibc: glibc: Privilege escalation and arbitrary code execution via TOCTOU race condition in dynamic loader",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-86805"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-89092",
+      "PkgName": "libc-bin",
+      "InstalledVersion": "2.41-12+deb13u4",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "glibc: nscd stack overflow leads to degraded DNS resolution",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-89092"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-95818",
+      "PkgName": "libc-bin",
+      "InstalledVersion": "2.41-12+deb13u4",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "glibc: glibc: Local attacker can cause denial of service and information disclosure via stack-based buffer overflow.",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-95818"
+    },
+    {
+      "VulnerabilityID": "CVE-2010-4756",
+      "PkgName": "libc-bin",
+      "InstalledVersion": "2.41-12+deb13u4",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "glibc: glob implementation can cause excessive CPU and memory consumption due to crafted glob expressions",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2010-4756"
+    },
+    {
+      "VulnerabilityID": "CVE-2018-20796",
+      "PkgName": "libc-bin",
+      "InstalledVersion": "2.41-12+deb13u4",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "glibc: uncontrolled recursion in function check_dst_limits_calc_pos_1 in posix/regexec.c",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2018-20796"
+    },
+    {
+      "VulnerabilityID": "CVE-2019-1010022",
+      "PkgName": "libc-bin",
+      "InstalledVersion": "2.41-12+deb13u4",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "glibc: stack guard protection bypass",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2019-1010022"
+    },
+    {
+      "VulnerabilityID": "CVE-2019-1010023",
+      "PkgName": "libc-bin",
+      "InstalledVersion": "2.41-12+deb13u4",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "glibc: running ldd on malicious ELF leads to code execution because of wrong size computation",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2019-1010023"
+    },
+    {
+      "VulnerabilityID": "CVE-2019-1010024",
+      "PkgName": "libc-bin",
+      "InstalledVersion": "2.41-12+deb13u4",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "glibc: ASLR bypass using cache of thread stack and heap",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2019-1010024"
+    },
+    {
+      "VulnerabilityID": "CVE-2019-1010025",
+      "PkgName": "libc-bin",
+      "InstalledVersion": "2.41-12+deb13u4",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "glibc: information disclosure of heap addresses of pthread_created thread",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2019-1010025"
+    },
+    {
+      "VulnerabilityID": "CVE-2019-9192",
+      "PkgName": "libc-bin",
+      "InstalledVersion": "2.41-12+deb13u4",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "glibc: uncontrolled recursion in function check_dst_limits_calc_pos_1 in posix/regexec.c",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2019-9192"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-97399",
+      "PkgName": "libc-bin",
+      "InstalledVersion": "2.41-12+deb13u4",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "glibc: glibc: Denial of Service via out-of-bounds read in strncasecmp",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97399"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-18374",
+      "PkgName": "libc6",
+      "InstalledVersion": "2.41-12+deb13u4",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "glibc: glibc: Heap buffer overflow via attacker-controlled fopen mode string",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-18374"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-19499",
+      "PkgName": "libc6",
+      "InstalledVersion": "2.41-12+deb13u4",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "glibc: Buffer Overflow in strfmon right-justification padding",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-19499"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-19542",
+      "PkgName": "libc6",
+      "InstalledVersion": "2.41-12+deb13u4",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "glibc: Fix out-of-bounds array write in tdelete",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-19542"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-5435",
+      "PkgName": "libc6",
+      "InstalledVersion": "2.41-12+deb13u4",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "glibc: glibc: Out-of-bounds write via TSIG record processing",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-5435"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-6238",
+      "PkgName": "libc6",
+      "InstalledVersion": "2.41-12+deb13u4",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "glibc: glibc: Application crash or uninitialized memory read via crafted DNS response",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-6238"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-6368",
+      "PkgName": "libc6",
+      "InstalledVersion": "2.41-12+deb13u4",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "glibc: glibc: Process abort due to invalid memory in wordexp",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-6368"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-6791",
+      "PkgName": "libc6",
+      "InstalledVersion": "2.41-12+deb13u4",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "glibc: Glibc: Denial of Service via stack exhaustion during tilde expansion",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-6791"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-77117",
+      "PkgName": "libc6",
+      "InstalledVersion": "2.41-12+deb13u4",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "glibc: Non-progress DoS in SHIFT_JISX0213 -&gt",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-77117"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-80489",
+      "PkgName": "libc6",
+      "InstalledVersion": "2.41-12+deb13u4",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "glibc: Non-progress DoS in EUC_JISX0213 -> UCS-4 conversion state",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-80489"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-8674",
+      "PkgName": "libc6",
+      "InstalledVersion": "2.41-12+deb13u4",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "glibc: glibc DNS stub resolver: Denial of Service via long search domain in configuration",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-8674"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-86805",
+      "PkgName": "libc6",
+      "InstalledVersion": "2.41-12+deb13u4",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "glibc: glibc: Privilege escalation and arbitrary code execution via TOCTOU race condition in dynamic loader",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-86805"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-89092",
+      "PkgName": "libc6",
+      "InstalledVersion": "2.41-12+deb13u4",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "glibc: nscd stack overflow leads to degraded DNS resolution",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-89092"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-95818",
+      "PkgName": "libc6",
+      "InstalledVersion": "2.41-12+deb13u4",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "glibc: glibc: Local attacker can cause denial of service and information disclosure via stack-based buffer overflow.",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-95818"
+    },
+    {
+      "VulnerabilityID": "CVE-2010-4756",
+      "PkgName": "libc6",
+      "InstalledVersion": "2.41-12+deb13u4",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "glibc: glob implementation can cause excessive CPU and memory consumption due to crafted glob expressions",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2010-4756"
+    },
+    {
+      "VulnerabilityID": "CVE-2018-20796",
+      "PkgName": "libc6",
+      "InstalledVersion": "2.41-12+deb13u4",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "glibc: uncontrolled recursion in function check_dst_limits_calc_pos_1 in posix/regexec.c",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2018-20796"
+    },
+    {
+      "VulnerabilityID": "CVE-2019-1010022",
+      "PkgName": "libc6",
+      "InstalledVersion": "2.41-12+deb13u4",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "glibc: stack guard protection bypass",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2019-1010022"
+    },
+    {
+      "VulnerabilityID": "CVE-2019-1010023",
+      "PkgName": "libc6",
+      "InstalledVersion": "2.41-12+deb13u4",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "glibc: running ldd on malicious ELF leads to code execution because of wrong size computation",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2019-1010023"
+    },
+    {
+      "VulnerabilityID": "CVE-2019-1010024",
+      "PkgName": "libc6",
+      "InstalledVersion": "2.41-12+deb13u4",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "glibc: ASLR bypass using cache of thread stack and heap",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2019-1010024"
+    },
+    {
+      "VulnerabilityID": "CVE-2019-1010025",
+      "PkgName": "libc6",
+      "InstalledVersion": "2.41-12+deb13u4",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "glibc: information disclosure of heap addresses of pthread_created thread",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2019-1010025"
+    },
+    {
+      "VulnerabilityID": "CVE-2019-9192",
+      "PkgName": "libc6",
+      "InstalledVersion": "2.41-12+deb13u4",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "glibc: uncontrolled recursion in function check_dst_limits_calc_pos_1 in posix/regexec.c",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2019-9192"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-97399",
+      "PkgName": "libc6",
+      "InstalledVersion": "2.41-12+deb13u4",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "glibc: glibc: Denial of Service via out-of-bounds read in strncasecmp",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97399"
+    },
+    {
+      "VulnerabilityID": "CVE-2024-25260",
+      "PkgName": "libelf1t64",
+      "InstalledVersion": "0.192-4",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "elfutils: global-buffer-overflow exists in the function ebl_machine_flag_name in eblmachineflagname.c",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-25260"
+    },
+    {
+      "VulnerabilityID": "CVE-2025-1352",
+      "PkgName": "libelf1t64",
+      "InstalledVersion": "0.192-4",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "elfutils: GNU elfutils eu-readelf libdw_alloc.c __libdw_thread_tail memory corruption",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-1352"
+    },
+    {
+      "VulnerabilityID": "CVE-2025-1365",
+      "PkgName": "libelf1t64",
+      "InstalledVersion": "0.192-4",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "elfutils: GNU elfutils eu-readelf readelf.c process_symtab buffer overflow",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-1365"
+    },
+    {
+      "VulnerabilityID": "CVE-2025-1371",
+      "PkgName": "libelf1t64",
+      "InstalledVersion": "0.192-4",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "elfutils: GNU elfutils eu-read readelf.c handle_dynamic_symtab null pointer dereference",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-1371"
+    },
+    {
+      "VulnerabilityID": "CVE-2025-1372",
+      "PkgName": "libelf1t64",
+      "InstalledVersion": "0.192-4",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "elfutils: GNU elfutils eu-readelf readelf.c print_string_section buffer overflow",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-1372"
+    },
+    {
+      "VulnerabilityID": "CVE-2025-1376",
+      "PkgName": "libelf1t64",
+      "InstalledVersion": "0.192-4",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "elfutils: GNU elfutils eu-strip elf_strptr.c elf_strptr denial of service",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-1376"
+    },
+    {
+      "VulnerabilityID": "CVE-2025-1377",
+      "PkgName": "libelf1t64",
+      "InstalledVersion": "0.192-4",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "elfutils: GNU elfutils eu-strip strip.c gelf_getsymshndx denial of service",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-1377"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-102010",
+      "PkgName": "libgcc-s1",
+      "InstalledVersion": "14.2.0-19",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "gcc-toolset-15-gcc: gcc: gcc-toolset-16: gcc: Denial of Service via use-after-free in binary heap erase_if",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-102010"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-95619",
+      "PkgName": "libgcc-s1",
+      "InstalledVersion": "14.2.0-19",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "gcc: libstdc++ integer overflow in `new` operator",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-95619"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-107708",
+      "PkgName": "libgssapi-krb5-2",
+      "InstalledVersion": "1.21.3-5+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "krb5: krb5: Denial of Service via malformed PAC in S4U2Proxy requests",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107708"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-107778",
+      "PkgName": "libgssapi-krb5-2",
+      "InstalledVersion": "1.21.3-5+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "krb5: krb5: Denial of Service via crafted forwarded credentials",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107778"
+    },
+    {
+      "VulnerabilityID": "CVE-2018-5709",
+      "PkgName": "libgssapi-krb5-2",
+      "InstalledVersion": "1.21.3-5+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "krb5: integer overflow in dbentry->n_key_data in kadmin/dbutil/dump.c",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2018-5709"
+    },
+    {
+      "VulnerabilityID": "CVE-2024-26458",
+      "PkgName": "libgssapi-krb5-2",
+      "InstalledVersion": "1.21.3-5+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "krb5: Memory leak at /krb5/src/lib/rpc/pmap_rmt.c",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-26458"
+    },
+    {
+      "VulnerabilityID": "CVE-2024-26461",
+      "PkgName": "libgssapi-krb5-2",
+      "InstalledVersion": "1.21.3-5+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "krb5: Memory leak at /krb5/src/lib/gssapi/krb5/k5sealv3.c",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-26461"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-11850",
+      "PkgName": "libgssapi-krb5-2",
+      "InstalledVersion": "1.21.3-5+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "krb5: krb5: integer underflow in berval2tl_data() leads to heap out-of-bounds read",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-11850"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-107708",
+      "PkgName": "libk5crypto3",
+      "InstalledVersion": "1.21.3-5+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "krb5: krb5: Denial of Service via malformed PAC in S4U2Proxy requests",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107708"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-107778",
+      "PkgName": "libk5crypto3",
+      "InstalledVersion": "1.21.3-5+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "krb5: krb5: Denial of Service via crafted forwarded credentials",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107778"
+    },
+    {
+      "VulnerabilityID": "CVE-2018-5709",
+      "PkgName": "libk5crypto3",
+      "InstalledVersion": "1.21.3-5+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "krb5: integer overflow in dbentry->n_key_data in kadmin/dbutil/dump.c",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2018-5709"
+    },
+    {
+      "VulnerabilityID": "CVE-2024-26458",
+      "PkgName": "libk5crypto3",
+      "InstalledVersion": "1.21.3-5+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "krb5: Memory leak at /krb5/src/lib/rpc/pmap_rmt.c",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-26458"
+    },
+    {
+      "VulnerabilityID": "CVE-2024-26461",
+      "PkgName": "libk5crypto3",
+      "InstalledVersion": "1.21.3-5+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "krb5: Memory leak at /krb5/src/lib/gssapi/krb5/k5sealv3.c",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-26461"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-11850",
+      "PkgName": "libk5crypto3",
+      "InstalledVersion": "1.21.3-5+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "krb5: krb5: integer underflow in berval2tl_data() leads to heap out-of-bounds read",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-11850"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-107708",
+      "PkgName": "libkrb5-3",
+      "InstalledVersion": "1.21.3-5+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "krb5: krb5: Denial of Service via malformed PAC in S4U2Proxy requests",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107708"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-107778",
+      "PkgName": "libkrb5-3",
+      "InstalledVersion": "1.21.3-5+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "krb5: krb5: Denial of Service via crafted forwarded credentials",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107778"
+    },
+    {
+      "VulnerabilityID": "CVE-2018-5709",
+      "PkgName": "libkrb5-3",
+      "InstalledVersion": "1.21.3-5+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "krb5: integer overflow in dbentry->n_key_data in kadmin/dbutil/dump.c",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2018-5709"
+    },
+    {
+      "VulnerabilityID": "CVE-2024-26458",
+      "PkgName": "libkrb5-3",
+      "InstalledVersion": "1.21.3-5+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "krb5: Memory leak at /krb5/src/lib/rpc/pmap_rmt.c",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-26458"
+    },
+    {
+      "VulnerabilityID": "CVE-2024-26461",
+      "PkgName": "libkrb5-3",
+      "InstalledVersion": "1.21.3-5+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "krb5: Memory leak at /krb5/src/lib/gssapi/krb5/k5sealv3.c",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-26461"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-11850",
+      "PkgName": "libkrb5-3",
+      "InstalledVersion": "1.21.3-5+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "krb5: krb5: integer underflow in berval2tl_data() leads to heap out-of-bounds read",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-11850"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-107708",
+      "PkgName": "libkrb5support0",
+      "InstalledVersion": "1.21.3-5+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "krb5: krb5: Denial of Service via malformed PAC in S4U2Proxy requests",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107708"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-107778",
+      "PkgName": "libkrb5support0",
+      "InstalledVersion": "1.21.3-5+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "krb5: krb5: Denial of Service via crafted forwarded credentials",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107778"
+    },
+    {
+      "VulnerabilityID": "CVE-2018-5709",
+      "PkgName": "libkrb5support0",
+      "InstalledVersion": "1.21.3-5+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "krb5: integer overflow in dbentry->n_key_data in kadmin/dbutil/dump.c",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2018-5709"
+    },
+    {
+      "VulnerabilityID": "CVE-2024-26458",
+      "PkgName": "libkrb5support0",
+      "InstalledVersion": "1.21.3-5+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "krb5: Memory leak at /krb5/src/lib/rpc/pmap_rmt.c",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-26458"
+    },
+    {
+      "VulnerabilityID": "CVE-2024-26461",
+      "PkgName": "libkrb5support0",
+      "InstalledVersion": "1.21.3-5+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "krb5: Memory leak at /krb5/src/lib/gssapi/krb5/k5sealv3.c",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-26461"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-11850",
+      "PkgName": "libkrb5support0",
+      "InstalledVersion": "1.21.3-5+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "krb5: krb5: integer underflow in berval2tl_data() leads to heap out-of-bounds read",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-11850"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-76642",
+      "PkgName": "liblastlog2-2",
+      "InstalledVersion": "2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "HIGH",
+      "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-78408",
+      "PkgName": "liblastlog2-2",
+      "InstalledVersion": "2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "HIGH",
+      "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-78409",
+      "PkgName": "liblastlog2-2",
+      "InstalledVersion": "2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "HIGH",
+      "Title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-78410",
+      "PkgName": "liblastlog2-2",
+      "InstalledVersion": "2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "HIGH",
+      "Title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-3184",
+      "PkgName": "liblastlog2-2",
+      "InstalledVersion": "2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "util-linux: util-linux: Access control bypass due to improper hostname canonicalization",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-3184"
+    },
+    {
+      "VulnerabilityID": "CVE-2022-0563",
+      "PkgName": "liblastlog2-2",
+      "InstalledVersion": "2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "util-linux: partial disclosure of arbitrary files in chfn and chsh when compiled with libreadline",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2022-0563"
+    },
+    {
+      "VulnerabilityID": "CVE-2015-3276",
+      "PkgName": "libldap2",
+      "InstalledVersion": "2.6.10+dfsg-1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "openldap: incorrect multi-keyword mode cipherstring parsing",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2015-3276"
+    },
+    {
+      "VulnerabilityID": "CVE-2017-14159",
+      "PkgName": "libldap2",
+      "InstalledVersion": "2.6.10+dfsg-1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "openldap: Privilege escalation via PID file manipulation",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2017-14159"
+    },
+    {
+      "VulnerabilityID": "CVE-2017-17740",
+      "PkgName": "libldap2",
+      "InstalledVersion": "2.6.10+dfsg-1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "openldap: contrib/slapd-modules/nops/nops.c attempts to free stack buffer allowing remote attackers to cause a denial of service",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2017-17740"
+    },
+    {
+      "VulnerabilityID": "CVE-2020-15719",
+      "PkgName": "libldap2",
+      "InstalledVersion": "2.6.10+dfsg-1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "openldap: Certificate validation incorrectly matches name against CN-ID",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2020-15719"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-22185",
+      "PkgName": "libldap2",
+      "InstalledVersion": "2.6.10+dfsg-1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "OpenLDAP: OpenLDAP LMDB: Denial of Service and Information Disclosure via Heap Buffer Underflow",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-22185"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-76642",
+      "PkgName": "libmount1",
+      "InstalledVersion": "2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "HIGH",
+      "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-78408",
+      "PkgName": "libmount1",
+      "InstalledVersion": "2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "HIGH",
+      "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-78409",
+      "PkgName": "libmount1",
+      "InstalledVersion": "2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "HIGH",
+      "Title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-78410",
+      "PkgName": "libmount1",
+      "InstalledVersion": "2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "HIGH",
+      "Title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-3184",
+      "PkgName": "libmount1",
+      "InstalledVersion": "2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "util-linux: util-linux: Access control bypass due to improper hostname canonicalization",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-3184"
+    },
+    {
+      "VulnerabilityID": "CVE-2022-0563",
+      "PkgName": "libmount1",
+      "InstalledVersion": "2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "util-linux: partial disclosure of arbitrary files in chfn and chsh when compiled with libreadline",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2022-0563"
+    },
+    {
+      "VulnerabilityID": "CVE-2025-69720",
+      "PkgName": "libncursesw6",
+      "InstalledVersion": "6.5+20250216-2",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "HIGH",
+      "Title": "ncurses: ncurses: Buffer overflow vulnerability may lead to arbitrary code execution.",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-69720"
+    },
+    {
+      "VulnerabilityID": "CVE-2025-6141",
+      "PkgName": "libncursesw6",
+      "InstalledVersion": "6.5+20250216-2",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "gnu-ncurses: ncurses Stack Buffer Overflow",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-6141"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-54411",
+      "PkgName": "libpam-modules",
+      "InstalledVersion": "1.7.0-5",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "linux-pam: Plaintext password recovery via timing discrepancy in pam_userdb module",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-54411"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-54411",
+      "PkgName": "libpam-modules-bin",
+      "InstalledVersion": "1.7.0-5",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "linux-pam: Plaintext password recovery via timing discrepancy in pam_userdb module",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-54411"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-54411",
+      "PkgName": "libpam-runtime",
+      "InstalledVersion": "1.7.0-5",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "linux-pam: Plaintext password recovery via timing discrepancy in pam_userdb module",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-54411"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-54411",
+      "PkgName": "libpam0g",
+      "InstalledVersion": "1.7.0-5",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "linux-pam: Plaintext password recovery via timing discrepancy in pam_userdb module",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-54411"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-107161",
+      "PkgName": "libsasl2-2",
+      "InstalledVersion": "2.1.28+dfsg1-9",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "cyrus-sasl: Heap buffer overflow in cyrus-sasl add_to_challenge() allows malicious server to crash or compromise DIGEST-MD5 clients",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107161"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-107161",
+      "PkgName": "libsasl2-modules-db",
+      "InstalledVersion": "2.1.28+dfsg1-9",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "cyrus-sasl: Heap buffer overflow in cyrus-sasl add_to_challenge() allows malicious server to crash or compromise DIGEST-MD5 clients",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107161"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-76642",
+      "PkgName": "libsmartcols1",
+      "InstalledVersion": "2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "HIGH",
+      "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-78408",
+      "PkgName": "libsmartcols1",
+      "InstalledVersion": "2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "HIGH",
+      "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-78409",
+      "PkgName": "libsmartcols1",
+      "InstalledVersion": "2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "HIGH",
+      "Title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-78410",
+      "PkgName": "libsmartcols1",
+      "InstalledVersion": "2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "HIGH",
+      "Title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-3184",
+      "PkgName": "libsmartcols1",
+      "InstalledVersion": "2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "util-linux: util-linux: Access control bypass due to improper hostname canonicalization",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-3184"
+    },
+    {
+      "VulnerabilityID": "CVE-2022-0563",
+      "PkgName": "libsmartcols1",
+      "InstalledVersion": "2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "util-linux: partial disclosure of arbitrary files in chfn and chsh when compiled with libreadline",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2022-0563"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-50812",
+      "PkgName": "libsqlite3-0",
+      "InstalledVersion": "3.46.1-7+deb13u2",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "sqlite: SQLite: Denial of Service via malformed changeset in Session Extension",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-50812"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-50813",
+      "PkgName": "libsqlite3-0",
+      "InstalledVersion": "3.46.1-7+deb13u2",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "sqlite: SQLite: Information disclosure via Session Extension changeset merge path",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-50813"
+    },
+    {
+      "VulnerabilityID": "CVE-2021-45346",
+      "PkgName": "libsqlite3-0",
+      "InstalledVersion": "3.46.1-7+deb13u2",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "sqlite: crafted SQL query allows a malicious user to obtain sensitive information",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2021-45346"
+    },
+    {
+      "VulnerabilityID": "CVE-2025-70873",
+      "PkgName": "libsqlite3-0",
+      "InstalledVersion": "3.46.1-7+deb13u2",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "sqlite: SQLite: Information Disclosure via Crafted ZIP File",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-70873"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-102010",
+      "PkgName": "libstdc++6",
+      "InstalledVersion": "14.2.0-19",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "gcc-toolset-15-gcc: gcc: gcc-toolset-16: gcc: Denial of Service via use-after-free in binary heap erase_if",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-102010"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-95619",
+      "PkgName": "libstdc++6",
+      "InstalledVersion": "14.2.0-19",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "gcc: libstdc++ integer overflow in `new` operator",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-95619"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-16742",
+      "PkgName": "libsystemd0",
+      "InstalledVersion": "257.13-1~deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "HIGH",
+      "Title": "systemd: systemd-homed: Local privilege escalation via missing home-record signature verification",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-16742"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-15059",
+      "PkgName": "libsystemd0",
+      "InstalledVersion": "257.13-1~deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "systemd: systemd-oomd: Unprivileged users can terminate arbitrary processes via IPC API",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-15059"
+    },
+    {
+      "VulnerabilityID": "CVE-2013-4392",
+      "PkgName": "libsystemd0",
+      "InstalledVersion": "257.13-1~deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "systemd: TOCTOU race condition when updating file permissions and SELinux security contexts",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2013-4392"
+    },
+    {
+      "VulnerabilityID": "CVE-2023-31437",
+      "PkgName": "libsystemd0",
+      "InstalledVersion": "257.13-1~deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "An issue was discovered in systemd 253. An attacker can modify a seale ...",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2023-31437"
+    },
+    {
+      "VulnerabilityID": "CVE-2023-31438",
+      "PkgName": "libsystemd0",
+      "InstalledVersion": "257.13-1~deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "An issue was discovered in systemd 253. An attacker can truncate a sea ...",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2023-31438"
+    },
+    {
+      "VulnerabilityID": "CVE-2023-31439",
+      "PkgName": "libsystemd0",
+      "InstalledVersion": "257.13-1~deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "An issue was discovered in systemd 253. An attacker can modify the con ...",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2023-31439"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-40228",
+      "PkgName": "libsystemd0",
+      "InstalledVersion": "257.13-1~deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "systemd: systemd-journald: Unintended output to user terminals via logger command",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-40228"
+    },
+    {
+      "VulnerabilityID": "CVE-2025-69720",
+      "PkgName": "libtinfo6",
+      "InstalledVersion": "6.5+20250216-2",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "HIGH",
+      "Title": "ncurses: ncurses: Buffer overflow vulnerability may lead to arbitrary code execution.",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-69720"
+    },
+    {
+      "VulnerabilityID": "CVE-2025-6141",
+      "PkgName": "libtinfo6",
+      "InstalledVersion": "6.5+20250216-2",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "gnu-ncurses: ncurses Stack Buffer Overflow",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-6141"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-85231",
+      "PkgName": "libtirpc-common",
+      "InstalledVersion": "1.3.6+ds-1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "libtirpc: libtirpc: Denial of service via unbounded memory allocation during RPCSEC_GSS decoding",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-85231"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-85977",
+      "PkgName": "libtirpc-common",
+      "InstalledVersion": "1.3.6+ds-1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "libtirpc: libtirpc: Denial of Service via unbounded memory allocation during portmapper response decoding",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-85977"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-85231",
+      "PkgName": "libtirpc3t64",
+      "InstalledVersion": "1.3.6+ds-1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "libtirpc: libtirpc: Denial of service via unbounded memory allocation during RPCSEC_GSS decoding",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-85231"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-85977",
+      "PkgName": "libtirpc3t64",
+      "InstalledVersion": "1.3.6+ds-1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "libtirpc: libtirpc: Denial of Service via unbounded memory allocation during portmapper response decoding",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-85977"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-16742",
+      "PkgName": "libudev1",
+      "InstalledVersion": "257.13-1~deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "HIGH",
+      "Title": "systemd: systemd-homed: Local privilege escalation via missing home-record signature verification",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-16742"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-15059",
+      "PkgName": "libudev1",
+      "InstalledVersion": "257.13-1~deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "systemd: systemd-oomd: Unprivileged users can terminate arbitrary processes via IPC API",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-15059"
+    },
+    {
+      "VulnerabilityID": "CVE-2013-4392",
+      "PkgName": "libudev1",
+      "InstalledVersion": "257.13-1~deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "systemd: TOCTOU race condition when updating file permissions and SELinux security contexts",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2013-4392"
+    },
+    {
+      "VulnerabilityID": "CVE-2023-31437",
+      "PkgName": "libudev1",
+      "InstalledVersion": "257.13-1~deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "An issue was discovered in systemd 253. An attacker can modify a seale ...",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2023-31437"
+    },
+    {
+      "VulnerabilityID": "CVE-2023-31438",
+      "PkgName": "libudev1",
+      "InstalledVersion": "257.13-1~deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "An issue was discovered in systemd 253. An attacker can truncate a sea ...",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2023-31438"
+    },
+    {
+      "VulnerabilityID": "CVE-2023-31439",
+      "PkgName": "libudev1",
+      "InstalledVersion": "257.13-1~deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "An issue was discovered in systemd 253. An attacker can modify the con ...",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2023-31439"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-40228",
+      "PkgName": "libudev1",
+      "InstalledVersion": "257.13-1~deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "systemd: systemd-journald: Unintended output to user terminals via logger command",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-40228"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-76642",
+      "PkgName": "libuuid1",
+      "InstalledVersion": "2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "HIGH",
+      "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-78408",
+      "PkgName": "libuuid1",
+      "InstalledVersion": "2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "HIGH",
+      "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-78409",
+      "PkgName": "libuuid1",
+      "InstalledVersion": "2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "HIGH",
+      "Title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-78410",
+      "PkgName": "libuuid1",
+      "InstalledVersion": "2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "HIGH",
+      "Title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-3184",
+      "PkgName": "libuuid1",
+      "InstalledVersion": "2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "util-linux: util-linux: Access control bypass due to improper hostname canonicalization",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-3184"
+    },
+    {
+      "VulnerabilityID": "CVE-2022-0563",
+      "PkgName": "libuuid1",
+      "InstalledVersion": "2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "util-linux: partial disclosure of arbitrary files in chfn and chsh when compiled with libreadline",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2022-0563"
+    },
+    {
+      "VulnerabilityID": "CVE-2012-2663",
+      "PkgName": "libxtables12",
+      "InstalledVersion": "1.8.11-2",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "iptables: --syn flag bypass",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2012-2663"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-76642",
+      "PkgName": "login",
+      "InstalledVersion": "1:4.16.0-2+really2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "HIGH",
+      "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-78408",
+      "PkgName": "login",
+      "InstalledVersion": "1:4.16.0-2+really2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "HIGH",
+      "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-78409",
+      "PkgName": "login",
+      "InstalledVersion": "1:4.16.0-2+really2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "HIGH",
+      "Title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-78410",
+      "PkgName": "login",
+      "InstalledVersion": "1:4.16.0-2+really2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "HIGH",
+      "Title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-3184",
+      "PkgName": "login",
+      "InstalledVersion": "1:4.16.0-2+really2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "util-linux: util-linux: Access control bypass due to improper hostname canonicalization",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-3184"
+    },
+    {
+      "VulnerabilityID": "CVE-2022-0563",
+      "PkgName": "login",
+      "InstalledVersion": "1:4.16.0-2+really2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "util-linux: partial disclosure of arbitrary files in chfn and chsh when compiled with libreadline",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2022-0563"
+    },
+    {
+      "VulnerabilityID": "CVE-2007-5686",
+      "PkgName": "login.defs",
+      "InstalledVersion": "1:4.17.4-2",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "initscripts in rPath Linux 1 sets insecure permissions for the /var/lo ...",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2007-5686"
+    },
+    {
+      "VulnerabilityID": "CVE-2024-56433",
+      "PkgName": "login.defs",
+      "InstalledVersion": "1:4.17.4-2",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "shadow-utils: Default subordinate ID configuration in /etc/login.defs could lead to compromise",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-56433"
+    },
+    {
+      "VulnerabilityID": "TEMP-0628843-DBAD28",
+      "PkgName": "login.defs",
+      "InstalledVersion": "1:4.17.4-2",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "[more related to CVE-2005-4890]",
+      "PrimaryURL": "https://security-tracker.debian.org/tracker/TEMP-0628843-DBAD28"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-76642",
+      "PkgName": "mount",
+      "InstalledVersion": "2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "HIGH",
+      "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-78408",
+      "PkgName": "mount",
+      "InstalledVersion": "2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "HIGH",
+      "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-78409",
+      "PkgName": "mount",
+      "InstalledVersion": "2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "HIGH",
+      "Title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-78410",
+      "PkgName": "mount",
+      "InstalledVersion": "2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "HIGH",
+      "Title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-3184",
+      "PkgName": "mount",
+      "InstalledVersion": "2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "util-linux: util-linux: Access control bypass due to improper hostname canonicalization",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-3184"
+    },
+    {
+      "VulnerabilityID": "CVE-2022-0563",
+      "PkgName": "mount",
+      "InstalledVersion": "2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "util-linux: partial disclosure of arbitrary files in chfn and chsh when compiled with libreadline",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2022-0563"
+    },
+    {
+      "VulnerabilityID": "CVE-2025-69720",
+      "PkgName": "ncurses-base",
+      "InstalledVersion": "6.5+20250216-2",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "HIGH",
+      "Title": "ncurses: ncurses: Buffer overflow vulnerability may lead to arbitrary code execution.",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-69720"
+    },
+    {
+      "VulnerabilityID": "CVE-2025-6141",
+      "PkgName": "ncurses-base",
+      "InstalledVersion": "6.5+20250216-2",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "gnu-ncurses: ncurses Stack Buffer Overflow",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-6141"
+    },
+    {
+      "VulnerabilityID": "CVE-2025-69720",
+      "PkgName": "ncurses-bin",
+      "InstalledVersion": "6.5+20250216-2",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "HIGH",
+      "Title": "ncurses: ncurses: Buffer overflow vulnerability may lead to arbitrary code execution.",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-69720"
+    },
+    {
+      "VulnerabilityID": "CVE-2025-6141",
+      "PkgName": "ncurses-bin",
+      "InstalledVersion": "6.5+20250216-2",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "gnu-ncurses: ncurses Stack Buffer Overflow",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-6141"
+    },
+    {
+      "VulnerabilityID": "CVE-2009-4487",
+      "PkgName": "nginx",
+      "InstalledVersion": "1.26.3-3+deb13u10",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "nginx: Absent sanitation of escape sequences in web server log",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2009-4487"
+    },
+    {
+      "VulnerabilityID": "CVE-2013-0337",
+      "PkgName": "nginx",
+      "InstalledVersion": "1.26.3-3+deb13u10",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "The default configuration of nginx, possibly 1.3.13 and earlier, uses  ...",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2013-0337"
+    },
+    {
+      "VulnerabilityID": "CVE-2009-4487",
+      "PkgName": "nginx-common",
+      "InstalledVersion": "1.26.3-3+deb13u10",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "nginx: Absent sanitation of escape sequences in web server log",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2009-4487"
+    },
+    {
+      "VulnerabilityID": "CVE-2013-0337",
+      "PkgName": "nginx-common",
+      "InstalledVersion": "1.26.3-3+deb13u10",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "The default configuration of nginx, possibly 1.3.13 and earlier, uses  ...",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2013-0337"
+    },
+    {
+      "VulnerabilityID": "CVE-2009-4487",
+      "PkgName": "nginx-light",
+      "InstalledVersion": "1.26.3-3+deb13u10",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "nginx: Absent sanitation of escape sequences in web server log",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2009-4487"
+    },
+    {
+      "VulnerabilityID": "CVE-2013-0337",
+      "PkgName": "nginx-light",
+      "InstalledVersion": "1.26.3-3+deb13u10",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "The default configuration of nginx, possibly 1.3.13 and earlier, uses  ...",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2013-0337"
+    },
+    {
+      "VulnerabilityID": "CVE-2007-5686",
+      "PkgName": "passwd",
+      "InstalledVersion": "1:4.17.4-2",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "initscripts in rPath Linux 1 sets insecure permissions for the /var/lo ...",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2007-5686"
+    },
+    {
+      "VulnerabilityID": "CVE-2024-56433",
+      "PkgName": "passwd",
+      "InstalledVersion": "1:4.17.4-2",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "shadow-utils: Default subordinate ID configuration in /etc/login.defs could lead to compromise",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-56433"
+    },
+    {
+      "VulnerabilityID": "TEMP-0628843-DBAD28",
+      "PkgName": "passwd",
+      "InstalledVersion": "1:4.17.4-2",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "[more related to CVE-2005-4890]",
+      "PrimaryURL": "https://security-tracker.debian.org/tracker/TEMP-0628843-DBAD28"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-9538",
+      "PkgName": "perl-base",
+      "InstalledVersion": "5.40.1-6+deb13u1",
+      "FixedVersion": null,
+      "Status": "fix_deferred",
+      "Severity": "HIGH",
+      "Title": "perl-Archive-Tar: perl-Archive-Tar: Denial of Service via crafted tar header with large entry size",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-9538"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-15534",
+      "PkgName": "perl-base",
+      "InstalledVersion": "5.40.1-6+deb13u1",
+      "FixedVersion": null,
+      "Status": "fix_deferred",
+      "Severity": "MEDIUM",
+      "Title": "perl: Perl: Arbitrary code execution via out-of-bounds memory access in regular expression engine.",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-15534"
+    },
+    {
+      "VulnerabilityID": "CVE-2011-4116",
+      "PkgName": "perl-base",
+      "InstalledVersion": "5.40.1-6+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "perl: File:: Temp insecure temporary file handling",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2011-4116"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-82560",
+      "PkgName": "perl-base",
+      "InstalledVersion": "5.40.1-6+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "UNKNOWN",
+      "Title": "Pod::Text versions before 6.1.1 for Perl allow CPU and memory exhausti ...",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-82560"
+    },
+    {
+      "VulnerabilityID": "TEMP-0517018-A83CE6",
+      "PkgName": "sysvinit-utils",
+      "InstalledVersion": "3.14-4",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "[sysvinit: no-root option in expert installer exposes locally exploitable security flaw]",
+      "PrimaryURL": "https://security-tracker.debian.org/tracker/TEMP-0517018-A83CE6"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-18477",
+      "PkgName": "tar",
+      "InstalledVersion": "1.35+dfsg-3.1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "tar: tar: TOCTOU in incremental dumpdir 'X' rename handling allows restore path escape",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-18477"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-18508",
+      "PkgName": "tar",
+      "InstalledVersion": "1.35+dfsg-3.1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "tar: tar: --one-top-level hardlink targets not confined to top-level directory enabling arbitrary file overwrite",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-18508"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-5704",
+      "PkgName": "tar",
+      "InstalledVersion": "1.35+dfsg-3.1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "tar: tar: Hidden file injection via crafted archives",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-5704"
+    },
+    {
+      "VulnerabilityID": "CVE-2005-2541",
+      "PkgName": "tar",
+      "InstalledVersion": "1.35+dfsg-3.1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "tar: does not properly warn the user when extracting setuid or setgid files",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2005-2541"
+    },
+    {
+      "VulnerabilityID": "TEMP-0290435-0B57B5",
+      "PkgName": "tar",
+      "InstalledVersion": "1.35+dfsg-3.1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "[tar's rmt command may have undesired side effects]",
+      "PrimaryURL": "https://security-tracker.debian.org/tracker/TEMP-0290435-0B57B5"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-76642",
+      "PkgName": "util-linux",
+      "InstalledVersion": "2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "HIGH",
+      "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-78408",
+      "PkgName": "util-linux",
+      "InstalledVersion": "2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "HIGH",
+      "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-78409",
+      "PkgName": "util-linux",
+      "InstalledVersion": "2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "HIGH",
+      "Title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-78410",
+      "PkgName": "util-linux",
+      "InstalledVersion": "2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "HIGH",
+      "Title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-3184",
+      "PkgName": "util-linux",
+      "InstalledVersion": "2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "util-linux: util-linux: Access control bypass due to improper hostname canonicalization",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-3184"
+    },
+    {
+      "VulnerabilityID": "CVE-2022-0563",
+      "PkgName": "util-linux",
+      "InstalledVersion": "2.41.5-0+deb13u1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "LOW",
+      "Title": "util-linux: partial disclosure of arbitrary files in chfn and chsh when compiled with libreadline",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2022-0563"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-27171",
+      "PkgName": "zlib1g",
+      "InstalledVersion": "1:1.3.dfsg+really1.3.1-1+b1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "zlib: zlib: Denial of Service via infinite loop in CRC32 combine functions",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-27171"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-85091",
+      "PkgName": "zlib1g",
+      "InstalledVersion": "1:1.3.dfsg+really1.3.1-1+b1",
+      "FixedVersion": null,
+      "Status": "affected",
+      "Severity": "MEDIUM",
+      "Title": "zlib versions 1.3.1.2 through 1.3.2 contain a heap buffer overflow vul ...",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-85091"
+    }
+  ]
+}

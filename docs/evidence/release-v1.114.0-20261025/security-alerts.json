@@ -1,0 +1,14 @@
+{
+  "code_scanning": {
+    "verified": true,
+    "open_alerts": 2
+  },
+  "dependabot": {
+    "verified": true,
+    "open_alerts": 0
+  },
+  "secret_scanning": {
+    "verified": true,
+    "open_alerts": 0
+  }
+}

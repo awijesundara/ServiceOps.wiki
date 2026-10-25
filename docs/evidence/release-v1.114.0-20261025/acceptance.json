@@ -1,0 +1,62 @@
+{
+  "tag": "v1.114.0",
+  "helm_revision": 259,
+  "image": "ghcr.io/awijesundara/serviceops-server@sha256:73c8b9fbf76880ecc3d2006e1bf02dc9e283ae3a76b4d86479f592b8ceb91f67",
+  "schema": "20261023_0143",
+  "ready_deployments": [
+    "serviceops",
+    "serviceops-ai-worker",
+    "serviceops-events",
+    "serviceops-worker"
+  ],
+  "unchanged_bound_pvcs": 6,
+  "cloudflare_access_redirect_verified": true,
+  "new_pod_logs": [
+    {
+      "pod": "serviceops-7875f966f-jqldl",
+      "container": "serviceops",
+      "lines": 37,
+      "errors": 0,
+      "sha256": "5c21b7ba44692d0a72a76cf3460bdfb17a9181de9314e72919bc460fa86e4963"
+    },
+    {
+      "pod": "serviceops-7875f966f-jqldl",
+      "container": "static-edge",
+      "lines": 4,
+      "errors": 0,
+      "sha256": "abf7d87eaab720ab400fdd12dca8165d7cc324596dd92e6eca3a3a50feb2abde"
+    },
+    {
+      "pod": "serviceops-ai-worker-684dc476f8-b27t7",
+      "container": "ai",
+      "lines": 4,
+      "errors": 0,
+      "sha256": "35573d7fc89b0e4176db1a351f7fba944f71267eabcd0b5fab57105a0e96a245"
+    },
+    {
+      "pod": "serviceops-events-756b75d55-4xz7n",
+      "container": "events",
+      "lines": 3,
+      "errors": 0,
+      "sha256": "4c99a5413d3c2207b9ae567d9b5f59db6d1864d7e165eda61d15263a661e2f59"
+    },
+    {
+      "pod": "serviceops-worker-6595cc7f4f-f6p6g",
+      "container": "outbox",
+      "lines": 4,
+      "errors": 0,
+      "sha256": "da0871a1f638fd2d7df7aad716a7b00bf77b1eb06b0fadf6e39cc9a8637dd7ab"
+    }
+  ],
+  "backup": "/backups/serviceops-v1-114-0-20261025T013259Z.dump",
+  "runtime_files_verified": 732,
+  "tickets": 490,
+  "users": 1068,
+  "probes": {
+    "health": 200,
+    "ready": 200,
+    "live": 200
+  },
+  "source_mismatches": 0,
+  "helm_test": "Succeeded"
+}

@@ -1,6 +1,6 @@
 # ServiceOps
 
-[Project planning: backlog, timeline, plans, structure, program board, automation and forms](Project-Planning) · [Latest screenshots and verified delivery](Premium-Workspace-2026-10-18).
+[Project planning: backlog, timeline, plans, structure, program board, automation and forms](Project-Planning) · [Latest screenshots](Interface-Design-System-2026-10-24) · [Verified release v1.114.0](Release-v1.114.0-2026-10-25).
 
 **Self-hosted IT service management, from request to resolution.**
 

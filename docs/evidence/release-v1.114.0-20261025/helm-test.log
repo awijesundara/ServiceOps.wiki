@@ -1,0 +1,13 @@
+NAME: serviceops
+LAST DEPLOYED: Sun Oct 25 10:41:30 2026
+NAMESPACE: operations
+STATUS: deployed
+REVISION: 259
+DESCRIPTION: Upgrade complete
+TEST SUITE:     serviceops-health-test
+Last Started:   Sun Oct 25 10:43:47 2026
+Last Completed: Sun Oct 25 10:43:52 2026
+Phase:          Succeeded
+
+POD LOGS: serviceops-health-test (health)
+{"checks":{"audit_encryption":{"ok":true,"tenants_checked":1},"database":{"ok":true},"migrations":{"current":["20261023_0143"],"expected":["20261023_0143"],"ok":true},"uploads":{"ok":true,"path_configured":true},"worker":{"age_seconds":2.906292,"ok":true}},"status":"ready","version":"1.114.0"}

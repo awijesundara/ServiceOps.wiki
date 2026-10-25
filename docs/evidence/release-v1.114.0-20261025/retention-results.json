@@ -1,0 +1,7 @@
+{
+  "performed": false,
+  "reason": "Automatic approval review rejected deletion without specific user authorization; approval requested.",
+  "older_releases_preserved": 12,
+  "older_tags_preserved": 12,
+  "ghcr_packages_preserved": true
+}

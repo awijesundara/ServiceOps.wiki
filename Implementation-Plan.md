@@ -1,5 +1,9 @@
 # ServiceOps implementation plan
 
+## Governed release v1.114.0 — 2026-10-25
+
+Published the accepted service ownership/interface changes and security corrections through the signed minor-release workflow. All hosted build, security, browser and five-platform RPM gates passed; image/RPM provenance, SBOM and checksums independently verified. Accepted on MicroK8s Helm 259 with 732 source hashes, unchanged schema/data/PVCs, healthy workers, retained Helm test and public Cloudflare protection. Older-release deletion and dismissal of two triaged CodeQL alerts remain pending specific approval. [Release and evidence](Release-v1.114.0-2026-10-25).
+
 ## Security, performance and maintenance review — 2026-10-25
 
 Corrected provider quota truncation, daylight-saving reset waits, malformed CSRF/metrics token handling and repeated service-CI queries. Updated the vulnerable setuptools pin and repaired portable deployment-policy test setup. Preserve existing UI work and version 1.113.67. Python requirements audit is clear; unpatched OS-image advisories remain explicitly tracked. Completed: 2,290 application tests passed (242 opt-in skips), 10 real PostgreSQL checks and 31 final focused checks passed. Accepted on MicroK8s Helm 258 with verified runtime source, backup/restore, schema/storage, workers, health and Cloudflare boundaries. [Review and evidence](Code-Review-2026-10-25).

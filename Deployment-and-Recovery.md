@@ -1,6 +1,6 @@
 # ServiceOps deployment and recovery
 
-Latest local acceptance: **Helm 258**, schema `20261023_0143`, temporary immutable local candidate `review-runtime-20261025`. Backup/restore, storage, all four application workloads, 726 runtime source hashes, health/readiness/liveness, retained Helm test and public Cloudflare protection verified. Unpatched OS advisories remain documented. [Review and evidence](Code-Review-2026-10-25).
+Latest verified release: **v1.114.0**, **Helm 259**, schema `20261023_0143`, immutable signed GHCR image. Backup/restore, all four workloads, 732 source hashes, retained storage, probes, Helm test and Cloudflare protection verified. [Release and evidence](Release-v1.114.0-2026-10-25).
 
 Use the [documentation index](Home) to navigate the six maintained documents. Update this document directly; there is no generated master copy.
 

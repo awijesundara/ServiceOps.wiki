@@ -1,0 +1,33 @@
+Release "serviceops" has been upgraded. Happy Helming!
+NAME: serviceops
+LAST DEPLOYED: Sun Oct 25 10:41:30 2026
+NAMESPACE: operations
+STATUS: deployed
+REVISION: 259
+DESCRIPTION: Upgrade complete
+NOTES:
+ServiceOps has been installed.
+
+Database migration evidence:
+   kubectl get job/serviceops-migrate -n operations
+   kubectl logs job/serviceops-migrate -n operations
+
+Pre-upgrade backup reference: serviceops-release-v1-114-0-backup-20261025:/backups/serviceops-v1-114-0-20261025T013259Z.dump
+Do not delete the PostgreSQL PVC or manually stamp alembic_version. Restore-test
+the referenced external database backup before every upgrade.
+
+1. Wait for the rollout:
+   kubectl rollout status deployment/serviceops -n operations --timeout=5m
+
+2. Run the packaged health test:
+   helm test serviceops -n operations --logs
+
+3. Review security and workload status:
+   kubectl get pods,pdb,networkpolicy,pvc -n operations
+
+No backup CronJob is enabled (backup.enabled is false) -- ensure database
+backups are taken by some other means (a provider-managed snapshot, an
+external pipeline) and reported via
+tools/record_backup_status.py or POST /api/v1/monitoring/<source_id>/backup-report,
+or System Health's "Recovery set" widget will show no successful backup ever
+recorded.
