@@ -50,4 +50,4 @@ The temporary PostgreSQL test container was removed. The unsuccessful first back
 
 ## Governed publication follow-up
 
-The accepted candidate is superseded by signed **v1.114.0**, deployed on MicroK8s **Helm 259**. Hosted validation, release artifacts, provenance/source distinctions, live acceptance and the two still-open triaged CodeQL alerts are recorded in the [release evidence](Release-v1.114.0-2026-10-25).
+The accepted candidate is superseded by signed **v1.114.0**, deployed on MicroK8s **Helm 259**. Hosted validation, release artifacts, provenance/source distinctions, live acceptance and the two subsequently approved CodeQL false-positive dismissals are recorded in the [release evidence](Release-v1.114.0-2026-10-25).

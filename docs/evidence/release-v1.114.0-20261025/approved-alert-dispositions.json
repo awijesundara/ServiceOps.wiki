@@ -1,0 +1,16 @@
+[
+  {
+    "number": 53,
+    "state": "dismissed",
+    "dismissed_reason": "false positive",
+    "dismissed_comment": "Custom sanitizer rejects schemes, netlocs, // and backslashes. Ten real route tests, including control characters, kept redirects on-origin. Evidence: https://github.com/awijesundara/ServiceOps/wiki/Release-v1.114.0-2026-10-25",
+    "dismissed_at": "2026-10-25T03:06:37Z"
+  },
+  {
+    "number": 54,
+    "state": "dismissed",
+    "dismissed_reason": "false positive",
+    "dismissed_comment": "The trailing digit run is bounded at 7, so backtracking is O(7*n). Exact-regex tests on 10k/100k/1m failing zeros took 0.00053/0.00485/0.04490s. Evidence: https://github.com/awijesundara/ServiceOps/wiki/Release-v1.114.0-2026-10-25",
+    "dismissed_at": "2026-10-25T03:06:38Z"
+  }
+]

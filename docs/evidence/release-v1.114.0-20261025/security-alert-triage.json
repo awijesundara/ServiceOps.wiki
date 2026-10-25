@@ -2,17 +2,25 @@
   {
     "number": 53,
     "severity": "medium",
-    "state": "open",
+    "state": "dismissed",
     "analysis": "validated redirect sanitizer",
     "evidence": "False positive: record_link_remove validates next with core.is_safe_internal_path before redirect. The validator requires one leading slash, rejects // and every backslash, and rejects parsed scheme/netloc. Ten real route checks passed for absolute/protocol-relative/triple-slash/backslash/control-character destinations and valid same-app paths; all redirects stay on the application origin and deletion authorization is preserved.",
-    "disposition": "No alert-state mutation performed; automatic approval review rejected dismissal."
+    "disposition": "Dismissed as a false positive after explicit user approval; full analysis retained. No application-code change was claimed.",
+    "initial_state": "open",
+    "dismissed_reason": "false positive",
+    "dismissed_at": "2026-10-25T03:06:37Z",
+    "user_authorized": true
   },
   {
     "number": 54,
     "severity": "high",
-    "state": "open",
+    "state": "dismissed",
     "analysis": "bounded linear regular expression",
     "evidence": "False positive: (?:inc)?0*(\\d{1,7}) has one unbounded quantifier and a trailing digit run bounded at 7. Failing input can backtrack over leading zero positions with at most seven trailing-digit lengths at each position, giving linear O(7*n) rather than superlinear growth. Measurements on the exact source regex with 10k/100k/1m zeros plus a failing x were 0.00053/0.00485/0.04490 seconds. The 1m-zero case does not reproduce slow matching; no arbitrary user regex is evaluated.",
-    "disposition": "No alert-state mutation performed; automatic approval review rejected dismissal."
+    "disposition": "Dismissed as a false positive after explicit user approval; full analysis retained. No application-code change was claimed.",
+    "initial_state": "open",
+    "dismissed_reason": "false positive",
+    "dismissed_at": "2026-10-25T03:06:38Z",
+    "user_authorized": true
   }
 ]

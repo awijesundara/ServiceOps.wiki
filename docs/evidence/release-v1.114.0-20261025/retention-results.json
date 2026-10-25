@@ -1,7 +1,125 @@
 {
-  "performed": false,
-  "reason": "Automatic approval review rejected deletion without specific user authorization; approval requested.",
-  "older_releases_preserved": 12,
-  "older_tags_preserved": 12,
-  "ghcr_packages_preserved": true
+  "user_authorized": true,
+  "performed": true,
+  "releases": [
+    {
+      "release": "v1.113.67",
+      "deleted": true
+    },
+    {
+      "release": "v1.113.66",
+      "deleted": true
+    },
+    {
+      "release": "v1.113.65",
+      "deleted": true
+    },
+    {
+      "release": "v1.113.64",
+      "deleted": true
+    },
+    {
+      "release": "v1.113.63",
+      "deleted": true
+    },
+    {
+      "release": "v1.113.62",
+      "deleted": true
+    },
+    {
+      "release": "v1.113.61",
+      "deleted": true
+    },
+    {
+      "release": "v1.113.60",
+      "deleted": true
+    },
+    {
+      "release": "v1.113.59",
+      "deleted": true
+    },
+    {
+      "release": "v1.113.58",
+      "deleted": true
+    },
+    {
+      "release": "v1.113.57",
+      "deleted": true
+    },
+    {
+      "release": "v1.113.56",
+      "deleted": true
+    }
+  ],
+  "tag_refs_deleted": [
+    "refs/tags/v1.113.56",
+    "refs/tags/v1.113.57",
+    "refs/tags/v1.113.58",
+    "refs/tags/v1.113.59",
+    "refs/tags/v1.113.60",
+    "refs/tags/v1.113.61",
+    "refs/tags/v1.113.62",
+    "refs/tags/v1.113.63",
+    "refs/tags/v1.113.64",
+    "refs/tags/v1.113.65",
+    "refs/tags/v1.113.66",
+    "refs/tags/v1.113.67"
+  ],
+  "ghcr_packages_preserved": true,
+  "verified_remaining_releases": [
+    {
+      "isDraft": false,
+      "isPrerelease": false,
+      "tagName": "v1.114.0"
+    }
+  ],
+  "verified_remaining_remote_tag_refs": [
+    "refs/tags/v1.114.0"
+  ],
+  "removed_tag_objects_before_cleanup": [
+    "39350c9e1547d0a741814e7f067786b61520e01d\trefs/tags/v1.113.56",
+    "0c028c03c29b0e461ea08921b21b9c0bb58fb683\trefs/tags/v1.113.56^{}",
+    "81c27bc4ea999985bd1680992dc031a7df27ceb1\trefs/tags/v1.113.57",
+    "a89adb98421b4fe92e685e091fce576f83ce3faf\trefs/tags/v1.113.57^{}",
+    "9ad15fe882e619b9da6a614a6f60beba01a57181\trefs/tags/v1.113.58",
+    "d3bafad84f7e62e7615d56cf86fcbc1f95063ab6\trefs/tags/v1.113.58^{}",
+    "61e69073666a45f05b306a507aa15b6e08a8906e\trefs/tags/v1.113.59",
+    "5100fdeb50b41005757aa593ec29a1b62fe70979\trefs/tags/v1.113.59^{}",
+    "73cd18bc89037e46b65028666dc66b6eb2d714d2\trefs/tags/v1.113.60",
+    "ea3806f34a7615f4c6e0ac8b210d6f14fe74874b\trefs/tags/v1.113.60^{}",
+    "8af5e4c70bc13d2c70bf6627a22800ea516f83bd\trefs/tags/v1.113.61",
+    "6ff55d8209fd3203d90e1d4a57bbe6d9d3b293f0\trefs/tags/v1.113.61^{}",
+    "deb50ccbb27050d93aa41e29a8b2ae009eee8c19\trefs/tags/v1.113.62",
+    "1ab63ae7596c60ef49e9013638fe7202a6003b3e\trefs/tags/v1.113.62^{}",
+    "9550fe352aa92baa06ba097c34bce117086a1564\trefs/tags/v1.113.63",
+    "c99bbf5198636d3bfc7e8bee795dc791aa80860b\trefs/tags/v1.113.63^{}",
+    "c87a2fd66428687276b0df3155d910e7104bd768\trefs/tags/v1.113.64",
+    "50d2cd339f8169ea6c59b95a352e5eceb48acbda\trefs/tags/v1.113.64^{}",
+    "5d23ca50e6cbf7146e21939a12812f060502e7fa\trefs/tags/v1.113.65",
+    "fe59c4f1ac35d2b9037835f8a8cd647874004d2f\trefs/tags/v1.113.65^{}",
+    "abec1293f7433af400a71ffa85dfbf00e0ebd3e2\trefs/tags/v1.113.66",
+    "3231df089bbf86c603a11f5e6c3eb15dce3d0c0a\trefs/tags/v1.113.66^{}",
+    "23705647d395c4ba423d2c123efd31e798cdd46d\trefs/tags/v1.113.67",
+    "919fe401123f7040482c8a6b67b1107d1930e4f6\trefs/tags/v1.113.67^{}",
+    "83cf890bf2956bea4be87d6c726396fcc8789348\trefs/tags/v1.114.0",
+    "4fa5b6b1861c45b4248618159a89f71ea55a8640\trefs/tags/v1.114.0^{}"
+  ],
+  "local_tags_deleted": [
+    "v1.113.56",
+    "v1.113.57",
+    "v1.113.58",
+    "v1.113.59",
+    "v1.113.60",
+    "v1.113.61",
+    "v1.113.62",
+    "v1.113.63",
+    "v1.113.64",
+    "v1.113.65",
+    "v1.113.66",
+    "v1.113.67"
+  ],
+  "verified_remaining_local_tags": [
+    "v1.114.0"
+  ],
+  "user_authorization": "Delete the 12 older releases/tags"
 }

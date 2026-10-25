@@ -1,7 +1,7 @@
 {
   "code_scanning": {
     "verified": true,
-    "open_alerts": 2
+    "open_alerts": 0
   },
   "dependabot": {
     "verified": true,
