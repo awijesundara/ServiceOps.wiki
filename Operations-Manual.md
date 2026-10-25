@@ -1785,6 +1785,8 @@ Under **Administration → Service configuration → Service offerings**, search
 
 Expand a service to change its name, owning team or criticality with **Save service details**. Existing CI mappings are retained. Use **Add configuration items** to find and link additional CIs. Each linked CI has its own relationship selection and **Save role** control, plus an explicit **Remove** action. Primary identifies the main CI; Supporting identifies other related CIs. Mobile users receive labeled CI cards. Every save returns to the same expanded service with confirmation. **Public status page** contains the separate publishing controls.
 
+The CI-class read policy (CI class permissions under **Administration → Roles and permissions**) applies to every CI action on this page, as it does to the **New service** form. A CI in a class your role may not read is not listed under a service, cannot be linked, and its role cannot be changed or removed (the request returns *not found*). Superadministrators are exempt, as everywhere else in the CMDB.
+
 On a CHG, the **Impacted Services/CIs** tab displays the number of derived services and the number of manually linked impacted CIs separately. The section header uses the same counts, and current mappings determine the service total.
 
 ## Service ownership belongs to a team
