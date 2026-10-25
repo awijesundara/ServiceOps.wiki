@@ -335,7 +335,8 @@ Idempotency-Key: monitoring-inc-20260726-00041
   "title": "Production API unavailable",
   "description": "All regional health checks are failing.",
   "category": "Application",
-  "priority": "P1",
+  "impact": "Critical",
+  "urgency": "Critical",
   "assignment_group_id": 1
 }
 ```
@@ -345,8 +346,14 @@ Required scope: `incidents:create`
 Required fields: `title`, `description`, `assignment_group_id`.
 
 `assignment_group_id` must identify an active IT fulfilment team in the API
-client's tenant. `priority` accepts `P1`, `P2`, `P3`, or `P4` and defaults to
-`P3`. Unknown JSON fields are rejected.
+client's tenant. `impact` and `urgency` accept `Critical`, `High`, `Medium` or
+`Low` (default `Medium`), and priority is calculated from the impact/urgency
+matrix (the example gives `P1`). `priority` may be sent; if it differs from the
+calculated value it is an override: the acting user must be a manager or
+administrator (otherwise `403`) and `priority_override_reason` must contain at
+least 10 characters (otherwise `400`). The override is flagged on the ticket and
+recorded in its history, as in the web form. Nothing is created when the
+request is rejected. Unknown JSON fields are rejected.
 
 Successful creation returns `201 Created` and the governed ticket document.
 The incident receives SLA records, assignment ownership, task history, and an
@@ -362,15 +369,20 @@ Idempotency-Key: resolver-inc41-progress-1
 
 {
   "state": "In Progress",
-  "priority": "P1",
+  "impact": "High",
+  "urgency": "Critical",
   "assigned_to_id": 18
 }
 ```
 
 Required scope: `tickets:update`
 
-Allowed fields are `state`, `priority`, `assigned_to_id`, `resolution_notes`,
-`closure_category`, `closure_subcategory`, and `hold_reason`. Use `null` to clear the
+Allowed fields are `state`, `priority`, `impact`, `urgency`,
+`priority_override_reason`, `assigned_to_id`, `resolution_notes`,
+`closure_category`, `closure_subcategory`, and `hold_reason`. A new `impact` or
+`urgency` recalculates priority unless `priority` is also sent; `priority` alone
+is checked against the ticket's current impact and urgency. Overrides follow the
+same rule as creation; a rejected priority leaves the whole update unsaved. Use `null` to clear the
 assignee. A non-null assignee must be active and belong to the owning team.
 
 `hold_reason` says why a Pending incident waits: `Awaiting caller`,

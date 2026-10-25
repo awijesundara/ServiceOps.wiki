@@ -460,9 +460,21 @@ unverified capabilities are listed under “Explicit boundaries.”
   roles/permissions, and active sessions.
 - Administration home with categorized entry points and consistent return
   context on child administration pages.
-- Global search across authorized records and navigation destinations.
+- Global search across authorized records and navigation destinations. Results
+  follow the same rules as the pages they open: configuration items use the
+  CMDB read policy (none for requesters), assets appear for agents and above,
+  internal work notes only match for people allowed to read them, tasks are
+  authorized through their parent record before results are limited, and
+  administrators also find service offerings.
 - PostgreSQL trigram-indexed global search with authorization-preserving ID
   subqueries and a separately tested immutable navigation catalogue.
+- The sidebar box filters the menu as you type, also lists matching pages and
+  settings that have no menu link (same permissions as global search), and
+  offers "Search everything". Enter opens the single match or runs global search.
+- Priority follows the impact/urgency matrix everywhere: the web form, the REST
+  API and approved AI actions. A different priority is an override that only a
+  manager or administrator may make, with a reason of at least 10 characters;
+  it is flagged and recorded in history. AI proposals cannot override.
 - Type-ahead lookup and browser for configuration items and record links.
 - User favorites and recently viewed page history.
 - Application/workspace directory and cross-domain My Tasks/Open Work queues.
