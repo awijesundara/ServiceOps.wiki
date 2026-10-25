@@ -1,0 +1,19 @@
+# Change service impact — 2026-10-23
+
+## Behavior
+
+A service created under Administration → Service configuration → Service offerings and mapped to a CI now appears automatically in a CHG's **Impacted services/CIs** tab when that CI is the change's primary CI or an additional affected CI. The service appears once, alongside criticality, status and its readable related CIs. Existing manually linked impacted CIs remain available separately. Current mappings are read when opening the page; adding/removing scope or mappings updates the result without storing derived TaskCI rows. This applies to existing changes as well as newly created ones. It does not traverse CI-to-CI dependency relationships or imply a saved approval-time impact snapshot.
+
+## Shared authorization and API contract
+
+`serviceops_core/change_service_impact.py` supplies the web view and `TicketDetails.impacted_services` REST/mobile detail projection. It filters the ticket's tenant, the governance row's tenant, service/mapping tenant, and CI tenant/class read policy; requester projections contain no topology. TaskCI has no tenant column, so the ticket target and readable in-tenant CI query establish its boundary. CI IDs, rather than names, determine all relationships. Non-change and unmapped scopes return an empty list. Failed calculations log a sanitized error type and return 503 rather than pretending there is no impact. OpenAPI defines the additive `ImpactedService` structure.
+
+## Validation
+
+83 focused checks passed across change-service impact, authenticated ticket details, CI-owner approval, CI mapping, service creation and localization. The regressions cover primary and secondary CI matches, multiple services, deduplication, scope additions/removals, mapping removals, absence of artificial derived rows, preserved manual impact links, requester/foreign-tenant/class restrictions, and a visible failure outcome. Two real Chromium scenarios (desktop light and phone dark) create a service, link its CI through the UI, submit a CHG with the authenticated browser session and CSRF enabled, verify the impact tab, run accessibility checks, remove the mapping in the isolated test database and verify the stale result disappears. A missing accessible label on the existing related-record selector was corrected. Ruff, compilation, whitespace, generated source catalog, Helm lint and wiki-link checks passed. The full application suite was not repeated for this bounded follow-up.
+
+## Acceptance
+
+Accepted on MicroK8s **Helm 242**, version **1.113.67**, unchanged schema **20261023_0142**, private-registry digest `sha256:4fd8c59bc13b5d0476bc3465a091550ec8ca006e031970cb00b7c26a05eb734b`. **83 focused regression checks and 2 real-browser/accessibility checks passed**. Backup `serviceops-20261023T131806Z.dump` was restore-tested (183 tables, 488 tickets). Web, worker, AI-worker and event rollouts succeeded; health/readiness returned 200, retained Helm test passed, public Access returned 302, PVC identities were unchanged, and recent logs had no error markers. Five deployed runtime hashes matched local source. Read-only verification of existing **CHG0011030** found and rendered its mapped service. Changes remain local and unpublished. [Acceptance evidence](Change-Service-Impact-2026-10-23).
+
+The live CHG check used existing data and rendered the authorized view in an application request context; no synthetic production service, CI or change was inserted. Browser behavior was exercised separately against an isolated application database. Local candidate deployment was performed through Helm with `--wait` and without `--atomic`; no GitHub commit, push, pipeline, tag or release publication was requested. Local deployment values are recorded at `/Volumes/project/k8s/serviceops-values-microk8s.yaml`.

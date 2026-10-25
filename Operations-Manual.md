@@ -1770,3 +1770,23 @@ Every part of the interface is translatable: navigation, page text, buttons, for
 What stays as written: ticket and record content, comments, names and identifiers; administrator-authored notification templates; answers the AI assistant writes; and API responses to integrations. Right-to-left languages (Arabic, Hebrew, Persian, Urdu, Pashto, Sindhi, Uyghur, Dhivehi, Kurdish (Sorani) and other Arabic- or Hebrew-script languages) use a mirrored layout. Translations are bundled with ServiceOps and work offline; no text is sent to a translation service.
 
 AI investigation drafts and generated notes resolve evidence references to readable application links. Ticket references use their ticket number. Unknown source labels are removed; readable source titles are retained when no link exists. The operator can still edit an investigation comment before posting it. Existing notes whose source mapping is unavailable no longer show opaque S-number badges.
+
+## Create a service offering
+
+Open **Administration → Service configuration → Service offerings**. In **Create service offering**, enter the service name, select the owning team, and choose its criticality (Medium by default). Click **Create service offering**. The service starts as Operational and the page confirms the save. Use **Link CIs** on its card to associate existing configuration items as Primary or Supporting. Creation requires administrator configuration authority. Names must be unique within the current tenant; another tenant may use the same name. New services are hidden from the public status page until explicitly published.
+
+## Change impact from service-to-CI mappings
+
+On a change, open **Impacted services/CIs**. **Service offerings** lists the services mapped to the change's primary CI and additional affected CIs, including their criticality, status and the CIs supporting that result. A service shared by several affected CIs appears once. Create services and maintain their CI mappings under **Administration → Service configuration → Service offerings**. The calculation uses current mappings and only CIs the viewer may read; it updates when you reopen or reload the change after changing its scope or mappings. It does not traverse CI-to-CI dependency relationships. **Manually linked impacted CIs** continues to show manually selected CI impact records. Requesters do not receive internal service topology.
+
+## Manage services and related CIs
+
+Under **Administration → Service configuration → Service offerings**, search by service name or expand **New service**. Enter the name, owning team and criticality. You can select related CIs before saving; these are saved together as Supporting mappings. Creating without CIs is also supported. The saved service opens automatically.
+
+Expand a service to change its name, owning team or criticality with **Save service details**. Existing CI mappings are retained. Use **Add configuration items** to find and link additional CIs. Each linked CI has its own relationship selection and **Save role** control, plus an explicit **Remove** action. Primary identifies the main CI; Supporting identifies other related CIs. Mobile users receive labeled CI cards. Every save returns to the same expanded service with confirmation. **Public status page** contains the separate publishing controls.
+
+On a CHG, the **Impacted Services/CIs** tab displays the number of derived services and the number of manually linked impacted CIs separately. The section header uses the same counts, and current mappings determine the service total.
+
+## Service ownership belongs to a team
+
+Service offerings require an **Owning team**, rather than an individual person. Select an eligible active team when creating a service, or assign/change its team under **Service details**. No person is assigned behind the scenes. Old individual references remain stored for history but are neither displayed as ownership nor required for new services. Existing services with no team are retained and show **No owning team** until assigned. Service summaries show the team alongside CI count and criticality. CI mappings, CHG impact and public status-page settings work as before.

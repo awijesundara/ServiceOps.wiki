@@ -1,0 +1,77 @@
+{
+  "date": "2026-10-25",
+  "image": "localhost:32000/serviceops@sha256:373064726cfcd6f40121220d0beed04aebae01fd68e28175235152cb74a1a32a",
+  "ready_deployments": [
+    "serviceops",
+    "serviceops-ai-worker",
+    "serviceops-events",
+    "serviceops-worker"
+  ],
+  "unchanged_bound_pvcs": 6,
+  "new_pod_logs": [
+    {
+      "pod": "serviceops-ai-worker-649747747d-7p2km",
+      "container": "ai",
+      "lines": 4,
+      "errors": 0,
+      "sha256": "d9304bcf7c77f869379c1479fe7f43e61ece5eaba9f37a5ee6282f6f7a29acb7"
+    },
+    {
+      "pod": "serviceops-events-b58ff5b5c-pb6jc",
+      "container": "events",
+      "lines": 3,
+      "errors": 0,
+      "sha256": "92cd2779263a10272a98b68e0dbdcd05f4f0e9dd8c776dfd715ff10c3a8160ae"
+    },
+    {
+      "pod": "serviceops-f4b4b554-tdmh6",
+      "container": "serviceops",
+      "lines": 43,
+      "errors": 0,
+      "sha256": "3b87a638df213fe70e682e174f02ae766e4d61dfff71776457af1a64858a83bd"
+    },
+    {
+      "pod": "serviceops-f4b4b554-tdmh6",
+      "container": "static-edge",
+      "lines": 6,
+      "errors": 0,
+      "sha256": "0219bff06da3424b119bf3a9798a9bb766f7e5d5d0acddcec8da44e001a76057"
+    },
+    {
+      "pod": "serviceops-worker-7bc68c47c7-rwkqw",
+      "container": "outbox",
+      "lines": 4,
+      "errors": 0,
+      "sha256": "a674e0d8268ceb247ce416ae88c8d506323ec3c42ef5defbd66e23cf2b912f26"
+    }
+  ],
+  "helm_revision": 258,
+  "release_status": "deployed",
+  "version": "1.113.67",
+  "schema": "20261023_0143",
+  "runtime_files_verified": 726,
+  "source_mismatches": 0,
+  "tickets": 490,
+  "users": 1068,
+  "health": 200,
+  "ready": 200,
+  "live": 200,
+  "helm_test": "Succeeded",
+  "cloudflare_access": 302,
+  "public_openapi": 200,
+  "unauthenticated_api": 401,
+  "backup": "/backups/serviceops-review-20261024T172227Z.dump",
+  "full_suite": {
+    "passed": 2290,
+    "skipped": 242
+  },
+  "postgres": {
+    "passed": 10
+  },
+  "final_focused": {
+    "passed": 31
+  },
+  "python_dependency_vulnerabilities": 0,
+  "image_fixable_vulnerabilities": 0,
+  "image_high_findings": 44
+}

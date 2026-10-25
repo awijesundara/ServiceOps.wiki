@@ -1,0 +1,12 @@
+{"runtime_files": 726, "source_mismatches": []}
+health 200 {"status":"ok","version":"1.113.67"}
+
+ready 200 {"checks":{"audit_encryption":{"ok":true,"tenants_checked":1},"database":{"ok":true},"migrations":{"current":["20261023_0143"],"expected":["20261023_0143"],"ok":true},"uploads":{"ok":true,"path_configured":true},"worker":{"age_seconds":5.797894,"ok":true}},"status":"ready","version":"1.113.67"}
+
+live 200 {"status":"alive"}
+
+[2026-10-24 17:31:14,183] WARNING in app: API_TOKEN_PEPPER is not set and falls back to SECRET_KEY; rotating SECRET_KEY would break every API token. Set API_TOKEN_PEPPER to the current SECRET_KEY value to decouple them.
+{"timestamp": "2026-10-24T17:31:14.183176+00:00", "level": "WARNING", "logger": "app", "message": "API_TOKEN_PEPPER is not set and falls back to SECRET_KEY; rotating SECRET_KEY would break every API token. Set API_TOKEN_PEPPER to the current SECRET_KEY value to decouple them."}
+{"timestamp": "2026-10-24T17:31:14.277290+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Context impl PostgresqlImpl."}
+{"timestamp": "2026-10-24T17:31:14.277643+00:00", "level": "INFO", "logger": "alembic.runtime.migration", "message": "Will assume transactional DDL."}
+{"schema": "20261023_0143", "tickets": 490, "users": 1068}

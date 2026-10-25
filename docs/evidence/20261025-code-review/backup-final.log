@@ -1,0 +1,5 @@
+tables=183
+tickets=490
+users=1068
+schema=20261023_0143
+RESTORE_TEST_PASSED backup=/backups/serviceops-review-20261024T172227Z.dump

@@ -1,0 +1,2915 @@
+[
+  {
+    "route": "/",
+    "overflow": false,
+    "buttons": [],
+    "actions": [],
+    "fields": [],
+    "panels": [
+      {
+        "tag": "SECTION",
+        "cls": "panel",
+        "text": "Assigned to meOpen tickets where you are the assignee\n  Noth",
+        "x": 24,
+        "y": 719,
+        "w": 720,
+        "h": 142.5,
+        "font": "14px",
+        "pad": "20px",
+        "gap": "normal"
+      },
+      {
+        "tag": "SECTION",
+        "cls": "panel",
+        "text": "Recently updatedYour latest service activity\n  \n  NumberSumm",
+        "x": 24,
+        "y": 882,
+        "w": 720,
+        "h": 200.5,
+        "font": "14px",
+        "pad": "20px",
+        "gap": "normal"
+      }
+    ],
+    "outside": []
+  },
+  {
+    "route": "/tickets/incident",
+    "overflow": false,
+    "buttons": [
+      {
+        "tag": "A",
+        "cls": "primary button",
+        "text": "New",
+        "x": 231,
+        "y": 102,
+        "w": 60,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "6px"
+      },
+      {
+        "tag": "A",
+        "cls": "button desktop-only",
+        "text": "\u2b07 CSV",
+        "x": 301,
+        "y": 102,
+        "w": 75,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "6px"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "button desktop-only",
+        "text": "\ud83d\uddb6 Print",
+        "x": 386,
+        "y": 102,
+        "w": 80,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "",
+        "text": "Search",
+        "x": 389,
+        "y": 156,
+        "w": 77,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "list-filter-toggle",
+        "text": "\u25bd Filter",
+        "x": 474,
+        "y": 156,
+        "w": 79,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      }
+    ],
+    "actions": [
+      {
+        "tag": "A",
+        "cls": "primary button",
+        "text": "New",
+        "x": 231,
+        "y": 102,
+        "w": 60,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "6px"
+      },
+      {
+        "tag": "A",
+        "cls": "button desktop-only",
+        "text": "\u2b07 CSV",
+        "x": 301,
+        "y": 102,
+        "w": 75,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "6px"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "button desktop-only",
+        "text": "\ud83d\uddb6 Print",
+        "x": 386,
+        "y": 102,
+        "w": 80,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "",
+        "text": "Search",
+        "x": 389,
+        "y": 156,
+        "w": 77,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "list-filter-toggle",
+        "text": "\u25bd Filter",
+        "x": 474,
+        "y": 156,
+        "w": 79,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      }
+    ],
+    "fields": [
+      {
+        "tag": "INPUT",
+        "cls": "",
+        "text": "Number or short description",
+        "x": 41,
+        "y": 156,
+        "w": 340,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      }
+    ],
+    "panels": [
+      {
+        "tag": "SECTION",
+        "cls": "list-workspace",
+        "text": "\u2630Incidents1 record\n    New\n    \u2b07 CSV\n    \ud83d\uddb6 Print\n    \n     ",
+        "x": 24,
+        "y": 87,
+        "w": 720,
+        "h": 290,
+        "font": "14px",
+        "pad": "0px",
+        "gap": "normal"
+      }
+    ],
+    "outside": []
+  },
+  {
+    "route": "/tickets/new/incident",
+    "overflow": false,
+    "buttons": [
+      {
+        "tag": "BUTTON",
+        "cls": "primary",
+        "text": "Create incident",
+        "x": 594,
+        "y": 61,
+        "w": 133,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "lookup-browse",
+        "text": "\u2315",
+        "x": 678,
+        "y": 751,
+        "w": 44,
+        "h": 44,
+        "font": "15px",
+        "pad": "0px",
+        "gap": "normal"
+      },
+      {
+        "tag": "A",
+        "cls": "button",
+        "text": "Cancel",
+        "x": 505,
+        "y": 1311,
+        "w": 76,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "6px"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "primary",
+        "text": "Create incident",
+        "x": 590,
+        "y": 1311,
+        "w": 133,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      }
+    ],
+    "actions": [
+      {
+        "tag": "BUTTON",
+        "cls": "primary",
+        "text": "Create incident",
+        "x": 594,
+        "y": 61,
+        "w": 133,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      },
+      {
+        "tag": "A",
+        "cls": "button",
+        "text": "Cancel",
+        "x": 505,
+        "y": 1311,
+        "w": 76,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "6px"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "primary",
+        "text": "Create incident",
+        "x": 590,
+        "y": 1311,
+        "w": 133,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      }
+    ],
+    "fields": [
+      {
+        "tag": "INPUT",
+        "cls": "",
+        "text": "",
+        "x": 204,
+        "y": 191,
+        "w": 519,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "SELECT",
+        "cls": "",
+        "text": "Self-servicePhoneEmailChatMonitoring",
+        "x": 204,
+        "y": 247,
+        "w": 519,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "INPUT",
+        "cls": "select-enhance-input",
+        "text": "",
+        "x": 204,
+        "y": 247,
+        "w": 519,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 34px 11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "INPUT",
+        "cls": "lookup-search",
+        "text": "You, or search people by name or email\u2026",
+        "x": 204,
+        "y": 303,
+        "w": 519,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 42px 11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "INPUT",
+        "cls": "",
+        "text": "",
+        "x": 204,
+        "y": 359,
+        "w": 519,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "SELECT",
+        "cls": "",
+        "text": "Select a category\n  \n  Access / IdentityCommunicationData / ",
+        "x": 204,
+        "y": 415,
+        "w": 519,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "INPUT",
+        "cls": "select-enhance-input",
+        "text": "",
+        "x": 204,
+        "y": 415,
+        "w": 519,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 34px 11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "SELECT",
+        "cls": "",
+        "text": "CriticalHighMediumLow",
+        "x": 204,
+        "y": 471,
+        "w": 519,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "SELECT",
+        "cls": "",
+        "text": "Not set\n  \n  Access / Identity / Account creation\n  \n  Acces",
+        "x": 204,
+        "y": 527,
+        "w": 519,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "INPUT",
+        "cls": "select-enhance-input",
+        "text": "",
+        "x": 204,
+        "y": 527,
+        "w": 519,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 34px 11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "SELECT",
+        "cls": "",
+        "text": "CriticalHighMediumLow",
+        "x": 204,
+        "y": 583,
+        "w": 519,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "SELECT",
+        "cls": "",
+        "text": "Not selected",
+        "x": 204,
+        "y": 639,
+        "w": 519,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "INPUT",
+        "cls": "",
+        "text": "",
+        "x": 204,
+        "y": 695,
+        "w": 519,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "INPUT",
+        "cls": "lookup-search",
+        "text": "Search by CI name or serial number\u2026",
+        "x": 204,
+        "y": 751,
+        "w": 519,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 42px 11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "INPUT",
+        "cls": "lookup-search",
+        "text": "Optional \u00b7 search INC number or title\u2026",
+        "x": 204,
+        "y": 807,
+        "w": 519,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 42px 11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "SELECT",
+        "cls": "",
+        "text": "Select an IT teamCoreAppsDatabaseNetworkSSDSecurity Operatio",
+        "x": 204,
+        "y": 863,
+        "w": 519,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "INPUT",
+        "cls": "select-enhance-input",
+        "text": "",
+        "x": 204,
+        "y": 863,
+        "w": 519,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 34px 11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "SELECT",
+        "cls": "",
+        "text": "EmailIn-app onlyDo not notify",
+        "x": 204,
+        "y": 919,
+        "w": 519,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "INPUT",
+        "cls": "",
+        "text": "",
+        "x": 204,
+        "y": 975,
+        "w": 519,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "INPUT",
+        "cls": "",
+        "text": "",
+        "x": 204,
+        "y": 1056,
+        "w": 519,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      }
+    ],
+    "panels": [],
+    "outside": []
+  },
+  {
+    "route": "/ticket/1",
+    "overflow": false,
+    "buttons": [
+      {
+        "tag": "BUTTON",
+        "cls": "button follow-toggle",
+        "text": "\u2606 Follow",
+        "x": 364,
+        "y": 100,
+        "w": 91,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "button",
+        "text": "Update",
+        "x": 464,
+        "y": 100,
+        "w": 79,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "primary",
+        "text": "Resolve",
+        "x": 551,
+        "y": 100,
+        "w": 83,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "lookup-browse",
+        "text": "\u2315",
+        "x": 678,
+        "y": 840,
+        "w": 44,
+        "h": 44,
+        "font": "15px",
+        "pad": "0px",
+        "gap": "normal"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "primary",
+        "text": "Update incident",
+        "x": 586,
+        "y": 1595,
+        "w": 137,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "primary",
+        "text": "Post comment",
+        "x": 596,
+        "y": 2033,
+        "w": 127,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      }
+    ],
+    "actions": [
+      {
+        "tag": "BUTTON",
+        "cls": "button follow-toggle",
+        "text": "\u2606 Follow",
+        "x": 364,
+        "y": 100,
+        "w": 91,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "button",
+        "text": "Update",
+        "x": 464,
+        "y": 100,
+        "w": 79,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "primary",
+        "text": "Resolve",
+        "x": 551,
+        "y": 100,
+        "w": 83,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      },
+      {
+        "tag": "SUMMARY",
+        "cls": "button",
+        "text": "Create \u25be",
+        "x": 642,
+        "y": 100,
+        "w": 85,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "6px"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "primary",
+        "text": "Update incident",
+        "x": 586,
+        "y": 1595,
+        "w": 137,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "primary",
+        "text": "Post comment",
+        "x": 596,
+        "y": 2033,
+        "w": 127,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      }
+    ],
+    "fields": [
+      {
+        "tag": "INPUT",
+        "cls": "",
+        "text": "",
+        "x": 204,
+        "y": 230,
+        "w": 519,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "SELECT",
+        "cls": "",
+        "text": "Self-servicePhoneEmailChatMonitoring",
+        "x": 204,
+        "y": 286,
+        "w": 519,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "INPUT",
+        "cls": "select-enhance-input",
+        "text": "",
+        "x": 204,
+        "y": 286,
+        "w": 519,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 34px 11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "INPUT",
+        "cls": "lookup-search",
+        "text": "Search people by name, username or email\u2026",
+        "x": 204,
+        "y": 342,
+        "w": 519,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 42px 11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "SELECT",
+        "cls": "",
+        "text": "NewIn ProgressPendingResolvedCancelled",
+        "x": 204,
+        "y": 448,
+        "w": 519,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "INPUT",
+        "cls": "select-enhance-input",
+        "text": "",
+        "x": 204,
+        "y": 448,
+        "w": 519,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 34px 11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "SELECT",
+        "cls": "",
+        "text": "Software (retired)\n  Access / IdentityCommunicationData / Da",
+        "x": 204,
+        "y": 504,
+        "w": 519,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "INPUT",
+        "cls": "select-enhance-input",
+        "text": "",
+        "x": 204,
+        "y": 504,
+        "w": 519,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 34px 11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "SELECT",
+        "cls": "",
+        "text": "CriticalHighMediumLow",
+        "x": 204,
+        "y": 560,
+        "w": 519,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "SELECT",
+        "cls": "",
+        "text": "Not set\n  \n  Access / Identity / Account creation\n  \n  Acces",
+        "x": 204,
+        "y": 616,
+        "w": 519,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "INPUT",
+        "cls": "select-enhance-input",
+        "text": "",
+        "x": 204,
+        "y": 616,
+        "w": 519,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 34px 11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "SELECT",
+        "cls": "",
+        "text": "CriticalHighMediumLow",
+        "x": 204,
+        "y": 672,
+        "w": 519,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "SELECT",
+        "cls": "",
+        "text": "Not selected",
+        "x": 204,
+        "y": 728,
+        "w": 519,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "SELECT",
+        "cls": "",
+        "text": "P1P2P3P4",
+        "x": 204,
+        "y": 784,
+        "w": 519,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "INPUT",
+        "cls": "lookup-search",
+        "text": "Search by CI name or serial number\u2026",
+        "x": 204,
+        "y": 840,
+        "w": 519,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 42px 11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "INPUT",
+        "cls": "lookup-search",
+        "text": "None \u00b7 search INC number or title\u2026",
+        "x": 204,
+        "y": 896,
+        "w": 519,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 42px 11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "SELECT",
+        "cls": "",
+        "text": "EmailIn-app onlyDo not notify",
+        "x": 204,
+        "y": 952,
+        "w": 519,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "INPUT",
+        "cls": "",
+        "text": "",
+        "x": 204,
+        "y": 1008,
+        "w": 519,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "SELECT",
+        "cls": "",
+        "text": "Unassigned",
+        "x": 204,
+        "y": 1110,
+        "w": 519,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "INPUT",
+        "cls": "",
+        "text": "",
+        "x": 204,
+        "y": 1191,
+        "w": 519,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "INPUT",
+        "cls": "",
+        "text": "",
+        "x": 46,
+        "y": 1992,
+        "w": 108,
+        "h": 30.8,
+        "font": "12px",
+        "pad": "8px 10px",
+        "gap": "normal"
+      }
+    ],
+    "panels": [
+      {
+        "tag": "SECTION",
+        "cls": "panel",
+        "text": "Activity and work notesConversation and resolution evidence\n",
+        "x": 24,
+        "y": 1726,
+        "w": 720,
+        "h": 372.3,
+        "font": "14px",
+        "pad": "20px",
+        "gap": "normal"
+      },
+      {
+        "tag": "SECTION",
+        "cls": "panel",
+        "text": "Service commitmentsActive SLA definitions and breach targets",
+        "x": 24,
+        "y": 2138,
+        "w": 720,
+        "h": 142.5,
+        "font": "14px",
+        "pad": "20px",
+        "gap": "normal"
+      },
+      {
+        "tag": "DETAILS",
+        "cls": "panel incident-reassign",
+        "text": "Reassign incident to another teamSelect a teamCoreAppsDataba",
+        "x": 24,
+        "y": 2301,
+        "w": 720,
+        "h": 63,
+        "font": "14px",
+        "pad": "20px",
+        "gap": "normal"
+      }
+    ],
+    "outside": []
+  },
+  {
+    "route": "/approval-chains",
+    "overflow": false,
+    "buttons": [
+      {
+        "tag": "BUTTON",
+        "cls": "",
+        "text": "Search",
+        "x": 650,
+        "y": 222,
+        "w": 77,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      }
+    ],
+    "actions": [
+      {
+        "tag": "BUTTON",
+        "cls": "",
+        "text": "Search",
+        "x": 650,
+        "y": 222,
+        "w": 77,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      }
+    ],
+    "fields": [
+      {
+        "tag": "INPUT",
+        "cls": "",
+        "text": "Chain name or target",
+        "x": 378,
+        "y": 222,
+        "w": 264,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      }
+    ],
+    "panels": [
+      {
+        "tag": "SECTION",
+        "cls": "list-workspace",
+        "text": "\u2630All chains0 records\n    \n      \n      Search\n    \n    \n    ",
+        "x": 24,
+        "y": 207,
+        "w": 720,
+        "h": 228.5,
+        "font": "14px",
+        "pad": "0px",
+        "gap": "normal"
+      }
+    ],
+    "outside": []
+  },
+  {
+    "route": "/catalog",
+    "overflow": false,
+    "buttons": [
+      {
+        "tag": "BUTTON",
+        "cls": "primary",
+        "text": "Request",
+        "x": 45,
+        "y": 483,
+        "w": 309,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "primary",
+        "text": "Request",
+        "x": 414,
+        "y": 483,
+        "w": 309,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "primary",
+        "text": "Request",
+        "x": 45,
+        "y": 821,
+        "w": 309,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      }
+    ],
+    "actions": [
+      {
+        "tag": "BUTTON",
+        "cls": "primary",
+        "text": "Request",
+        "x": 45,
+        "y": 483,
+        "w": 309,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "primary",
+        "text": "Request",
+        "x": 414,
+        "y": 483,
+        "w": 309,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "primary",
+        "text": "Request",
+        "x": 45,
+        "y": 821,
+        "w": 309,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      }
+    ],
+    "fields": [],
+    "panels": [
+      {
+        "tag": "ARTICLE",
+        "cls": "panel catalog-item",
+        "text": "AccessSoftware RequestRequest installation or license access",
+        "x": 24,
+        "y": 207,
+        "w": 351,
+        "h": 341,
+        "font": "14px",
+        "pad": "20px",
+        "gap": "10px"
+      },
+      {
+        "tag": "ARTICLE",
+        "cls": "panel catalog-item",
+        "text": "HardwareLaptop RequestRequest a standard-issue laptop for a ",
+        "x": 393,
+        "y": 207,
+        "w": 351,
+        "h": 341,
+        "font": "14px",
+        "pad": "20px",
+        "gap": "10px"
+      },
+      {
+        "tag": "ARTICLE",
+        "cls": "panel catalog-item",
+        "text": "HardwareLaptop computerTest catalog item.Estimated delivery:",
+        "x": 24,
+        "y": 566,
+        "w": 351,
+        "h": 320,
+        "font": "14px",
+        "pad": "20px",
+        "gap": "10px"
+      }
+    ],
+    "outside": []
+  },
+  {
+    "route": "/service-operations/settings/service-offerings",
+    "overflow": false,
+    "buttons": [
+      {
+        "tag": "BUTTON",
+        "cls": "button",
+        "text": "Search",
+        "x": 332,
+        "y": 373,
+        "w": 77,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "lookup-browse",
+        "text": "\u2315",
+        "x": 657,
+        "y": 704,
+        "w": 44,
+        "h": 44,
+        "font": "15px",
+        "pad": "0px",
+        "gap": "normal"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "primary",
+        "text": "Create service offering",
+        "x": 519,
+        "y": 802,
+        "w": 185,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      }
+    ],
+    "actions": [
+      {
+        "tag": "BUTTON",
+        "cls": "button",
+        "text": "Search",
+        "x": 332,
+        "y": 373,
+        "w": 77,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "primary",
+        "text": "Create service offering",
+        "x": 519,
+        "y": 802,
+        "w": 185,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      }
+    ],
+    "fields": [
+      {
+        "tag": "INPUT",
+        "cls": "",
+        "text": "Search services by name\u2026",
+        "x": 45,
+        "y": 373,
+        "w": 279,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "INPUT",
+        "cls": "",
+        "text": "",
+        "x": 226,
+        "y": 532,
+        "w": 146,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "SELECT",
+        "cls": "",
+        "text": "Select an owning team\n    CoreAppsDatabaseNetworkSSDSecurity",
+        "x": 558,
+        "y": 532,
+        "w": 146,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "INPUT",
+        "cls": "select-enhance-input",
+        "text": "",
+        "x": 558,
+        "y": 532,
+        "w": 146,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 34px 11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "SELECT",
+        "cls": "",
+        "text": "CriticalHighMediumLow",
+        "x": 226,
+        "y": 593,
+        "w": 146,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "INPUT",
+        "cls": "lookup-search",
+        "text": "Search CIs by name or serial number\u2026",
+        "x": 73,
+        "y": 705,
+        "w": 578,
+        "h": 42,
+        "font": "14px",
+        "pad": "0px 2px",
+        "gap": "normal"
+      }
+    ],
+    "panels": [
+      {
+        "tag": "SECTION",
+        "cls": "panel admin-section service-workspace",
+        "text": "ServicesCreate a service, choose the CIs it uses, and keep i",
+        "x": 24,
+        "y": 259,
+        "w": 720,
+        "h": 709.5,
+        "font": "14px",
+        "pad": "20px",
+        "gap": "16px"
+      }
+    ],
+    "outside": []
+  },
+  {
+    "route": "/admin/users",
+    "overflow": false,
+    "buttons": [
+      {
+        "tag": "A",
+        "cls": "primary button",
+        "text": "New",
+        "x": 231,
+        "y": 154,
+        "w": 60,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "6px"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "",
+        "text": "Search",
+        "x": 563,
+        "y": 154,
+        "w": 77,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "list-filter-toggle",
+        "text": "\u25bd Filter",
+        "x": 648,
+        "y": 154,
+        "w": 79,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      }
+    ],
+    "actions": [
+      {
+        "tag": "A",
+        "cls": "primary button",
+        "text": "New",
+        "x": 231,
+        "y": 154,
+        "w": 60,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "6px"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "",
+        "text": "Search",
+        "x": 563,
+        "y": 154,
+        "w": 77,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "list-filter-toggle",
+        "text": "\u25bd Filter",
+        "x": 648,
+        "y": 154,
+        "w": 79,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      }
+    ],
+    "fields": [
+      {
+        "tag": "INPUT",
+        "cls": "",
+        "text": "Name, username, email or department",
+        "x": 301,
+        "y": 154,
+        "w": 254,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      }
+    ],
+    "panels": [
+      {
+        "tag": "SECTION",
+        "cls": "list-workspace",
+        "text": "UUsersUser administration\n    New\n    \n      \n      Search u",
+        "x": 24,
+        "y": 139,
+        "w": 720,
+        "h": 583.5,
+        "font": "14px",
+        "pad": "0px",
+        "gap": "normal"
+      }
+    ],
+    "outside": []
+  },
+  {
+    "route": "/preferences",
+    "overflow": false,
+    "buttons": [
+      {
+        "tag": "A",
+        "cls": "button",
+        "text": "Review sessions",
+        "x": 491,
+        "y": 105,
+        "w": 141,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "6px"
+      },
+      {
+        "tag": "A",
+        "cls": "button",
+        "text": "Edit profile",
+        "x": 640,
+        "y": 105,
+        "w": 104,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "6px"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "active",
+        "text": "General",
+        "x": 25,
+        "y": 208,
+        "w": 85,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 16px",
+        "gap": "normal"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "",
+        "text": "Lists",
+        "x": 110,
+        "y": 208,
+        "w": 65,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 16px",
+        "gap": "normal"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "",
+        "text": "Forms",
+        "x": 175,
+        "y": 208,
+        "w": 75,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 16px",
+        "gap": "normal"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "",
+        "text": "Notifications",
+        "x": 250,
+        "y": 208,
+        "w": 120,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 16px",
+        "gap": "normal"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "primary",
+        "text": "Save preferences",
+        "x": 558,
+        "y": 1590,
+        "w": 147,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      }
+    ],
+    "actions": [
+      {
+        "tag": "A",
+        "cls": "button",
+        "text": "Review sessions",
+        "x": 491,
+        "y": 105,
+        "w": 141,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "6px"
+      },
+      {
+        "tag": "A",
+        "cls": "button",
+        "text": "Edit profile",
+        "x": 640,
+        "y": 105,
+        "w": 104,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "6px"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "primary",
+        "text": "Save preferences",
+        "x": 558,
+        "y": 1590,
+        "w": 147,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      }
+    ],
+    "fields": [
+      {
+        "tag": "SELECT",
+        "cls": "",
+        "text": "DashboardMy dashboardsVisual task boardAll workspaces",
+        "x": 63,
+        "y": 1487,
+        "w": 520,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      }
+    ],
+    "panels": [],
+    "outside": []
+  },
+  {
+    "route": "/knowledge",
+    "overflow": false,
+    "buttons": [
+      {
+        "tag": "A",
+        "cls": "primary button",
+        "text": "+ New article",
+        "x": 625,
+        "y": 105,
+        "w": 119,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "6px"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "",
+        "text": "Search",
+        "x": 667,
+        "y": 207,
+        "w": 77,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      }
+    ],
+    "actions": [
+      {
+        "tag": "A",
+        "cls": "primary button",
+        "text": "+ New article",
+        "x": 625,
+        "y": 105,
+        "w": 119,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "6px"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "",
+        "text": "Search",
+        "x": 667,
+        "y": 207,
+        "w": 77,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      }
+    ],
+    "fields": [
+      {
+        "tag": "INPUT",
+        "cls": "",
+        "text": "Search the knowledge base\u2026",
+        "x": 24,
+        "y": 207,
+        "w": 633,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      }
+    ],
+    "panels": [
+      {
+        "tag": "DIV",
+        "cls": "panel empty",
+        "text": "No articles found.",
+        "x": 24,
+        "y": 267,
+        "w": 720,
+        "h": 119,
+        "font": "14px",
+        "pad": "48px",
+        "gap": "normal"
+      }
+    ],
+    "outside": []
+  },
+  {
+    "route": "/cmdb",
+    "overflow": false,
+    "buttons": [
+      {
+        "tag": "A",
+        "cls": "button",
+        "text": "\u2315 Discovery",
+        "x": 635,
+        "y": 105,
+        "w": 109,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "6px"
+      },
+      {
+        "tag": "A",
+        "cls": "button",
+        "text": "\u25c8 Topology",
+        "x": 24,
+        "y": 182,
+        "w": 108,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "6px"
+      },
+      {
+        "tag": "A",
+        "cls": "button",
+        "text": "\u25a4 Racks",
+        "x": 186,
+        "y": 182,
+        "w": 86,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "6px"
+      },
+      {
+        "tag": "A",
+        "cls": "button",
+        "text": "\u21ea Import",
+        "x": 326,
+        "y": 182,
+        "w": 92,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "6px"
+      },
+      {
+        "tag": "A",
+        "cls": "button",
+        "text": "\u26ca Permissions",
+        "x": 473,
+        "y": 182,
+        "w": 126,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "6px"
+      },
+      {
+        "tag": "A",
+        "cls": "primary button",
+        "text": "+ New CI",
+        "x": 654,
+        "y": 182,
+        "w": 90,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "6px"
+      },
+      {
+        "tag": "A",
+        "cls": "button",
+        "text": "\u2b07 Export CSV",
+        "x": 439,
+        "y": 267,
+        "w": 124,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "6px"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "button",
+        "text": "\ud83d\uddb6 Print / Save as PDF",
+        "x": 570,
+        "y": 267,
+        "w": 174,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "",
+        "text": "Search",
+        "x": 389,
+        "y": 713,
+        "w": 77,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "list-filter-toggle",
+        "text": "\u25bd Filter",
+        "x": 474,
+        "y": 713,
+        "w": 79,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "columns-picker-toggle",
+        "text": "\u2630 Columns",
+        "x": 622,
+        "y": 659,
+        "w": 105,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      }
+    ],
+    "actions": [
+      {
+        "tag": "A",
+        "cls": "button",
+        "text": "\u2315 Discovery",
+        "x": 635,
+        "y": 105,
+        "w": 109,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "6px"
+      },
+      {
+        "tag": "A",
+        "cls": "button",
+        "text": "\u25c8 Topology",
+        "x": 24,
+        "y": 182,
+        "w": 108,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "6px"
+      },
+      {
+        "tag": "A",
+        "cls": "button",
+        "text": "\u25a4 Racks",
+        "x": 186,
+        "y": 182,
+        "w": 86,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "6px"
+      },
+      {
+        "tag": "A",
+        "cls": "button",
+        "text": "\u21ea Import",
+        "x": 326,
+        "y": 182,
+        "w": 92,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "6px"
+      },
+      {
+        "tag": "A",
+        "cls": "button",
+        "text": "\u26ca Permissions",
+        "x": 473,
+        "y": 182,
+        "w": 126,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "6px"
+      },
+      {
+        "tag": "A",
+        "cls": "primary button",
+        "text": "+ New CI",
+        "x": 654,
+        "y": 182,
+        "w": 90,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "6px"
+      },
+      {
+        "tag": "A",
+        "cls": "button",
+        "text": "\u2b07 Export CSV",
+        "x": 439,
+        "y": 267,
+        "w": 124,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "6px"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "button",
+        "text": "\ud83d\uddb6 Print / Save as PDF",
+        "x": 570,
+        "y": 267,
+        "w": 174,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "",
+        "text": "Search",
+        "x": 389,
+        "y": 713,
+        "w": 77,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "list-filter-toggle",
+        "text": "\u25bd Filter",
+        "x": 474,
+        "y": 713,
+        "w": 79,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "columns-picker-toggle",
+        "text": "\u2630 Columns",
+        "x": 622,
+        "y": 659,
+        "w": 105,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      }
+    ],
+    "fields": [
+      {
+        "tag": "INPUT",
+        "cls": "",
+        "text": "Name, serial, IP, model, vendor, location",
+        "x": 41,
+        "y": 713,
+        "w": 340,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      }
+    ],
+    "panels": [
+      {
+        "tag": "SECTION",
+        "cls": "list-workspace",
+        "text": "\u2630Configuration items1 record\n    \n      \n      \n      \n     ",
+        "x": 24,
+        "y": 644,
+        "w": 720,
+        "h": 248.5,
+        "font": "14px",
+        "pad": "0px",
+        "gap": "normal"
+      },
+      {
+        "tag": "SECTION",
+        "cls": "panel",
+        "text": "Service relationships\nNo relationships mapped yet.\n\n\nAdd rel",
+        "x": 24,
+        "y": 913,
+        "w": 720,
+        "h": 137.5,
+        "font": "14px",
+        "pad": "20px",
+        "gap": "normal"
+      }
+    ],
+    "outside": []
+  },
+  {
+    "route": "/projects/WEB/board",
+    "overflow": false,
+    "buttons": [
+      {
+        "tag": "BUTTON",
+        "cls": "button wi-star",
+        "text": "\u2606",
+        "x": 546,
+        "y": 143,
+        "w": 44,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      },
+      {
+        "tag": "A",
+        "cls": "primary",
+        "text": "Create work item",
+        "x": 598,
+        "y": 143,
+        "w": 146,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "6px"
+      },
+      {
+        "tag": "A",
+        "cls": "button",
+        "text": "Plan in backlog \u2197",
+        "x": 595,
+        "y": 307,
+        "w": 149,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "6px"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "button",
+        "text": "Search",
+        "x": 647,
+        "y": 437,
+        "w": 77,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      }
+    ],
+    "actions": [
+      {
+        "tag": "BUTTON",
+        "cls": "button wi-star",
+        "text": "\u2606",
+        "x": 546,
+        "y": 143,
+        "w": 44,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      },
+      {
+        "tag": "A",
+        "cls": "primary",
+        "text": "Create work item",
+        "x": 598,
+        "y": 143,
+        "w": 146,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "6px"
+      },
+      {
+        "tag": "SUMMARY",
+        "cls": "button",
+        "text": "View settings",
+        "x": 275,
+        "y": 307,
+        "w": 122,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "6px"
+      },
+      {
+        "tag": "A",
+        "cls": "button",
+        "text": "Plan in backlog \u2197",
+        "x": 595,
+        "y": 307,
+        "w": 149,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "6px"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "button",
+        "text": "Search",
+        "x": 647,
+        "y": 437,
+        "w": 77,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      }
+    ],
+    "fields": [
+      {
+        "tag": "INPUT",
+        "cls": "",
+        "text": "Title, description or key",
+        "x": 44,
+        "y": 381,
+        "w": 240,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "SELECT",
+        "cls": "",
+        "text": "AnyoneMeUnassignedAiko TanakaBen CarterSystem Administrator",
+        "x": 296,
+        "y": 381,
+        "w": 140,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "INPUT",
+        "cls": "select-enhance-input",
+        "text": "",
+        "x": 296,
+        "y": 381,
+        "w": 140,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 34px 11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "SELECT",
+        "cls": "",
+        "text": "All typesEpicStoryTaskBugSubtask",
+        "x": 448,
+        "y": 381,
+        "w": 140,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "INPUT",
+        "cls": "select-enhance-input",
+        "text": "",
+        "x": 448,
+        "y": 381,
+        "w": 140,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 34px 11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "SELECT",
+        "cls": "",
+        "text": "All prioritiesHighestHighMediumLowLowest",
+        "x": 44,
+        "y": 437,
+        "w": 140,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "INPUT",
+        "cls": "select-enhance-input",
+        "text": "",
+        "x": 44,
+        "y": 437,
+        "w": 140,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 34px 11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "SELECT",
+        "cls": "",
+        "text": "All epicsWEB-1 \u00b7 Sign-in",
+        "x": 196,
+        "y": 437,
+        "w": 129,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "SELECT",
+        "cls": "",
+        "text": "All labelsui",
+        "x": 337,
+        "y": 437,
+        "w": 84,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "SELECT",
+        "cls": "",
+        "text": "No groupingRows by assigneeRows by epic",
+        "x": 433,
+        "y": 437,
+        "w": 143,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "INPUT",
+        "cls": "",
+        "text": "+ Add a work item",
+        "x": 32,
+        "y": 963,
+        "w": 163,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "SELECT",
+        "cls": "",
+        "text": "StoryTaskBug",
+        "x": 199,
+        "y": 963,
+        "w": 57,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "INPUT",
+        "cls": "",
+        "text": "+ Add a work item",
+        "x": 284,
+        "y": 963,
+        "w": 163,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "SELECT",
+        "cls": "",
+        "text": "StoryTaskBug",
+        "x": 451,
+        "y": 963,
+        "w": 57,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "INPUT",
+        "cls": "",
+        "text": "+ Add a work item",
+        "x": 536,
+        "y": 963,
+        "w": 163,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "SELECT",
+        "cls": "",
+        "text": "StoryTaskBug",
+        "x": 703,
+        "y": 963,
+        "w": 57,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "INPUT",
+        "cls": "",
+        "text": "+ Add a work item",
+        "x": 788,
+        "y": 963,
+        "w": 163,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "SELECT",
+        "cls": "",
+        "text": "StoryTaskBug",
+        "x": 955,
+        "y": 963,
+        "w": 57,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      }
+    ],
+    "panels": [
+      {
+        "tag": "FORM",
+        "cls": "panel project-filters",
+        "text": "Search\n  AssigneeAnyoneMeUnassignedAiko TanakaBen CarterSyst",
+        "x": 24,
+        "y": 361,
+        "w": 720,
+        "h": 141,
+        "font": "14px",
+        "pad": "20px",
+        "gap": "12px"
+      }
+    ],
+    "outside": [
+      {
+        "tag": "INPUT",
+        "cls": "",
+        "text": "+ Add a work item",
+        "x": 788,
+        "y": 963,
+        "w": 163,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "SELECT",
+        "cls": "",
+        "text": "StoryTaskBug",
+        "x": 955,
+        "y": 963,
+        "w": 57,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      }
+    ]
+  },
+  {
+    "route": "/projects/WEB/backlog",
+    "overflow": false,
+    "buttons": [
+      {
+        "tag": "BUTTON",
+        "cls": "button wi-star",
+        "text": "\u2606",
+        "x": 546,
+        "y": 143,
+        "w": 44,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      },
+      {
+        "tag": "A",
+        "cls": "primary",
+        "text": "Create work item",
+        "x": 598,
+        "y": 143,
+        "w": 146,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "6px"
+      },
+      {
+        "tag": "A",
+        "cls": "button",
+        "text": "All sprints and backlog",
+        "x": 24,
+        "y": 456,
+        "w": 184,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "6px"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "primary",
+        "text": "Apply filters",
+        "x": 492,
+        "y": 637,
+        "w": 112,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      },
+      {
+        "tag": "A",
+        "cls": "button",
+        "text": "Clear filters",
+        "x": 614,
+        "y": 637,
+        "w": 109,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "6px"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "",
+        "text": "Open view",
+        "x": 24,
+        "y": 977,
+        "w": 153,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "",
+        "text": "Move selected",
+        "x": 227,
+        "y": 973,
+        "w": 128,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "",
+        "text": "Save",
+        "x": 673,
+        "y": 1193,
+        "w": 62,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "",
+        "text": "Save",
+        "x": 673,
+        "y": 1305,
+        "w": 62,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "",
+        "text": "Move up",
+        "x": 767,
+        "y": 1283,
+        "w": 87,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "",
+        "text": "Save",
+        "x": 673,
+        "y": 1417,
+        "w": 62,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "",
+        "text": "Move up",
+        "x": 767,
+        "y": 1395,
+        "w": 87,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      }
+    ],
+    "actions": [
+      {
+        "tag": "BUTTON",
+        "cls": "button wi-star",
+        "text": "\u2606",
+        "x": 546,
+        "y": 143,
+        "w": 44,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      },
+      {
+        "tag": "A",
+        "cls": "primary",
+        "text": "Create work item",
+        "x": 598,
+        "y": 143,
+        "w": 146,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "6px"
+      },
+      {
+        "tag": "A",
+        "cls": "button",
+        "text": "All sprints and backlog",
+        "x": 24,
+        "y": 456,
+        "w": 184,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "6px"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "primary",
+        "text": "Apply filters",
+        "x": 492,
+        "y": 637,
+        "w": 112,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      },
+      {
+        "tag": "A",
+        "cls": "button",
+        "text": "Clear filters",
+        "x": 614,
+        "y": 637,
+        "w": 109,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "6px"
+      },
+      {
+        "tag": "SUMMARY",
+        "cls": "button",
+        "text": "View settings",
+        "x": 601,
+        "y": 693,
+        "w": 122,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "6px"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "",
+        "text": "Open view",
+        "x": 24,
+        "y": 977,
+        "w": 153,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "",
+        "text": "Move selected",
+        "x": 227,
+        "y": 973,
+        "w": 128,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "",
+        "text": "Save",
+        "x": 673,
+        "y": 1193,
+        "w": 62,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "",
+        "text": "Save",
+        "x": 673,
+        "y": 1305,
+        "w": 62,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "",
+        "text": "Move up",
+        "x": 767,
+        "y": 1283,
+        "w": 87,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "",
+        "text": "Save",
+        "x": 673,
+        "y": 1417,
+        "w": 62,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "",
+        "text": "Move up",
+        "x": 767,
+        "y": 1395,
+        "w": 87,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      }
+    ],
+    "fields": [
+      {
+        "tag": "INPUT",
+        "cls": "",
+        "text": "",
+        "x": 45,
+        "y": 559,
+        "w": 162,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "SELECT",
+        "cls": "",
+        "text": "AnyoneMeUnassignedAiko TanakaBen CarterSystem Administrator",
+        "x": 217,
+        "y": 559,
+        "w": 162,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "INPUT",
+        "cls": "select-enhance-input",
+        "text": "",
+        "x": 217,
+        "y": 559,
+        "w": 162,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 34px 11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "SELECT",
+        "cls": "",
+        "text": "All versions",
+        "x": 389,
+        "y": 559,
+        "w": 162,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "SELECT",
+        "cls": "",
+        "text": "All epicsSign-in",
+        "x": 561,
+        "y": 559,
+        "w": 162,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "SELECT",
+        "cls": "",
+        "text": "All workAssigned to meUnassignedFlaggedOverdueUnestimated",
+        "x": 45,
+        "y": 637,
+        "w": 437,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "INPUT",
+        "cls": "select-enhance-input",
+        "text": "",
+        "x": 45,
+        "y": 637,
+        "w": 437,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 34px 11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "SELECT",
+        "cls": "",
+        "text": "Backlog",
+        "x": 24,
+        "y": 925,
+        "w": 153,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "SELECT",
+        "cls": "",
+        "text": "Backlog",
+        "x": 227,
+        "y": 921,
+        "w": 500,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "SELECT",
+        "cls": "",
+        "text": "To doIn progressIn reviewDone",
+        "x": 539,
+        "y": 1170,
+        "w": 110,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "INPUT",
+        "cls": "",
+        "text": "",
+        "x": 673,
+        "y": 1146,
+        "w": 70,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "SELECT",
+        "cls": "",
+        "text": "To doIn progressIn reviewDone",
+        "x": 539,
+        "y": 1282,
+        "w": 110,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "INPUT",
+        "cls": "",
+        "text": "",
+        "x": 673,
+        "y": 1258,
+        "w": 70,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "SELECT",
+        "cls": "",
+        "text": "To doIn progressIn reviewDone",
+        "x": 539,
+        "y": 1394,
+        "w": 110,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      },
+      {
+        "tag": "INPUT",
+        "cls": "",
+        "text": "",
+        "x": 673,
+        "y": 1370,
+        "w": 70,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 10px",
+        "gap": "normal"
+      }
+    ],
+    "panels": [
+      {
+        "tag": "SECTION",
+        "cls": "panel backlog-controls",
+        "text": "Search backlog\nAssigneeAnyoneMeUnassignedAiko TanakaBen Cart",
+        "x": 24,
+        "y": 514,
+        "w": 720,
+        "h": 275,
+        "font": "14px",
+        "pad": "20px",
+        "gap": "normal"
+      },
+      {
+        "tag": "FORM",
+        "cls": "panel sprint-toolbar",
+        "text": "Planning viewBacklogOpen view",
+        "x": 24,
+        "y": 883,
+        "w": 153,
+        "h": 150,
+        "font": "14px",
+        "pad": "12px 0px",
+        "gap": "8px"
+      },
+      {
+        "tag": "SECTION",
+        "cls": "panel sprint-backlog-panel",
+        "text": "Backlog3 work items\nMove selected work toBacklogMove selecte",
+        "x": 210,
+        "y": 805,
+        "w": 534,
+        "h": 729,
+        "font": "14px",
+        "pad": "16px",
+        "gap": "normal"
+      },
+      {
+        "tag": "DETAILS",
+        "cls": "panel",
+        "text": "Create sprintSprint nameSprint goalStart (JST)End (JST)Creat",
+        "x": 210,
+        "y": 1550,
+        "w": 534,
+        "h": 55,
+        "font": "14px",
+        "pad": "16px",
+        "gap": "normal"
+      },
+      {
+        "tag": "SECTION",
+        "cls": "panel",
+        "text": "Velocity \u00b7 last 10 completed sprintsCommitted estimates are ",
+        "x": 210,
+        "y": 1621,
+        "w": 534,
+        "h": 225.5,
+        "font": "14px",
+        "pad": "16px",
+        "gap": "normal"
+      }
+    ],
+    "outside": [
+      {
+        "tag": "BUTTON",
+        "cls": "",
+        "text": "Move up",
+        "x": 767,
+        "y": 1283,
+        "w": 87,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "",
+        "text": "Move up",
+        "x": 767,
+        "y": 1395,
+        "w": 87,
+        "h": 44,
+        "font": "14px",
+        "pad": "11px 14px",
+        "gap": "normal"
+      }
+    ]
+  }
+]

@@ -1,0 +1,150 @@
+FFFF..                                                                   [100%]
+=================================== FAILURES ===================================
+_______________ test_malformed_csrf_token_returns_400[\xe9-form] _______________
+
+client = <FlaskClient <Flask 'app'>>, app = <Flask 'app'>, transport = 'form'
+token = 'é'
+
+    @pytest.mark.parametrize('transport', ['form', 'header'])
+    @pytest.mark.parametrize('token', ['é', '安全', 'wrong-ascii-token'])
+    def test_malformed_csrf_token_returns_400(client, app, transport, token):
+        app.config['CSRF_ENABLED'] = True
+        with client.session_transaction() as session:
+            session['_csrf_token'] = 'a' * 43
+        response = client.post('/login', data={'_csrf_token': token} if transport == 'form' else {},
+                               headers={'X-CSRF-Token': token} if transport == 'header' else {})
+>       assert response.status_code == 400
+E       assert 500 == 400
+E        +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code
+
+tests/test_review_20261025.py:82: AssertionError
+----------------------------- Captured stdout call -----------------------------
+{"timestamp": "2026-10-24T17:18:48.784343+00:00", "level": "ERROR", "logger": "app", "message": "Unhandled exception on POST /login", "exception": "Traceback (most recent call last):\n  File \"/Users/anushka/.virtualenvs/serviceops/lib/python3.14/site-packages/flask/app.py\", line 915, in full_dispatch_request\n    rv = self.preprocess_request()\n  File \"/Users/anushka/.virtualenvs/serviceops/lib/python3.14/site-packages/flask/app.py\", line 1291, in preprocess_request\n    rv = self.ensure_sync(before_func)()\n  File \"/Volumes/project/ServiceOps/app.py\", line 7689, in verify_csrf\n    if not expected or not supplied or not hmac.compare_digest(expected, supplied):\n                                           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\nTypeError: comparing strings with non-ASCII characters is not supported\n"}
+{"timestamp": "2026-10-24T17:18:50.826444+00:00", "level": "INFO", "logger": "serviceops.request", "message": "POST /login -> 500", "request_id": "a46856f9-0953-4990-8e1b-f47e4ffd9aa8", "trace_id": "31c0432052da6dd390da778eb8791b98", "method": "POST", "path": "/login", "status_code": 500, "duration_ms": 2039.93, "remote_addr": "127.0.0.1", "client_device": "Browser on Unknown OS"}
+------------------------------ Captured log call -------------------------------
+ERROR    app:app.py:7861 Unhandled exception on POST /login
+Traceback (most recent call last):
+  File "/Users/anushka/.virtualenvs/serviceops/lib/python3.14/site-packages/flask/app.py", line 915, in full_dispatch_request
+    rv = self.preprocess_request()
+  File "/Users/anushka/.virtualenvs/serviceops/lib/python3.14/site-packages/flask/app.py", line 1291, in preprocess_request
+    rv = self.ensure_sync(before_func)()
+  File "/Volumes/project/ServiceOps/app.py", line 7689, in verify_csrf
+    if not expected or not supplied or not hmac.compare_digest(expected, supplied):
+                                           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+TypeError: comparing strings with non-ASCII characters is not supported
+INFO     serviceops.request:app.py:7767 POST /login -> 500
+______________ test_malformed_csrf_token_returns_400[\xe9-header] ______________
+
+client = <FlaskClient <Flask 'app'>>, app = <Flask 'app'>, transport = 'header'
+token = 'é'
+
+    @pytest.mark.parametrize('transport', ['form', 'header'])
+    @pytest.mark.parametrize('token', ['é', '安全', 'wrong-ascii-token'])
+    def test_malformed_csrf_token_returns_400(client, app, transport, token):
+        app.config['CSRF_ENABLED'] = True
+        with client.session_transaction() as session:
+            session['_csrf_token'] = 'a' * 43
+        response = client.post('/login', data={'_csrf_token': token} if transport == 'form' else {},
+                               headers={'X-CSRF-Token': token} if transport == 'header' else {})
+>       assert response.status_code == 400
+E       assert 500 == 400
+E        +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code
+
+tests/test_review_20261025.py:82: AssertionError
+----------------------------- Captured stdout call -----------------------------
+{"timestamp": "2026-10-24T17:18:51.099244+00:00", "level": "ERROR", "logger": "app", "message": "Unhandled exception on POST /login", "exception": "Traceback (most recent call last):\n  File \"/Users/anushka/.virtualenvs/serviceops/lib/python3.14/site-packages/flask/app.py\", line 915, in full_dispatch_request\n    rv = self.preprocess_request()\n  File \"/Users/anushka/.virtualenvs/serviceops/lib/python3.14/site-packages/flask/app.py\", line 1291, in preprocess_request\n    rv = self.ensure_sync(before_func)()\n  File \"/Volumes/project/ServiceOps/app.py\", line 7689, in verify_csrf\n    if not expected or not supplied or not hmac.compare_digest(expected, supplied):\n                                           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\nTypeError: comparing strings with non-ASCII characters is not supported\n"}
+{"timestamp": "2026-10-24T17:18:51.250948+00:00", "level": "INFO", "logger": "serviceops.request", "message": "POST /login -> 500", "request_id": "88eb074e-1de2-41f0-a6b9-88d033a0d608", "trace_id": "527293115cdf065993ec486a47a38511", "method": "POST", "path": "/login", "status_code": 500, "duration_ms": 150.29, "remote_addr": "127.0.0.1", "client_hostname": "localhost", "client_device": "Browser on Unknown OS"}
+------------------------------ Captured log call -------------------------------
+ERROR    app:app.py:7861 Unhandled exception on POST /login
+Traceback (most recent call last):
+  File "/Users/anushka/.virtualenvs/serviceops/lib/python3.14/site-packages/flask/app.py", line 915, in full_dispatch_request
+    rv = self.preprocess_request()
+  File "/Users/anushka/.virtualenvs/serviceops/lib/python3.14/site-packages/flask/app.py", line 1291, in preprocess_request
+    rv = self.ensure_sync(before_func)()
+  File "/Volumes/project/ServiceOps/app.py", line 7689, in verify_csrf
+    if not expected or not supplied or not hmac.compare_digest(expected, supplied):
+                                           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+TypeError: comparing strings with non-ASCII characters is not supported
+INFO     serviceops.request:app.py:7767 POST /login -> 500
+___________ test_malformed_csrf_token_returns_400[\u5b89\u5168-form] ___________
+
+client = <FlaskClient <Flask 'app'>>, app = <Flask 'app'>, transport = 'form'
+token = '安全'
+
+    @pytest.mark.parametrize('transport', ['form', 'header'])
+    @pytest.mark.parametrize('token', ['é', '安全', 'wrong-ascii-token'])
+    def test_malformed_csrf_token_returns_400(client, app, transport, token):
+        app.config['CSRF_ENABLED'] = True
+        with client.session_transaction() as session:
+            session['_csrf_token'] = 'a' * 43
+        response = client.post('/login', data={'_csrf_token': token} if transport == 'form' else {},
+                               headers={'X-CSRF-Token': token} if transport == 'header' else {})
+>       assert response.status_code == 400
+E       assert 500 == 400
+E        +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code
+
+tests/test_review_20261025.py:82: AssertionError
+----------------------------- Captured stdout call -----------------------------
+{"timestamp": "2026-10-24T17:18:51.398743+00:00", "level": "ERROR", "logger": "app", "message": "Unhandled exception on POST /login", "exception": "Traceback (most recent call last):\n  File \"/Users/anushka/.virtualenvs/serviceops/lib/python3.14/site-packages/flask/app.py\", line 915, in full_dispatch_request\n    rv = self.preprocess_request()\n  File \"/Users/anushka/.virtualenvs/serviceops/lib/python3.14/site-packages/flask/app.py\", line 1291, in preprocess_request\n    rv = self.ensure_sync(before_func)()\n  File \"/Volumes/project/ServiceOps/app.py\", line 7689, in verify_csrf\n    if not expected or not supplied or not hmac.compare_digest(expected, supplied):\n                                           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\nTypeError: comparing strings with non-ASCII characters is not supported\n"}
+{"timestamp": "2026-10-24T17:18:51.526075+00:00", "level": "INFO", "logger": "serviceops.request", "message": "POST /login -> 500", "request_id": "61e80c7c-ac52-4494-968e-09d72df0f977", "trace_id": "b8abd4f154a0c0c02700f9d2b809ff8c", "method": "POST", "path": "/login", "status_code": 500, "duration_ms": 125.37, "remote_addr": "127.0.0.1", "client_hostname": "localhost", "client_device": "Browser on Unknown OS"}
+------------------------------ Captured log call -------------------------------
+ERROR    app:app.py:7861 Unhandled exception on POST /login
+Traceback (most recent call last):
+  File "/Users/anushka/.virtualenvs/serviceops/lib/python3.14/site-packages/flask/app.py", line 915, in full_dispatch_request
+    rv = self.preprocess_request()
+  File "/Users/anushka/.virtualenvs/serviceops/lib/python3.14/site-packages/flask/app.py", line 1291, in preprocess_request
+    rv = self.ensure_sync(before_func)()
+  File "/Volumes/project/ServiceOps/app.py", line 7689, in verify_csrf
+    if not expected or not supplied or not hmac.compare_digest(expected, supplied):
+                                           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+TypeError: comparing strings with non-ASCII characters is not supported
+INFO     serviceops.request:app.py:7767 POST /login -> 500
+__________ test_malformed_csrf_token_returns_400[\u5b89\u5168-header] __________
+
+client = <FlaskClient <Flask 'app'>>, app = <Flask 'app'>, transport = 'header'
+token = '安全'
+
+    @pytest.mark.parametrize('transport', ['form', 'header'])
+    @pytest.mark.parametrize('token', ['é', '安全', 'wrong-ascii-token'])
+    def test_malformed_csrf_token_returns_400(client, app, transport, token):
+        app.config['CSRF_ENABLED'] = True
+        with client.session_transaction() as session:
+            session['_csrf_token'] = 'a' * 43
+        response = client.post('/login', data={'_csrf_token': token} if transport == 'form' else {},
+                               headers={'X-CSRF-Token': token} if transport == 'header' else {})
+>       assert response.status_code == 400
+E       assert 500 == 400
+E        +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code
+
+tests/test_review_20261025.py:82: AssertionError
+----------------------------- Captured stdout call -----------------------------
+{"timestamp": "2026-10-24T17:18:51.740756+00:00", "level": "ERROR", "logger": "app", "message": "Unhandled exception on POST /login", "exception": "Traceback (most recent call last):\n  File \"/Users/anushka/.virtualenvs/serviceops/lib/python3.14/site-packages/flask/app.py\", line 915, in full_dispatch_request\n    rv = self.preprocess_request()\n  File \"/Users/anushka/.virtualenvs/serviceops/lib/python3.14/site-packages/flask/app.py\", line 1291, in preprocess_request\n    rv = self.ensure_sync(before_func)()\n  File \"/Volumes/project/ServiceOps/app.py\", line 7689, in verify_csrf\n    if not expected or not supplied or not hmac.compare_digest(expected, supplied):\n                                           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\nTypeError: comparing strings with non-ASCII characters is not supported\n"}
+{"timestamp": "2026-10-24T17:18:51.860344+00:00", "level": "INFO", "logger": "serviceops.request", "message": "POST /login -> 500", "request_id": "eb48e7fe-7a0f-4a8b-8630-051311475aa2", "trace_id": "0e54e917ac29c1d2f3866aab7871a069", "method": "POST", "path": "/login", "status_code": 500, "duration_ms": 118.3, "remote_addr": "127.0.0.1", "client_hostname": "localhost", "client_device": "Browser on Unknown OS"}
+------------------------------ Captured log call -------------------------------
+ERROR    app:app.py:7861 Unhandled exception on POST /login
+Traceback (most recent call last):
+  File "/Users/anushka/.virtualenvs/serviceops/lib/python3.14/site-packages/flask/app.py", line 915, in full_dispatch_request
+    rv = self.preprocess_request()
+  File "/Users/anushka/.virtualenvs/serviceops/lib/python3.14/site-packages/flask/app.py", line 1291, in preprocess_request
+    rv = self.ensure_sync(before_func)()
+  File "/Volumes/project/ServiceOps/app.py", line 7689, in verify_csrf
+    if not expected or not supplied or not hmac.compare_digest(expected, supplied):
+                                           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+TypeError: comparing strings with non-ASCII characters is not supported
+INFO     serviceops.request:app.py:7767 POST /login -> 500
+=============================== warnings summary ===============================
+../../../Users/anushka/.virtualenvs/serviceops/lib/python3.14/site-packages/ldap3/utils/asn1.py:50
+  /Users/anushka/.virtualenvs/serviceops/lib/python3.14/site-packages/ldap3/utils/asn1.py:50: DeprecationWarning: tagMap is deprecated. Please use TAG_MAP instead.
+    from pyasn1.codec.ber.encoder import tagMap, typeMap, AbstractItemEncoder
+
+../../../Users/anushka/.virtualenvs/serviceops/lib/python3.14/site-packages/ldap3/utils/asn1.py:50
+  /Users/anushka/.virtualenvs/serviceops/lib/python3.14/site-packages/ldap3/utils/asn1.py:50: DeprecationWarning: typeMap is deprecated. Please use TYPE_MAP instead.
+    from pyasn1.codec.ber.encoder import tagMap, typeMap, AbstractItemEncoder
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_review_20261025.py::test_malformed_csrf_token_returns_400[\xe9-form]
+FAILED tests/test_review_20261025.py::test_malformed_csrf_token_returns_400[\xe9-header]
+FAILED tests/test_review_20261025.py::test_malformed_csrf_token_returns_400[\u5b89\u5168-form]
+FAILED tests/test_review_20261025.py::test_malformed_csrf_token_returns_400[\u5b89\u5168-header]
+4 failed, 2 passed, 4 deselected, 2 warnings in 8.42s

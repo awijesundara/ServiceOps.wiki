@@ -72,3 +72,11 @@ Follows `20261014_0127`. Additive: tables `dashboard` (personal, owned by a user
 Current head: `20261016_0128`.
 
 Take and restore-test a backup before deployment. Run the chart's migration job, then roll out matching application and worker images. Helm upgrades use `--wait` without `--atomic`, because committed migrations must not automatically roll back to an incompatible application image. Never manually stamp the schema version. [Deployment and recovery](Deployment-and-Recovery) records the acceptance process.
+
+## Service offering names per tenant — 20261023_0142
+
+Follows `20261021_0141`; contract revision after 1.113.67. Replaces installation-wide service-name uniqueness with `UNIQUE (tenant_id, name)` while retaining existing records. The web form also rejects case-insensitive duplicate names. PostgreSQL and SQLite upgrade/downgrade/upgrade checks cover existing records, duplicate rejection, shared names across tenants, and a downgrade refusal before schema changes when shared names exist. Administrators must resolve shared names before downgrading to global uniqueness.
+
+## Team-owned services — 20261023_0143
+
+Follows `20261023_0142`; contract revision after 1.113.67. Makes `service_offering.owner_id` nullable, preserving every existing person reference, team assignment and CI mapping. New service forms require an eligible owning team and do not accept individual ownership assignments. Existing unassigned teams are not fabricated or backfilled. PostgreSQL and SQLite tests cover upgrade, idempotence, legacy-reference preservation, person-free service insertion and guarded downgrade/re-upgrade. Downgrade refuses before schema changes while person-free services exist; it never invents a person to satisfy the older constraint.

@@ -873,3 +873,7 @@ The [project search contract](Project-Search#rest-api) documents cross-project q
 ## Project sprints and reports
 
 [The sprint API contract](Project-Sprints) covers paged sprint lifecycle, assignment/ranking, immutable events, membership, daily reports and velocity. It applies existing projects:read/projects:write scopes and project permissions. OpenAPI includes each endpoint.
+
+## Derived change-service impact
+
+The existing `GET /api/v1/tickets/{number}/details` and mobile details response now includes the additive `impacted_services` array in `TicketDetails` (also under `details` in `GET /api/v1/tickets/{number}`). Each entry has `id`, `name`, `criticality`, `status` and `configuration_items`; the latter contains the readable mapped CI's `id`, `name` and service-mapping `relationship_role` (Primary or Supporting). This derives from the change's primary/affected CIs and current service mappings. It does not add artificial CI links to `configuration_items` or change the manual impacted-CI contract. The array is empty for non-change records, requesters, or scope without readable mappings. Existing ticket visibility, `tickets:read`, tenant and CI-class read checks apply. OpenAPI defines `ImpactedService`.

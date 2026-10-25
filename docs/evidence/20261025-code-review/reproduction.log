@@ -1,0 +1,52 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_____________ test_quota_counts_calls_beyond_old_global_row_limit ______________
+
+app = <Flask 'app'>
+
+    def test_quota_counts_calls_beyond_old_global_row_limit(app):
+        at = datetime(2026, 10, 25, 12, tzinfo=timezone.utc)
+        with app.app_context():
+            service = AIConnection(tenant_id=1, name='High volume', provider='self_hosted', model='test',
+                                   endpoint='http://localhost:11434', rpd_limit=20001)
+            db.session.add(service)
+            db.session.flush()
+            db.session.execute(insert(AICall), [dict(tenant_id=1, connection_id=service.id,
+                started_at=at - timedelta(seconds=10), prompt_tokens=2, completion_tokens=1) for _ in range(20001)])
+            db.session.commit()
+            head = quota.headroom(service, quota.recent_calls(1, at), at=at)
+>           assert head.rpd_used == 20001
+E           AssertionError: assert 20000 == 20001
+E            +  where 20000 = Headroom(ok=True, score=4.99975001250208e-05, reason='', wait=0, rpm_used=20000, tpm_used=60000, rpd_used=20000, resets_in=43200).rpd_used
+
+tests/test_review_20261025.py:27: AssertionError
+___________ test_daily_reset_wait_tracks_daylight_saving_transition ____________
+
+    def test_daily_reset_wait_tracks_daylight_saving_transition():
+        # Los Angeles falls back on Nov 1: this local calendar day lasts 25 hours.
+        at = datetime(2026, 11, 1, 7, tzinfo=timezone.utc)
+        service = connection()
+        service.quota_tz = 'America/Los_Angeles'
+        service.rpd_limit = 1
+        calls = {1: [SimpleNamespace(started_at=at, prompt_tokens=1, completion_tokens=0)]}
+        head = quota.headroom(service, calls, at=at)
+>       assert not head.ok and head.wait == 25 * 3600
+E       AssertionError: assert (not False and 86400 == (25 * 3600))
+E        +  where False = Headroom(ok=False, score=0.0, reason='day', wait=86400, rpm_used=1, tpm_used=1, rpd_used=1, resets_in=86400).ok
+E        +  and   86400 = Headroom(ok=False, score=0.0, reason='day', wait=86400, rpm_used=1, tpm_used=1, rpd_used=1, resets_in=86400).wait
+
+tests/test_review_20261025.py:40: AssertionError
+=============================== warnings summary ===============================
+../../../Users/anushka/.virtualenvs/serviceops/lib/python3.14/site-packages/ldap3/utils/asn1.py:50
+  /Users/anushka/.virtualenvs/serviceops/lib/python3.14/site-packages/ldap3/utils/asn1.py:50: DeprecationWarning: tagMap is deprecated. Please use TAG_MAP instead.
+    from pyasn1.codec.ber.encoder import tagMap, typeMap, AbstractItemEncoder
+
+../../../Users/anushka/.virtualenvs/serviceops/lib/python3.14/site-packages/ldap3/utils/asn1.py:50
+  /Users/anushka/.virtualenvs/serviceops/lib/python3.14/site-packages/ldap3/utils/asn1.py:50: DeprecationWarning: typeMap is deprecated. Please use TYPE_MAP instead.
+    from pyasn1.codec.ber.encoder import tagMap, typeMap, AbstractItemEncoder
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_review_20261025.py::test_quota_counts_calls_beyond_old_global_row_limit
+FAILED tests/test_review_20261025.py::test_daily_reset_wait_tracks_daylight_saving_transition
+2 failed, 2 warnings in 9.15s
