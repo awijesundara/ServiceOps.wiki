@@ -1,0 +1,5 @@
+{
+  "serviceops_core/safe_redirect.py": "d95ecdf59a5c0398a528f3209eb32332e8cc51853656e5696488fe7a901d8eea",
+  "serviceops_core/web/mobile_auth.py": "04de4ffa043c43b216a66ca1ee3270cee8a66712717937beed275e62bba0d121",
+  "serviceops_core/web/workspace.py": "7809025b7c8eda47d641ffb805417892364e6e731664dc530b7f157ff7c8271d"
+}

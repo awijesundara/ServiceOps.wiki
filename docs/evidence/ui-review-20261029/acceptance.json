@@ -1,0 +1,114 @@
+{
+  "image_digest": "sha256:794d3c0aff6cc8e9d57235053f1841495958d2cf1bcdf32c0b41fec824c68141",
+  "deployments": {
+    "serviceops": {
+      "rollout": "deployment \"serviceops\" successfully rolled out",
+      "images": [
+        "localhost:32000/serviceops-server@sha256:794d3c0aff6cc8e9d57235053f1841495958d2cf1bcdf32c0b41fec824c68141",
+        "localhost:32000/serviceops-server@sha256:794d3c0aff6cc8e9d57235053f1841495958d2cf1bcdf32c0b41fec824c68141"
+      ],
+      "pods": [
+        {
+          "name": "serviceops-76f979fd9d-8fn9z",
+          "containers": [
+            {
+              "name": "serviceops",
+              "ready": true,
+              "restartCount": 0,
+              "imageID": "localhost:32000/serviceops-server@sha256:794d3c0aff6cc8e9d57235053f1841495958d2cf1bcdf32c0b41fec824c68141"
+            },
+            {
+              "name": "static-edge",
+              "ready": true,
+              "restartCount": 0,
+              "imageID": "localhost:32000/serviceops-server@sha256:794d3c0aff6cc8e9d57235053f1841495958d2cf1bcdf32c0b41fec824c68141"
+            }
+          ]
+        }
+      ]
+    },
+    "serviceops-worker": {
+      "rollout": "deployment \"serviceops-worker\" successfully rolled out",
+      "images": [
+        "localhost:32000/serviceops-server@sha256:794d3c0aff6cc8e9d57235053f1841495958d2cf1bcdf32c0b41fec824c68141"
+      ],
+      "pods": [
+        {
+          "name": "serviceops-worker-69f865774-89w5s",
+          "containers": [
+            {
+              "name": "outbox",
+              "ready": true,
+              "restartCount": 0,
+              "imageID": "localhost:32000/serviceops-server@sha256:794d3c0aff6cc8e9d57235053f1841495958d2cf1bcdf32c0b41fec824c68141"
+            }
+          ]
+        }
+      ]
+    },
+    "serviceops-ai-worker": {
+      "rollout": "deployment \"serviceops-ai-worker\" successfully rolled out",
+      "images": [
+        "localhost:32000/serviceops-server@sha256:794d3c0aff6cc8e9d57235053f1841495958d2cf1bcdf32c0b41fec824c68141"
+      ],
+      "pods": [
+        {
+          "name": "serviceops-ai-worker-5d6544bc67-f66nv",
+          "containers": [
+            {
+              "name": "ai",
+              "ready": true,
+              "restartCount": 0,
+              "imageID": "localhost:32000/serviceops-server@sha256:794d3c0aff6cc8e9d57235053f1841495958d2cf1bcdf32c0b41fec824c68141"
+            }
+          ]
+        }
+      ]
+    },
+    "serviceops-events": {
+      "rollout": "deployment \"serviceops-events\" successfully rolled out",
+      "images": [
+        "localhost:32000/serviceops-server@sha256:794d3c0aff6cc8e9d57235053f1841495958d2cf1bcdf32c0b41fec824c68141"
+      ],
+      "pods": [
+        {
+          "name": "serviceops-events-5c54d5969-tw2gg",
+          "containers": [
+            {
+              "name": "events",
+              "ready": true,
+              "restartCount": 0,
+              "imageID": "localhost:32000/serviceops-server@sha256:794d3c0aff6cc8e9d57235053f1841495958d2cf1bcdf32c0b41fec824c68141"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "runtime_source_files_verified": 18,
+  "pvc_unchanged": true,
+  "pvc_count": 6,
+  "database": {
+    "migration": "20261028_0147",
+    "tickets": 492,
+    "users": 1068
+  },
+  "public": {
+    "/": 302,
+    "/preferences#notifications": 302,
+    "/metrics": 302,
+    "/api/v1/openapi.json": 200,
+    "/api/v1/tickets": 401
+  },
+  "helm": [
+    {
+      "revision": 275,
+      "updated": "2026-10-29T13:55:13.356047+09:00",
+      "status": "deployed",
+      "chart": "serviceops-1.114.6",
+      "app_version": "1.114.6",
+      "description": "Upgrade complete"
+    }
+  ],
+  "backup_reference": "serviceops-ui-20261029-final-backup:/backups/serviceops-ui-20261029-final.dump"
+}

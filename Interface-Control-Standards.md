@@ -82,3 +82,7 @@ Use the shared 36px strip minimum, no visible play/pause button, single-line ell
 Empty Updates must be omitted by the server, including the label, controls, border and reserved space. Keep the independent service-health summary visible. The deployed implementation already enforces this guard; employee/admin and browser regressions verify it.
 
 The visible play/pause button has been removed at user request. The feed must initialize without a control container and must reserve no button space. [Acceptance](Updates-Without-Button-2026-10-25).
+
+## Settings, permissions and table access — 2026-10-29
+
+Use a single settings frame with equal internal gutters and inset dividers; keep fieldsets borderless inside the frame and omit the final divider. A setting group owns its save form, so an unfinished independent destination cannot block a preference save. Preserve the originating category after save. Preference tabs expose selected state, panel relationships and orientation-aware keyboard navigation; switches retain 44px touch targets. Provider disclosure forms must accommodate their complete contents without a maximum-height cap. Read dictionary permission flags explicitly to avoid collisions with methods such as `update`, and align permission headings with their cells. Make overflowing table panels keyboard focusable and show visible focus. [Review and evidence](UI-UX-Review-2026-10-29).

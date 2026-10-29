@@ -1,0 +1,43 @@
+{
+  "serviceops": "deployment \"serviceops\" successfully rolled out",
+  "serviceops-images": [
+    "localhost:32000/serviceops-server@sha256:0b5b0a210cc750158509ad7abec22010f093fde39ff6fd9a956dd979247484ac",
+    "localhost:32000/serviceops-server@sha256:0b5b0a210cc750158509ad7abec22010f093fde39ff6fd9a956dd979247484ac"
+  ],
+  "serviceops-fc47665cb-b4nr6-serviceops-errors": [],
+  "serviceops-fc47665cb-b4nr6-static-edge-errors": [],
+  "serviceops-worker": "deployment \"serviceops-worker\" successfully rolled out",
+  "serviceops-worker-images": [
+    "localhost:32000/serviceops-server@sha256:0b5b0a210cc750158509ad7abec22010f093fde39ff6fd9a956dd979247484ac"
+  ],
+  "serviceops-worker-5b8fd7787c-rhsqj-outbox-errors": [],
+  "serviceops-ai-worker": "deployment \"serviceops-ai-worker\" successfully rolled out",
+  "serviceops-ai-worker-images": [
+    "localhost:32000/serviceops-server@sha256:0b5b0a210cc750158509ad7abec22010f093fde39ff6fd9a956dd979247484ac"
+  ],
+  "serviceops-ai-worker-57cdc4957b-ssbxr-ai-errors": [],
+  "serviceops-events": "deployment \"serviceops-events\" successfully rolled out",
+  "serviceops-events-images": [
+    "localhost:32000/serviceops-server@sha256:0b5b0a210cc750158509ad7abec22010f093fde39ff6fd9a956dd979247484ac"
+  ],
+  "serviceops-events-f865fdcc5-4rkwt-events-errors": [],
+  "runtime_source_matches": true,
+  "pvc_unchanged": true,
+  "database": "20261027_0146\n491",
+  "public": {
+    "/": "302",
+    "/metrics": "302",
+    "/api/v1/openapi.json": "200",
+    "/api/v1/tickets": "401"
+  },
+  "helm": [
+    {
+      "revision": 270,
+      "updated": "2026-10-28T20:01:55.194351+09:00",
+      "status": "deployed",
+      "chart": "serviceops-1.114.5",
+      "app_version": "1.114.5",
+      "description": "Upgrade complete"
+    }
+  ]
+}

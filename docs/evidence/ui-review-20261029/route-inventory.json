@@ -1,0 +1,2415 @@
+{
+  "routes": [
+    {
+      "rule": "/static/<path:filename>",
+      "endpoint": "static",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/events/auth",
+      "endpoint": "events_auth",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/status",
+      "endpoint": "status_page_default",
+      "coverage": "requires record state, feature configuration, or is a redirect"
+    },
+    {
+      "rule": "/status/<slug>",
+      "endpoint": "status_page",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/health",
+      "endpoint": "health",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/live",
+      "endpoint": "live",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/ready",
+      "endpoint": "ready",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/metrics",
+      "endpoint": "prometheus_metrics",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/manifest.webmanifest",
+      "endpoint": "pwa_manifest",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/service-worker.js",
+      "endpoint": "pwa_service_worker",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/ipfs-home",
+      "endpoint": "ipfs_home",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/branding/company-logo.png",
+      "endpoint": "company_logo",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/help",
+      "endpoint": "help_center",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/mobile-app",
+      "endpoint": "mobile_app",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/api/v1/openapi.json",
+      "endpoint": "api_openapi",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/api/v1/auth/passkeys",
+      "endpoint": "api_passkeys_list",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/.well-known/apple-app-site-association",
+      "endpoint": "apple_app_site_association",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/api/v1/docs",
+      "endpoint": "api_docs",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/api/v1/tickets",
+      "endpoint": "api_tickets",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/api/v1/tickets/<number>",
+      "endpoint": "api_ticket_get",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/api/v1/mobile/tickets/<number>/details",
+      "endpoint": "api_ticket_details",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/api/v1/tickets/<number>/details",
+      "endpoint": "api_ticket_details",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/api/v1/mobile/tickets/<number>/rack-placements",
+      "endpoint": "api_ticket_rack_placements",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/api/v1/tickets/<number>/attachments",
+      "endpoint": "api_ticket_attachments",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/api/v1/mobile/tickets/<number>/attachments",
+      "endpoint": "api_ticket_attachments",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/api/v1/tickets/<number>/ctasks",
+      "endpoint": "api_ticket_ctasks",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/api/v1/tickets/<number>/attachments/<int:attachment_id>/download",
+      "endpoint": "api_ticket_attachment_download",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/api/v1/mobile/tickets/<number>/attachments/<int:attachment_id>/download",
+      "endpoint": "api_ticket_attachment_download",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/api/v1/mcp",
+      "endpoint": "api_mcp",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/api/v1/mobile/bootstrap",
+      "endpoint": "api_mobile_bootstrap",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/api/v1/mobile/profile/avatar",
+      "endpoint": "api_mobile_profile_avatar",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/api/v1/mobile/notifications",
+      "endpoint": "api_mobile_notifications",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/api/v1/mobile/approvals",
+      "endpoint": "api_mobile_approvals",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/api/v1/mobile/knowledge",
+      "endpoint": "api_mobile_knowledge",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/api/v1/mobile/cmdb",
+      "endpoint": "api_mobile_cmdb",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/api/v1/mobile/racks/<int:rack_id>",
+      "endpoint": "api_mobile_rack",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/api/v1/tickets/<number>/comments",
+      "endpoint": "api_ticket_comments",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/scim/v2/Users",
+      "endpoint": "scim_users",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/scim/v2/Users/<int:user_id>",
+      "endpoint": "scim_user",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/api/guided-tours/active",
+      "endpoint": "guided_tours_active",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/api/v1/auth/mobile/methods",
+      "endpoint": "api_mobile_auth_methods",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/auth/keycloak/mobile/start",
+      "endpoint": "keycloak_mobile_start",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/auth/keycloak/mobile/callback",
+      "endpoint": "keycloak_mobile_callback",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/login",
+      "endpoint": "login",
+      "coverage": "requires record state, feature configuration, or is a redirect"
+    },
+    {
+      "rule": "/forgot-password",
+      "endpoint": "forgot_password",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/reset-password/<token>",
+      "endpoint": "reset_password",
+      "coverage": "requires record state, feature configuration, or is a redirect"
+    },
+    {
+      "rule": "/login/mfa",
+      "endpoint": "login_mfa",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/auth/keycloak/login",
+      "endpoint": "keycloak_login",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/auth/keycloak/callback",
+      "endpoint": "keycloak_callback",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/profile/password",
+      "endpoint": "change_password",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/",
+      "endpoint": "dashboard",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/manager/portal",
+      "endpoint": "manager_portal",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/manager/portal/export.csv",
+      "endpoint": "manager_portal_export",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/org-chart",
+      "endpoint": "org_chart",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/profile/export",
+      "endpoint": "profile_export",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/profile",
+      "endpoint": "profile",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/profile/avatar/<int:user_id>",
+      "endpoint": "profile_avatar",
+      "coverage": "requires record state, feature configuration, or is a redirect"
+    },
+    {
+      "rule": "/people/<int:user_id>",
+      "endpoint": "people_profile",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/profile/sessions",
+      "endpoint": "my_sessions",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/notifications/poll",
+      "endpoint": "notifications_poll",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/push/config",
+      "endpoint": "web_push_config",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/notifications",
+      "endpoint": "notifications",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/analytics",
+      "endpoint": "analytics",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/analytics/export.csv",
+      "endpoint": "analytics_export_csv",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/analytics/overdue",
+      "endpoint": "analytics_overdue",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/internal/lookup/cis",
+      "endpoint": "lookup_cis",
+      "coverage": "requires record state, feature configuration, or is a redirect"
+    },
+    {
+      "rule": "/internal/lookup/cis/browse",
+      "endpoint": "lookup_cis_browse",
+      "coverage": "requires record state, feature configuration, or is a redirect"
+    },
+    {
+      "rule": "/internal/lookup/users",
+      "endpoint": "lookup_users",
+      "coverage": "requires record state, feature configuration, or is a redirect"
+    },
+    {
+      "rule": "/internal/lookup/similar-incidents",
+      "endpoint": "lookup_similar_incidents",
+      "coverage": "requires record state, feature configuration, or is a redirect"
+    },
+    {
+      "rule": "/internal/lookup/records",
+      "endpoint": "lookup_records",
+      "coverage": "requires record state, feature configuration, or is a redirect"
+    },
+    {
+      "rule": "/ui/search/navigation",
+      "endpoint": "navigation_search",
+      "coverage": "requires record state, feature configuration, or is a redirect"
+    },
+    {
+      "rule": "/ui/search",
+      "endpoint": "global_search",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/service-status",
+      "endpoint": "employee_service_status",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/preferences",
+      "endpoint": "preferences",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/settings/mfa",
+      "endpoint": "settings_mfa",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/admin/users",
+      "endpoint": "users",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/admin/users/new",
+      "endpoint": "user_new",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/admin/users/<int:user_id>",
+      "endpoint": "user_edit",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/admin/guided-tours",
+      "endpoint": "guided_tours_admin",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/admin/notification-templates",
+      "endpoint": "notification_templates_admin",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/admin",
+      "endpoint": "admin_home",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/admin/interface-standards",
+      "endpoint": "interface_standards",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/admin/section/<section>",
+      "endpoint": "admin_section",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/admin/access",
+      "endpoint": "admin_access",
+      "coverage": "requires record state, feature configuration, or is a redirect"
+    },
+    {
+      "rule": "/admin/roles",
+      "endpoint": "admin_roles",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/admin/sessions",
+      "endpoint": "admin_sessions",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/platform/tenants",
+      "endpoint": "platform_tenants",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/admin/api-clients",
+      "endpoint": "api_clients_admin",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/admin/integrations",
+      "endpoint": "integrations_admin",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/admin/workflows",
+      "endpoint": "workflows_admin",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/admin/workflows/scheduled",
+      "endpoint": "workflows_scheduled",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/admin/settings",
+      "endpoint": "system_settings",
+      "coverage": "requires record state, feature configuration, or is a redirect"
+    },
+    {
+      "rule": "/admin/settings/section/<section>",
+      "endpoint": "system_settings_section",
+      "coverage": "requires record state, feature configuration, or is a redirect"
+    },
+    {
+      "rule": "/admin/settings/<category>",
+      "endpoint": "system_settings_category",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/admin/audit",
+      "endpoint": "audit_log",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/admin/system-health",
+      "endpoint": "system_health",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/admin/system-health/performance.json",
+      "endpoint": "system_health_performance",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/admin/system-health/errors/export",
+      "endpoint": "system_health_errors_export",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/admin/system-health/logs",
+      "endpoint": "system_health_log_file",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/admin/system-health/logs/export",
+      "endpoint": "system_health_log_file_export",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/admin/data-governance",
+      "endpoint": "data_governance_admin",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/admin/audit/export",
+      "endpoint": "audit_export",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/service-operations/settings",
+      "endpoint": "itil_admin",
+      "coverage": "requires record state, feature configuration, or is a redirect"
+    },
+    {
+      "rule": "/itil/administration",
+      "endpoint": "itil_admin",
+      "coverage": "requires record state, feature configuration, or is a redirect"
+    },
+    {
+      "rule": "/service-operations/settings/ldap-sync",
+      "endpoint": "itil_admin_section_ad_redirect",
+      "coverage": "requires record state, feature configuration, or is a redirect"
+    },
+    {
+      "rule": "/service-operations/settings/directory-mapping",
+      "endpoint": "itil_admin_section_ad_redirect",
+      "coverage": "requires record state, feature configuration, or is a redirect"
+    },
+    {
+      "rule": "/service-operations/settings/<section>",
+      "endpoint": "itil_admin_section",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/admin/approval-policies",
+      "endpoint": "approval_policies_admin",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/admin/groups",
+      "endpoint": "groups",
+      "coverage": "requires record state, feature configuration, or is a redirect"
+    },
+    {
+      "rule": "/admin/groups/new",
+      "endpoint": "group_new",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/admin/groups/<int:group_id>",
+      "endpoint": "group_edit",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/itam/<kind>",
+      "endpoint": "itam_list",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/itam/<kind>/new",
+      "endpoint": "itam_new",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/itam/<kind>/<int:record_id>",
+      "endpoint": "itam_edit",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/work/open",
+      "endpoint": "open_work",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/work/open/export.csv",
+      "endpoint": "open_work_export",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/workspace",
+      "endpoint": "my_workspace",
+      "coverage": "requires record state, feature configuration, or is a redirect"
+    },
+    {
+      "rule": "/work/tasks",
+      "endpoint": "my_work_tasks",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/tickets/<kind>",
+      "endpoint": "tickets",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/tickets/<kind>/export.csv",
+      "endpoint": "tickets_export",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/tickets/new/<kind>",
+      "endpoint": "ticket_new",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/ticket/<int:ticket_id>/mentionable-users",
+      "endpoint": "ticket_mentionable_users_api",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/ticket/<int:ticket_id>",
+      "endpoint": "ticket_detail",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/operational-task/<int:task_id>",
+      "endpoint": "operational_task_detail",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/modules",
+      "endpoint": "modules",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/module/<domain>",
+      "endpoint": "module_records",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/module/<domain>/new",
+      "endpoint": "enterprise_new",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/enterprise/<int:record_id>",
+      "endpoint": "enterprise_detail",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/known-errors",
+      "endpoint": "known_errors",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/improvements",
+      "endpoint": "improvements",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/improvement/<int:item_id>",
+      "endpoint": "improvement_detail",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/changes/rt-preview",
+      "endpoint": "change_rt_preview",
+      "coverage": "requires record state, feature configuration, or is a redirect"
+    },
+    {
+      "rule": "/tickets/import/rt",
+      "endpoint": "rt_import",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/task-board",
+      "endpoint": "task_board",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/attachments/<int:attachment_id>",
+      "endpoint": "attachment_download",
+      "coverage": "requires record state, feature configuration, or is a redirect"
+    },
+    {
+      "rule": "/knowledge",
+      "endpoint": "knowledge",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/knowledge/new",
+      "endpoint": "knowledge_new",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/knowledge/<int:article_id>",
+      "endpoint": "knowledge_detail",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/knowledge/<int:article_id>/edit",
+      "endpoint": "knowledge_edit",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/assets",
+      "endpoint": "assets",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/assets/new",
+      "endpoint": "asset_new",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/cmdb",
+      "endpoint": "cmdb",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/cmdb/export.csv",
+      "endpoint": "cmdb_export",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/cmdb/new",
+      "endpoint": "ci_new",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/cmdb/<int:ci_id>/edit",
+      "endpoint": "ci_edit",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/cmdb/import",
+      "endpoint": "cmdb_import",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/cmdb/import/netbox/jobs/<int:job_id>",
+      "endpoint": "cmdb_import_netbox_job",
+      "coverage": "requires record state, feature configuration, or is a redirect"
+    },
+    {
+      "rule": "/cmdb/import/snipeit/jobs/<int:job_id>",
+      "endpoint": "cmdb_import_snipeit_job",
+      "coverage": "requires record state, feature configuration, or is a redirect"
+    },
+    {
+      "rule": "/cmdb/racks",
+      "endpoint": "rack_list",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/cmdb/racks/<int:rack_id>/edit",
+      "endpoint": "rack_edit",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/cmdb/racks/<int:rack_id>",
+      "endpoint": "rack_elevation",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/cmdb/racks/<int:rack_id>/embed",
+      "endpoint": "rack_elevation_embed",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/cmdb/device-artwork/<int:ci_id>/<face>",
+      "endpoint": "rack_device_artwork",
+      "coverage": "requires record state, feature configuration, or is a redirect"
+    },
+    {
+      "rule": "/cmdb/discovery",
+      "endpoint": "cmdb_discovery",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/cmdb/discovery/<int:target_id>/review",
+      "endpoint": "cmdb_discovery_review",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/cmdb/topology",
+      "endpoint": "cmdb_topology",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/cmdb/<int:ci_id>/network-info",
+      "endpoint": "cmdb_network_info",
+      "coverage": "requires record state, feature configuration, or is a redirect"
+    },
+    {
+      "rule": "/cmdb/permissions",
+      "endpoint": "cmdb_permissions",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/client-management",
+      "endpoint": "client_management_home",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/client-management/tickets",
+      "endpoint": "client_tickets",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/client-management/tickets/new",
+      "endpoint": "client_ticket_new",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/client-management/tickets/<int:ticket_id>",
+      "endpoint": "client_ticket_detail",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/client-management/organizations",
+      "endpoint": "client_organizations",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/client-management/organizations/<int:organization_id>",
+      "endpoint": "client_organization_detail",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/client-management/custom-fields",
+      "endpoint": "client_custom_fields_admin",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/client-management/macros",
+      "endpoint": "client_macros_admin",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/client-management/triggers",
+      "endpoint": "client_triggers_admin",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/client-management/mailboxes",
+      "endpoint": "client_mailboxes_admin",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/client-management/contacts",
+      "endpoint": "client_contacts",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/client-management/contacts/<int:contact_id>/export",
+      "endpoint": "client_contact_export",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/dashboards",
+      "endpoint": "dashboards_home",
+      "coverage": "requires record state, feature configuration, or is a redirect"
+    },
+    {
+      "rule": "/dashboards/<int:dashboard_id>",
+      "endpoint": "dashboard_view",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/api/v1/mobile/dashboards",
+      "endpoint": "api_mobile_dashboards",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/api/v1/mobile/dashboards/<int:dashboard_id>",
+      "endpoint": "api_mobile_dashboard",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/api/v1/mobile/ticket-list",
+      "endpoint": "api_mobile_ticket_list",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/admin/workspace-teams",
+      "endpoint": "workspace_teams_admin",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/admin/incident-handling",
+      "endpoint": "incident_handling_admin",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/catalog",
+      "endpoint": "catalog",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/approvals",
+      "endpoint": "approvals",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/approval-chains",
+      "endpoint": "approval_chains",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/requests",
+      "endpoint": "requests_list",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/requests/export.csv",
+      "endpoint": "requests_export",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/request/<int:request_id>",
+      "endpoint": "request_detail",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/ritm/<int:ritm_id>",
+      "endpoint": "ritm_detail",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/catalog-task/<int:task_id>",
+      "endpoint": "catalog_task_detail",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/projects/search",
+      "endpoint": "projects.issue_navigator",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/projects/<key>/sprints",
+      "endpoint": "projects.sprint_list",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/projects/<key>/backlog",
+      "endpoint": "projects.sprint_backlog",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/projects/<key>/sprints/<int:sprint_id>/report",
+      "endpoint": "projects.sprint_report",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/projects/<key>/timeline",
+      "endpoint": "projects.planning_timeline",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/projects/planning/timeline",
+      "endpoint": "projects.portfolio_timeline",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/projects/planning/drafts/<int:draft_id>",
+      "endpoint": "projects.planning_review",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/projects/<key>/calendar",
+      "endpoint": "projects.planning_calendar",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/projects/<key>/team",
+      "endpoint": "projects.planning_teams",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/projects/<key>/goals",
+      "endpoint": "projects.planning_goals",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/projects/<key>/backlog/groups",
+      "endpoint": "projects.planning_grouped_backlog",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/projects/plans",
+      "endpoint": "projects.advanced_plan_index",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/projects/plans/<int:plan_id>/<view>",
+      "endpoint": "projects.advanced_plan_view",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/projects/automation",
+      "endpoint": "projects.advanced_automation",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/projects/automation/<int:rule_id>",
+      "endpoint": "projects.advanced_automation_rule",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/projects/<key>/content/<view>",
+      "endpoint": "projects.project_content",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/projects/<key>/forms/<int:form_id>/submit",
+      "endpoint": "projects.project_form_submit",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/projects",
+      "endpoint": "projects.index",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/projects/planning",
+      "endpoint": "projects.planning_overview",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/projects/new",
+      "endpoint": "projects.new_project",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/projects/<key>",
+      "endpoint": "projects.project_home",
+      "coverage": "requires record state, feature configuration, or is a redirect"
+    },
+    {
+      "rule": "/projects/<key>/overview",
+      "endpoint": "projects.overview",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/projects/<key>/board",
+      "endpoint": "projects.board",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/projects/<key>/list",
+      "endpoint": "projects.item_list",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/projects/<key>/items/new",
+      "endpoint": "projects.new_item",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/work-items/<item_key>",
+      "endpoint": "projects.item_detail",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/my/work-items",
+      "endpoint": "projects.my_items",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/projects/<key>/settings",
+      "endpoint": "projects.settings",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/projects/<key>/statuses.json",
+      "endpoint": "projects.project_statuses",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/work-items/<item_key>/print",
+      "endpoint": "projects.item_print",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/projects/<key>/releases",
+      "endpoint": "projects.project_releases",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/projects/<key>/releases/<int:version_id>",
+      "endpoint": "projects.project_release",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/projects/<key>/components",
+      "endpoint": "projects.project_components",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/your-work",
+      "endpoint": "projects.your_work",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/work-items/new",
+      "endpoint": "projects.global_create",
+      "coverage": "requires record state, feature configuration, or is a redirect"
+    },
+    {
+      "rule": "/projects/admin",
+      "endpoint": "projects.projects_admin",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/api/v1/work-items/<item_key>/worklogs",
+      "endpoint": "api_item_worklogs",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/api/v1/projects/<key>/components",
+      "endpoint": "api_project_components",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/api/v1/projects/<key>/versions",
+      "endpoint": "api_project_versions",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/api/v1/work-item-search",
+      "endpoint": "api_work_item_search",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/api/v1/project-filters",
+      "endpoint": "api_project_filters",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/api/v1/projects/<key>/sprints",
+      "endpoint": "api_project_sprints",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/api/v1/projects/<key>/sprints/<int:sprint_id>",
+      "endpoint": "api_project_sprint",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/api/v1/projects/<key>/sprints/<int:sprint_id>/items",
+      "endpoint": "api_project_sprint_items",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/api/v1/projects/<key>/sprints/<int:sprint_id>/events",
+      "endpoint": "api_project_sprint_events",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/api/v1/projects/<key>/sprints/<int:sprint_id>/report",
+      "endpoint": "api_project_sprint_report",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/api/v1/projects/<key>/velocity",
+      "endpoint": "api_project_velocity",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/api/v1/project-planning/timeline",
+      "endpoint": "api_planning_timeline",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/api/v1/project-planning/drafts",
+      "endpoint": "api_planning_drafts",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/api/v1/project-planning/drafts/<int:draft_id>",
+      "endpoint": "api_planning_draft",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/api/v1/projects/<key>/goals",
+      "endpoint": "api_planning_goals",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/api/v1/projects/<key>/view-preferences",
+      "endpoint": "api_planning_preferences",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/api/v1/projects/<key>/planning-calendar",
+      "endpoint": "api_planning_calendar",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/api/v1/projects/<key>/planning-team",
+      "endpoint": "api_planning_team",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/api/v1/project-plans",
+      "endpoint": "api_advanced_plans",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/api/v1/project-plans/<int:plan_id>",
+      "endpoint": "api_advanced_plan",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/api/v1/project-automation",
+      "endpoint": "api_advanced_automation",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/api/v1/project-automation/<int:rule_id>",
+      "endpoint": "api_advanced_automation_rule",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/api/v1/projects/<key>/content/<view>",
+      "endpoint": "api_project_content",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/api/v1/projects",
+      "endpoint": "api_projects",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/api/v1/projects/<key>",
+      "endpoint": "api_project",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/api/v1/projects/<key>/work-items",
+      "endpoint": "api_project_items",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/api/v1/work-items/<item_key>",
+      "endpoint": "api_item",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/admin/email",
+      "endpoint": "email_services",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/admin/email/new/<provider>",
+      "endpoint": "email_service_new",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/admin/email/<int:service_id>",
+      "endpoint": "email_service_edit",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/admin/ai",
+      "endpoint": "ai.settings",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/incidents/<int:ticket_id>/ai",
+      "endpoint": "ai.incident",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/ai/runs/<run_id>",
+      "endpoint": "ai.result",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/ai/actions/<action_id>",
+      "endpoint": "ai.action_review",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/ai/runs/<run_id>/stream",
+      "endpoint": "ai.stream",
+      "coverage": "non-page or external authentication"
+    },
+    {
+      "rule": "/ai/chat",
+      "endpoint": "ai.chat_page",
+      "coverage": "HTML page checked"
+    },
+    {
+      "rule": "/ai/chat/conversations",
+      "endpoint": "ai.chat_conversations",
+      "coverage": "requires record state, feature configuration, or is a redirect"
+    },
+    {
+      "rule": "/ai/chat/connections",
+      "endpoint": "ai.chat_connections",
+      "coverage": "requires record state, feature configuration, or is a redirect"
+    },
+    {
+      "rule": "/ai/chat/conversations/<conversation_id>",
+      "endpoint": "ai.chat_conversation",
+      "coverage": "requires record state, feature configuration, or is a redirect"
+    },
+    {
+      "rule": "/ai/chat/memories",
+      "endpoint": "ai.memory_list",
+      "coverage": "requires record state, feature configuration, or is a redirect"
+    }
+  ],
+  "requests": {
+    "/status": {
+      "status": 302,
+      "html": true
+    },
+    "/help": {
+      "status": 200,
+      "html": true
+    },
+    "/mobile-app": {
+      "status": 200,
+      "html": true
+    },
+    "/login": {
+      "status": 302,
+      "html": true
+    },
+    "/forgot-password": {
+      "status": 200,
+      "html": true
+    },
+    "/profile/password": {
+      "status": 200,
+      "html": true
+    },
+    "/": {
+      "status": 200,
+      "html": true
+    },
+    "/manager/portal": {
+      "status": 200,
+      "html": true
+    },
+    "/org-chart": {
+      "status": 200,
+      "html": true
+    },
+    "/profile": {
+      "status": 200,
+      "html": true
+    },
+    "/profile/sessions": {
+      "status": 200,
+      "html": true
+    },
+    "/notifications": {
+      "status": 200,
+      "html": true
+    },
+    "/analytics": {
+      "status": 200,
+      "html": true
+    },
+    "/analytics/overdue": {
+      "status": 200,
+      "html": true
+    },
+    "/internal/lookup/cis": {
+      "status": 200,
+      "html": false
+    },
+    "/internal/lookup/cis/browse": {
+      "status": 200,
+      "html": false
+    },
+    "/internal/lookup/users": {
+      "status": 200,
+      "html": false
+    },
+    "/internal/lookup/similar-incidents": {
+      "status": 200,
+      "html": false
+    },
+    "/internal/lookup/records": {
+      "status": 200,
+      "html": false
+    },
+    "/ui/search/navigation": {
+      "status": 200,
+      "html": false
+    },
+    "/ui/search": {
+      "status": 200,
+      "html": true
+    },
+    "/service-status": {
+      "status": 200,
+      "html": true
+    },
+    "/preferences": {
+      "status": 200,
+      "html": true
+    },
+    "/settings/mfa": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/users": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/users/new": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/guided-tours": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/notification-templates": {
+      "status": 200,
+      "html": true
+    },
+    "/admin": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/interface-standards": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/access": {
+      "status": 302,
+      "html": true
+    },
+    "/admin/roles": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/sessions": {
+      "status": 200,
+      "html": true
+    },
+    "/platform/tenants": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/api-clients": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/integrations": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/workflows": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/workflows/scheduled": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/settings": {
+      "status": 302,
+      "html": true
+    },
+    "/admin/audit": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/system-health": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/system-health/logs": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/data-governance": {
+      "status": 200,
+      "html": true
+    },
+    "/service-operations/settings": {
+      "status": 302,
+      "html": true
+    },
+    "/itil/administration": {
+      "status": 302,
+      "html": true
+    },
+    "/service-operations/settings/ldap-sync": {
+      "status": 302,
+      "html": true
+    },
+    "/service-operations/settings/directory-mapping": {
+      "status": 302,
+      "html": true
+    },
+    "/admin/approval-policies": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/groups": {
+      "status": 302,
+      "html": true
+    },
+    "/admin/groups/new": {
+      "status": 200,
+      "html": true
+    },
+    "/work/open": {
+      "status": 200,
+      "html": true
+    },
+    "/workspace": {
+      "status": 302,
+      "html": true
+    },
+    "/work/tasks": {
+      "status": 200,
+      "html": true
+    },
+    "/modules": {
+      "status": 200,
+      "html": true
+    },
+    "/known-errors": {
+      "status": 200,
+      "html": true
+    },
+    "/improvements": {
+      "status": 200,
+      "html": true
+    },
+    "/changes/rt-preview": {
+      "status": 400,
+      "html": false
+    },
+    "/tickets/import/rt": {
+      "status": 200,
+      "html": true
+    },
+    "/task-board": {
+      "status": 200,
+      "html": true
+    },
+    "/knowledge": {
+      "status": 200,
+      "html": true
+    },
+    "/knowledge/new": {
+      "status": 200,
+      "html": true
+    },
+    "/assets": {
+      "status": 200,
+      "html": true
+    },
+    "/assets/new": {
+      "status": 200,
+      "html": true
+    },
+    "/cmdb": {
+      "status": 200,
+      "html": true
+    },
+    "/cmdb/new": {
+      "status": 200,
+      "html": true
+    },
+    "/cmdb/import": {
+      "status": 200,
+      "html": true
+    },
+    "/cmdb/racks": {
+      "status": 200,
+      "html": true
+    },
+    "/cmdb/discovery": {
+      "status": 200,
+      "html": true
+    },
+    "/cmdb/topology": {
+      "status": 200,
+      "html": true
+    },
+    "/cmdb/permissions": {
+      "status": 200,
+      "html": true
+    },
+    "/client-management": {
+      "status": 200,
+      "html": true
+    },
+    "/client-management/tickets": {
+      "status": 200,
+      "html": true
+    },
+    "/client-management/tickets/new": {
+      "status": 200,
+      "html": true
+    },
+    "/client-management/organizations": {
+      "status": 200,
+      "html": true
+    },
+    "/client-management/custom-fields": {
+      "status": 200,
+      "html": true
+    },
+    "/client-management/macros": {
+      "status": 200,
+      "html": true
+    },
+    "/client-management/triggers": {
+      "status": 200,
+      "html": true
+    },
+    "/client-management/mailboxes": {
+      "status": 200,
+      "html": true
+    },
+    "/client-management/contacts": {
+      "status": 200,
+      "html": true
+    },
+    "/dashboards": {
+      "status": 302,
+      "html": true
+    },
+    "/admin/workspace-teams": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/incident-handling": {
+      "status": 200,
+      "html": true
+    },
+    "/catalog": {
+      "status": 200,
+      "html": true
+    },
+    "/approvals": {
+      "status": 200,
+      "html": true
+    },
+    "/approval-chains": {
+      "status": 200,
+      "html": true
+    },
+    "/requests": {
+      "status": 200,
+      "html": true
+    },
+    "/projects/search": {
+      "status": 200,
+      "html": true
+    },
+    "/projects/planning/timeline": {
+      "status": 200,
+      "html": true
+    },
+    "/projects/plans": {
+      "status": 200,
+      "html": true
+    },
+    "/projects/automation": {
+      "status": 200,
+      "html": true
+    },
+    "/projects": {
+      "status": 200,
+      "html": true
+    },
+    "/projects/planning": {
+      "status": 200,
+      "html": true
+    },
+    "/projects/new": {
+      "status": 200,
+      "html": true
+    },
+    "/my/work-items": {
+      "status": 200,
+      "html": true
+    },
+    "/your-work": {
+      "status": 200,
+      "html": true
+    },
+    "/work-items/new": {
+      "status": 302,
+      "html": true
+    },
+    "/projects/admin": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/email": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/ai": {
+      "status": 200,
+      "html": true
+    },
+    "/ai/chat": {
+      "status": 200,
+      "html": true
+    },
+    "/ai/chat/conversations": {
+      "status": 200,
+      "html": false
+    },
+    "/ai/chat/connections": {
+      "status": 200,
+      "html": false
+    },
+    "/ai/chat/memories": {
+      "status": 200,
+      "html": false
+    },
+    "/admin/settings/organization": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/settings/appearance": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/settings/sign_in_and_directory": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/settings/security": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/settings/workspace_defaults": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/settings/my_workspace_widgets": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/settings/email_delivery": {
+      "status": 302,
+      "html": true
+    },
+    "/admin/settings/push_notifications": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/settings/netbox_connection": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/settings/snipeit_connection": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/settings/outbound_network": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/settings/google_chat_app": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/settings/request_tracker_connection": {
+      "status": 200,
+      "html": true
+    },
+    "/service-operations/settings/ticket-defaults": {
+      "status": 200,
+      "html": true
+    },
+    "/service-operations/settings/catalog": {
+      "status": 200,
+      "html": true
+    },
+    "/service-operations/settings/team-aliases": {
+      "status": 302,
+      "html": true
+    },
+    "/service-operations/settings/team-managers": {
+      "status": 200,
+      "html": true
+    },
+    "/service-operations/settings/executive-approval": {
+      "status": 200,
+      "html": true
+    },
+    "/service-operations/settings/governance-groups": {
+      "status": 200,
+      "html": true
+    },
+    "/service-operations/settings/change-approval-policy": {
+      "status": 200,
+      "html": true
+    },
+    "/service-operations/settings/ccb": {
+      "status": 200,
+      "html": true
+    },
+    "/service-operations/settings/change-freeze": {
+      "status": 200,
+      "html": true
+    },
+    "/service-operations/settings/service-offerings": {
+      "status": 200,
+      "html": true
+    },
+    "/service-operations/settings/ticket-categories": {
+      "status": 200,
+      "html": true
+    },
+    "/service-operations/settings/sla": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/email/new/sendgrid": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/email/new/microsoft365": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/email/new/google": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/email/new/amazon_ses": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/email/new/mailgun": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/email/new/postmark": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/email/new/smtp": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/email/new/sendmail": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/email/new/pickup_directory": {
+      "status": 200,
+      "html": true
+    },
+    "/itam/suppliers": {
+      "status": 200,
+      "html": true
+    },
+    "/itam/suppliers/new": {
+      "status": 200,
+      "html": true
+    },
+    "/itam/contracts": {
+      "status": 200,
+      "html": true
+    },
+    "/itam/contracts/new": {
+      "status": 200,
+      "html": true
+    },
+    "/module/problem": {
+      "status": 200,
+      "html": true
+    },
+    "/module/problem/new": {
+      "status": 200,
+      "html": true
+    },
+    "/module/customer": {
+      "status": 200,
+      "html": true
+    },
+    "/module/customer/new": {
+      "status": 200,
+      "html": true
+    },
+    "/module/hr": {
+      "status": 200,
+      "html": true
+    },
+    "/module/hr/new": {
+      "status": 200,
+      "html": true
+    },
+    "/module/security": {
+      "status": 200,
+      "html": true
+    },
+    "/module/security/new": {
+      "status": 200,
+      "html": true
+    },
+    "/module/risk": {
+      "status": 200,
+      "html": true
+    },
+    "/module/risk/new": {
+      "status": 200,
+      "html": true
+    },
+    "/module/portfolio": {
+      "status": 200,
+      "html": true
+    },
+    "/module/portfolio/new": {
+      "status": 200,
+      "html": true
+    },
+    "/module/field_service": {
+      "status": 200,
+      "html": true
+    },
+    "/module/field_service/new": {
+      "status": 200,
+      "html": true
+    },
+    "/module/event": {
+      "status": 200,
+      "html": true
+    },
+    "/module/event/new": {
+      "status": 200,
+      "html": true
+    },
+    "/module/release": {
+      "status": 200,
+      "html": true
+    },
+    "/module/release/new": {
+      "status": 200,
+      "html": true
+    },
+    "/tickets/incident": {
+      "status": 200,
+      "html": true
+    },
+    "/tickets/new/incident": {
+      "status": 200,
+      "html": true
+    },
+    "/tickets/change": {
+      "status": 200,
+      "html": true
+    },
+    "/tickets/new/change": {
+      "status": 200,
+      "html": true
+    },
+    "/tickets/all": {
+      "status": 200,
+      "html": true
+    },
+    "/projects/WEB/board": {
+      "status": 200,
+      "html": true
+    },
+    "/projects/WEB/list": {
+      "status": 200,
+      "html": true
+    },
+    "/projects/WEB/overview": {
+      "status": 200,
+      "html": true
+    },
+    "/work-items/WEB-2": {
+      "status": 200,
+      "html": true
+    },
+    "/ticket/1": {
+      "status": 200,
+      "html": true
+    },
+    "/ticket/2": {
+      "status": 200,
+      "html": true
+    },
+    "/enterprise/1": {
+      "status": 200,
+      "html": true
+    },
+    "/enterprise/2": {
+      "status": 200,
+      "html": true
+    },
+    "/enterprise/3": {
+      "status": 200,
+      "html": true
+    },
+    "/enterprise/4": {
+      "status": 200,
+      "html": true
+    },
+    "/enterprise/5": {
+      "status": 200,
+      "html": true
+    },
+    "/enterprise/6": {
+      "status": 200,
+      "html": true
+    },
+    "/enterprise/7": {
+      "status": 200,
+      "html": true
+    },
+    "/enterprise/8": {
+      "status": 200,
+      "html": true
+    },
+    "/enterprise/9": {
+      "status": 200,
+      "html": true
+    },
+    "/knowledge/1": {
+      "status": 200,
+      "html": true
+    },
+    "/cmdb/1/edit": {
+      "status": 200,
+      "html": true
+    },
+    "/cmdb/racks/1": {
+      "status": 200,
+      "html": true
+    },
+    "/people/1": {
+      "status": 200,
+      "html": true
+    },
+    "/people/2": {
+      "status": 200,
+      "html": true
+    },
+    "/people/3": {
+      "status": 200,
+      "html": true
+    },
+    "/people/4": {
+      "status": 200,
+      "html": true
+    },
+    "/people/5": {
+      "status": 200,
+      "html": true
+    },
+    "/client-management/tickets/1": {
+      "status": 200,
+      "html": true
+    },
+    "/client-management/organizations/1": {
+      "status": 200,
+      "html": true
+    },
+    "/request/1": {
+      "status": 200,
+      "html": true
+    },
+    "/ritm/1": {
+      "status": 200,
+      "html": true
+    },
+    "/catalog-task/1": {
+      "status": 200,
+      "html": true
+    },
+    "/operational-task/1": {
+      "status": 200,
+      "html": true
+    },
+    "/improvement/1": {
+      "status": 200,
+      "html": true
+    },
+    "/cmdb/discovery/1/review": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/email/1": {
+      "status": 200,
+      "html": true
+    },
+    "/projects/planning/drafts/1": {
+      "status": 200,
+      "html": true
+    },
+    "/projects/automation/1": {
+      "status": 200,
+      "html": true
+    },
+    "/projects/WEB/sprints/1/report": {
+      "status": 200,
+      "html": true
+    },
+    "/projects/WEB/releases/1": {
+      "status": 200,
+      "html": true
+    },
+    "/projects/WEB/forms/1/submit": {
+      "status": 200,
+      "html": true
+    },
+    "/itam/suppliers/1": {
+      "status": 200,
+      "html": true
+    },
+    "/itam/contracts/1": {
+      "status": 200,
+      "html": true
+    },
+    "/ai/runs/82f6ecd2-0ba7-489b-984c-da0743dff3ed": {
+      "status": 200,
+      "html": true
+    },
+    "/ai/actions/863ed066-55d0-4f2c-99ad-da15b81cbaba": {
+      "status": 200,
+      "html": true
+    },
+    "/cmdb/import/netbox/jobs/1": {
+      "status": 200,
+      "html": false
+    },
+    "/cmdb/import/snipeit/jobs/2": {
+      "status": 200,
+      "html": false
+    },
+    "/cmdb/racks/1/embed": {
+      "status": 200,
+      "html": true
+    },
+    "/projects/plans/1/timeline": {
+      "status": 200,
+      "html": true
+    },
+    "/projects/plans/1/structure": {
+      "status": 200,
+      "html": true
+    },
+    "/projects/plans/1/program": {
+      "status": 200,
+      "html": true
+    },
+    "/projects/plans/1/teams": {
+      "status": 200,
+      "html": true
+    },
+    "/projects/plans/1/releases": {
+      "status": 200,
+      "html": true
+    },
+    "/projects/plans/1/dependencies": {
+      "status": 200,
+      "html": true
+    },
+    "/projects/plans/1/settings": {
+      "status": 200,
+      "html": true
+    },
+    "/incidents/1/ai": {
+      "status": 200,
+      "html": true
+    },
+    "/status/default": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/section/people-access": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/section/service-configuration": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/section/connections-channels": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/section/automation-content": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/section/platform-security": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/users/3": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/users/1": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/users/4": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/users/5": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/users/2": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/integrations?view=overview": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/integrations?view=channels": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/integrations?view=add": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/integrations?view=deliveries": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/integrations?view=monitoring": {
+      "status": 200,
+      "html": true
+    },
+    "/cmdb/racks/1/edit": {
+      "status": 200,
+      "html": true
+    },
+    "/client-management/tickets?view=unsolved": {
+      "status": 200,
+      "html": true
+    },
+    "/client-management/tickets?view=unassigned": {
+      "status": 200,
+      "html": true
+    },
+    "/client-management/tickets?view=mine": {
+      "status": 200,
+      "html": true
+    },
+    "/client-management/tickets?view=pending": {
+      "status": 200,
+      "html": true
+    },
+    "/client-management/tickets?view=recent": {
+      "status": 200,
+      "html": true
+    },
+    "/client-management/tickets?view=solved": {
+      "status": 200,
+      "html": true
+    },
+    "/dashboards/1": {
+      "status": 200,
+      "html": true
+    },
+    "/work-items/WEB-1": {
+      "status": 200,
+      "html": true
+    },
+    "/work-items/WEB-3": {
+      "status": 200,
+      "html": true
+    },
+    "/work-items/WEB-4": {
+      "status": 200,
+      "html": true
+    },
+    "/projects/WEB/items/new": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/groups/4": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/groups/5": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/groups/6": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/groups/9": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/groups/2": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/groups/1": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/groups/3": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/groups/8": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/groups/7": {
+      "status": 200,
+      "html": true
+    },
+    "/projects/WEB/timeline": {
+      "status": 200,
+      "html": true
+    },
+    "/projects/WEB/calendar": {
+      "status": 200,
+      "html": true
+    },
+    "/projects/WEB/goals": {
+      "status": 200,
+      "html": true
+    },
+    "/projects/WEB/team": {
+      "status": 200,
+      "html": true
+    },
+    "/projects/WEB/backlog": {
+      "status": 200,
+      "html": true
+    },
+    "/projects/WEB/sprints": {
+      "status": 200,
+      "html": true
+    },
+    "/projects/WEB/releases": {
+      "status": 200,
+      "html": true
+    },
+    "/projects/WEB/components": {
+      "status": 200,
+      "html": true
+    },
+    "/projects/WEB/settings": {
+      "status": 200,
+      "html": true
+    },
+    "/projects/WEB/content/forms": {
+      "status": 200,
+      "html": true
+    },
+    "/projects/WEB/content/pages": {
+      "status": 200,
+      "html": true
+    },
+    "/projects/WEB/content/reports": {
+      "status": 200,
+      "html": true
+    },
+    "/projects/WEB/content/shortcuts": {
+      "status": 200,
+      "html": true
+    },
+    "/projects/WEB/list?category=todo": {
+      "status": 200,
+      "html": true
+    },
+    "/projects/WEB/list?category=in_progress": {
+      "status": 200,
+      "html": true
+    },
+    "/projects/WEB/list?category=done": {
+      "status": 200,
+      "html": true
+    },
+    "/work-items/WEB-2/print": {
+      "status": 200,
+      "html": true
+    },
+    "/knowledge/1/edit": {
+      "status": 200,
+      "html": true
+    },
+    "/admin/settings/infrastructure": {
+      "status": 200,
+      "html": true
+    },
+    "/work-items/WEB-1/print": {
+      "status": 200,
+      "html": true
+    },
+    "/work-items/WEB-3/print": {
+      "status": 200,
+      "html": true
+    },
+    "/work-items/WEB-4/print": {
+      "status": 200,
+      "html": true
+    },
+    "/projects/WEB/backlog/groups": {
+      "status": 200,
+      "html": true
+    }
+  }
+}

@@ -128,7 +128,13 @@ Choose Classic Light, Executive Navy, Slate, Forest, Ocean, Indigo, Sandstone, D
 
 ![Live Midnight theme preview, verified in a desktop browser with an isolated test account](https://raw.githubusercontent.com/wiki/awijesundara/ServiceOps/docs/evidence/20261011-interface-review/midnight-preview-desktop.png)
 
-### Attachment deletion
+## Save personal notification choices
+
+Open **Preferences → Notifications** to choose email event types. Turn off email to pause delivery while keeping the saved event choices, then choose **Save notification preferences**. Display preferences use their own **Save preferences** action. Saving keeps you in the category you edited and shows a confirmation. Chat destinations have separate forms, so an unfinished destination does not block an email save.
+
+Use arrow keys, Home and End to move through preference categories. The Forms font-size percentage updates as you move its slider. Wide permission and administration tables can receive keyboard focus and scroll with arrow keys on small screens. [UI review and validation](UI-UX-Review-2026-10-29).
+
+## Attachment deletion
 
 Expand **Delete** beside a ticket attachment, enter a reason (up to 1,000 characters), and confirm deletion. The original comment keeps the filename and an **Attachment deleted** notice; ticket event history records the reason, actor and time. Deleted files cannot be downloaded. Existing deletion permissions and closed-ticket restrictions still apply. Older deletion events without a stored comment link cannot reconstruct a comment notice.
 

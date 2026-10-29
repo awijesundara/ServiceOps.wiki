@@ -1,0 +1,34 @@
+{
+  "get_route_families_inventoried": 261,
+  "html_endpoint_families_in_main_browser_audit": 140,
+  "page_variants": 250,
+  "main_browser_combinations": 1000,
+  "account_role_combinations": 78,
+  "remaining_main_findings": 0,
+  "main_modes": [
+    [
+      390,
+      "dark"
+    ],
+    [
+      390,
+      "light"
+    ],
+    [
+      1280,
+      "dark"
+    ],
+    [
+      1440,
+      "light"
+    ]
+  ],
+  "separate_auth_pages": [
+    "/login",
+    "/forgot-password",
+    "/reset-password/<isolated-token>",
+    "/login/mfa"
+  ],
+  "mfa_combinations": 2,
+  "total_page_checks": 1080
+}

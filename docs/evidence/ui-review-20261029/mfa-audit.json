@@ -1,0 +1,14 @@
+[
+  {
+    "route": "/login/mfa",
+    "width": 1440,
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "route": "/login/mfa",
+    "width": 390,
+    "axe": [],
+    "overflow": 0
+  }
+]

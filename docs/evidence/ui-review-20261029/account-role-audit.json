@@ -1,0 +1,620 @@
+[
+  {
+    "role": "anonymous",
+    "route": "/login",
+    "width": 1440,
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "anonymous",
+    "route": "/forgot-password",
+    "width": 1440,
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "anonymous",
+    "route": "/reset-password/<isolated-token>",
+    "width": 1440,
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "anonymous",
+    "route": "/login",
+    "width": 390,
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "anonymous",
+    "route": "/forgot-password",
+    "width": 390,
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "anonymous",
+    "route": "/reset-password/<isolated-token>",
+    "width": 390,
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "employee",
+    "route": "/",
+    "width": 1440,
+    "theme": "light",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "employee",
+    "route": "/profile",
+    "width": 1440,
+    "theme": "light",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "employee",
+    "route": "/profile/password",
+    "width": 1440,
+    "theme": "light",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "employee",
+    "route": "/profile/sessions",
+    "width": 1440,
+    "theme": "light",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "employee",
+    "route": "/notifications",
+    "width": 1440,
+    "theme": "light",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "employee",
+    "route": "/preferences",
+    "width": 1440,
+    "theme": "light",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "employee",
+    "route": "/preferences#lists",
+    "width": 1440,
+    "theme": "light",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "employee",
+    "route": "/preferences#forms",
+    "width": 1440,
+    "theme": "light",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "employee",
+    "route": "/preferences#notifications",
+    "width": 1440,
+    "theme": "light",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "employee",
+    "route": "/catalog",
+    "width": 1440,
+    "theme": "light",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "employee",
+    "route": "/requests",
+    "width": 1440,
+    "theme": "light",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "employee",
+    "route": "/approvals",
+    "width": 1440,
+    "theme": "light",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "employee",
+    "route": "/service-status",
+    "width": 1440,
+    "theme": "light",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "employee",
+    "route": "/knowledge",
+    "width": 1440,
+    "theme": "light",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "employee",
+    "route": "/help",
+    "width": 1440,
+    "theme": "light",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "employee",
+    "route": "/mobile-app",
+    "width": 1440,
+    "theme": "light",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "employee",
+    "route": "/",
+    "width": 390,
+    "theme": "dark",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "employee",
+    "route": "/profile",
+    "width": 390,
+    "theme": "dark",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "employee",
+    "route": "/profile/password",
+    "width": 390,
+    "theme": "dark",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "employee",
+    "route": "/profile/sessions",
+    "width": 390,
+    "theme": "dark",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "employee",
+    "route": "/notifications",
+    "width": 390,
+    "theme": "dark",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "employee",
+    "route": "/preferences",
+    "width": 390,
+    "theme": "dark",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "employee",
+    "route": "/preferences#lists",
+    "width": 390,
+    "theme": "dark",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "employee",
+    "route": "/preferences#forms",
+    "width": 390,
+    "theme": "dark",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "employee",
+    "route": "/preferences#notifications",
+    "width": 390,
+    "theme": "dark",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "employee",
+    "route": "/catalog",
+    "width": 390,
+    "theme": "dark",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "employee",
+    "route": "/requests",
+    "width": 390,
+    "theme": "dark",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "employee",
+    "route": "/approvals",
+    "width": 390,
+    "theme": "dark",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "employee",
+    "route": "/service-status",
+    "width": 390,
+    "theme": "dark",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "employee",
+    "route": "/knowledge",
+    "width": 390,
+    "theme": "dark",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "employee",
+    "route": "/help",
+    "width": 390,
+    "theme": "dark",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "employee",
+    "route": "/mobile-app",
+    "width": 390,
+    "theme": "dark",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "database.manager",
+    "route": "/",
+    "width": 1440,
+    "theme": "light",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "database.manager",
+    "route": "/profile",
+    "width": 1440,
+    "theme": "light",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "database.manager",
+    "route": "/profile/password",
+    "width": 1440,
+    "theme": "light",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "database.manager",
+    "route": "/profile/sessions",
+    "width": 1440,
+    "theme": "light",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "database.manager",
+    "route": "/notifications",
+    "width": 1440,
+    "theme": "light",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "database.manager",
+    "route": "/preferences",
+    "width": 1440,
+    "theme": "light",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "database.manager",
+    "route": "/preferences#lists",
+    "width": 1440,
+    "theme": "light",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "database.manager",
+    "route": "/preferences#forms",
+    "width": 1440,
+    "theme": "light",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "database.manager",
+    "route": "/preferences#notifications",
+    "width": 1440,
+    "theme": "light",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "database.manager",
+    "route": "/catalog",
+    "width": 1440,
+    "theme": "light",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "database.manager",
+    "route": "/requests",
+    "width": 1440,
+    "theme": "light",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "database.manager",
+    "route": "/approvals",
+    "width": 1440,
+    "theme": "light",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "database.manager",
+    "route": "/service-status",
+    "width": 1440,
+    "theme": "light",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "database.manager",
+    "route": "/knowledge",
+    "width": 1440,
+    "theme": "light",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "database.manager",
+    "route": "/help",
+    "width": 1440,
+    "theme": "light",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "database.manager",
+    "route": "/mobile-app",
+    "width": 1440,
+    "theme": "light",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "database.manager",
+    "route": "/manager/portal",
+    "width": 1440,
+    "theme": "light",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "database.manager",
+    "route": "/analytics",
+    "width": 1440,
+    "theme": "light",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "database.manager",
+    "route": "/work/open",
+    "width": 1440,
+    "theme": "light",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "database.manager",
+    "route": "/work/tasks",
+    "width": 1440,
+    "theme": "light",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "database.manager",
+    "route": "/",
+    "width": 390,
+    "theme": "dark",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "database.manager",
+    "route": "/profile",
+    "width": 390,
+    "theme": "dark",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "database.manager",
+    "route": "/profile/password",
+    "width": 390,
+    "theme": "dark",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "database.manager",
+    "route": "/profile/sessions",
+    "width": 390,
+    "theme": "dark",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "database.manager",
+    "route": "/notifications",
+    "width": 390,
+    "theme": "dark",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "database.manager",
+    "route": "/preferences",
+    "width": 390,
+    "theme": "dark",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "database.manager",
+    "route": "/preferences#lists",
+    "width": 390,
+    "theme": "dark",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "database.manager",
+    "route": "/preferences#forms",
+    "width": 390,
+    "theme": "dark",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "database.manager",
+    "route": "/preferences#notifications",
+    "width": 390,
+    "theme": "dark",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "database.manager",
+    "route": "/catalog",
+    "width": 390,
+    "theme": "dark",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "database.manager",
+    "route": "/requests",
+    "width": 390,
+    "theme": "dark",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "database.manager",
+    "route": "/approvals",
+    "width": 390,
+    "theme": "dark",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "database.manager",
+    "route": "/service-status",
+    "width": 390,
+    "theme": "dark",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "database.manager",
+    "route": "/knowledge",
+    "width": 390,
+    "theme": "dark",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "database.manager",
+    "route": "/help",
+    "width": 390,
+    "theme": "dark",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "database.manager",
+    "route": "/mobile-app",
+    "width": 390,
+    "theme": "dark",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "database.manager",
+    "route": "/manager/portal",
+    "width": 390,
+    "theme": "dark",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "database.manager",
+    "route": "/analytics",
+    "width": 390,
+    "theme": "dark",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "database.manager",
+    "route": "/work/open",
+    "width": 390,
+    "theme": "dark",
+    "axe": [],
+    "overflow": 0
+  },
+  {
+    "role": "database.manager",
+    "route": "/work/tasks",
+    "width": 390,
+    "theme": "dark",
+    "axe": [],
+    "overflow": 0
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "serviceops_core/locales/source.json": "908fef70a2030690b1a6197f78d424fb97d053dd7c6d8213c5b222d5ea8c7113",
+  "serviceops_core/web/cmdb.py": "64b909f74edbd6b58a8b720df547817e8f8698791897c914084651aeea7bfe2f",
+  "serviceops_core/web/workspace.py": "dc9da83b44132e1a0219a78dbd6ce18306d98cb941790244286c18a2df509418",
+  "static/admin-workspace.css": "4a3e0c50b495984ab75bcd1ed44a02c6046dc05093e21b3da66e3020629cdc22",
+  "static/app.css": "9f94cd59511bdd441983607a5e2f33b13a605461b8c007c532b6432bb8403dd7",
+  "static/controls.css": "b1a376cf9c9242fd8116db364467724e1c029408fe2d60ff8bfa2456a50d705f",
+  "static/dark.css": "1c84d10cbe6cd849de7856a7709a5e11cb14f928503385d93fffe7d7e44dbb23",
+  "static/integrations.css": "2ea850901087b19e62cc33935c33aeb33538db2997551e5fac6916e4afdccd0b",
+  "static/platform.js": "d86bb35a3ea3110de2b460f5d0fa4f9fcb98dc310a6d5d2cd02300a84ac3b4cd",
+  "templates/cmdb_permissions.html": "9f60c0ca47ece3e4ff9b527fb59281f00bc25abfc0a6b9361c88ca8afe846a6d",
+  "templates/data_governance_admin.html": "3a99e0182b2ec9cf475af96692175d9c923365d94a35679b747d1a8c7ee118ae",
+  "templates/enterprise_detail.html": "6d5391dac34ef6ca827c0ab8d931503c4876790972da3d9883e839bd0fb5f421",
+  "templates/improvements.html": "d168a5e5e4a8d4ccbc3340d2951128dfa38bffda30cef538deb1121d205637f1",
+  "templates/incident_detail.html": "c6f9e501672a91fa3369f5169e0298fa5c45335a261e72e52c5a4db4ef4125a3",
+  "templates/itil_admin_section.html": "c4671ef5c60b38eeeb5d8c92ef3a480fa2564fee4893dd2176904840922bf7bb",
+  "templates/preferences.html": "62ae0b621116593f9fc5998177e7a1a5e7fc68e2bb8c1eec156f6c176676c1f3",
+  "templates/ritm_detail.html": "371c749d31110adc3e98a12dae16956f70966d5d63e97849022de15525632e5d",
+  "templates/workflows.html": "42b0882b0c64f877bca2ed1dfea939da1f61de4b13d0ce3b8c40ebc66e0725ba"
+}

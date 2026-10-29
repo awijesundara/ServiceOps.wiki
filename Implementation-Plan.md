@@ -1,5 +1,13 @@
 # ServiceOps implementation plan
 
+## Whole-product UI and usability review — 2026-10-29
+
+Completed notification border/spacing, independent save forms, category restoration, keyboard tabs/switches, unclipped provider forms, accurate CI Update grants and aligned permission columns, missing form labels and keyboard table scrolling. Inventoried 261 GET route families; 250 page variants across four screen/theme modes plus account/role/MFA checks passed **1,080 page checks**. Clean full suite: **2,390 passed, 261 optional skips**. Accepted on local MicroK8s **Helm 275**, app **1.114.6**, candidate digest `sha256:794d3c0aff6cc8e9d57235053f1841495958d2cf1bcdf32c0b41fec824c68141`, with restore-tested backup, unchanged schema/data/PVCs, ready web/workers, matching runtime source, successful Helm test and protected public boundaries. No GitHub publication. [Design, screenshots and acceptance](UI-UX-Review-2026-10-29).
+
+## Authentication and malformed-input review — 2026-10-28
+
+Fixed a mobile Keycloak handoff lockout gap, malformed Referer failures after saves and non-object JSON failures in push subscription routes. Added route-level regressions; focused checks (58), PostgreSQL checks (10) and browser/accessibility checks (3) pass. Full suite: **2,349 passed, 246 skipped**. Accepted on MicroK8s **Helm 270** with verified backup/restore, health, schema, storage, Cloudflare boundaries and logs. [Review evidence](Code-Review-2026-10-28). Source and documentation remain unpublished.
+
 ## Governed release v1.114.0 — 2026-10-25
 
 Published the accepted service ownership/interface changes and security corrections through the signed minor-release workflow. All hosted build, security, browser and five-platform RPM gates passed; image/RPM provenance, SBOM and checksums independently verified. Accepted on MicroK8s Helm 259 with 732 source hashes, unchanged schema/data/PVCs, healthy workers, retained Helm test and public Cloudflare protection. Explicitly approved retention cleanup and dismissal of the two documented CodeQL false positives are complete. Only v1.114.0 remains as a release/tag; GitHub reports zero open CodeQL, Dependabot and secret-scanning alerts. Unpatched OS-image advisories remain documented. [Release and evidence](Release-v1.114.0-2026-10-25).
