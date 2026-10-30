@@ -1,8 +1,32 @@
 # ServiceOps current backlog
 
+## v1.114.10 released and deployed — 2026-10-30
+
+Released the shared record lists (Helm 283–289 local acceptance builds) as **v1.114.10** (PR #21, signed tag, verified provenance). Added: Improvements search treats `%` and `_` as text; printing shows records only (no Ask AI, skip link, notices, view chips or filter editor); every single-choice select uses one inset chevron. Full suite **2,426 passed, 270 skipped**; all PR checks passed. Deployed on **MicroK8s Helm 290** (chart serviceops-1.114.10, image `sha256:7794864b…9a7b15`) after a restore-tested backup; schema `20261029_0148`, 492 tickets, 1,068 users; Helm test, health/ready and Cloudflare Access verified.
+
+## Consistent record lists — 2026-10-30
+
+Unified Tasks, Requests, Approval chains, Problems, Known errors, Events, Improvements, CMDB, Assets, Suppliers and Contracts with the revised ticket presentation. Shared components provide a left funnel filter, keyword search, clickable All reset, matching printer icons and alternating rows while retaining each page's actions. Accepted on **MicroK8s Helm 285**: full suite **2,425 passed**, **44 page/theme combinations** and **12 existing browser scenarios** passed. Restore-tested backup, 563 runtime/config hashes, served styles/JavaScript, health/workers, Helm test, schema/data/PVCs, full startup logs and Cloudflare boundaries verified. No Git commits. [Design and acceptance](Unified-Record-Lists-2026-10-30).
+
+## One left-hand ticket filter and clickable All — 2026-10-30
+
+Moved the complete filter editor to one left-hand funnel + Filter button and removed the right-hand duplicate. Native form association preserves Enter and Run; the editor fits mobile and empty-result pages. All clears search, conditions and paging within the current list. Accepted on **MicroK8s Helm 284**: full suite **2,423 passed**, browser **10 scenarios**, focused style/localization **53 passed**. Backup/restore, immutable runtime/CSS/JS, health/workers, retained Helm test, schema/data/PVCs, logs and public protection verified. No Git commits. [Design and acceptance](Left-Ticket-Filter-2026-10-30).
+
+## Ticket list rows and toolbar controls — 2026-10-30
+
+Added automatic alternating ticket-row colors, a real keyboard-accessible menu button connected to the existing filter builder, synchronized expanded state and focus restoration, accessible filter fields, and matching SVG printer icons in all three print toolbars. Restored overall UI retained. Accepted on **MicroK8s Helm 283** with verified backup/restore, unchanged schema/data/PVCs, healthy web/workers, 562 runtime hashes, matching served CSS/JS, retained Helm test, clean startup logs and protected public boundaries. Full suite **2,423 passed**; browser **10 scenarios**; final generated-theme/localization **53 passed**. No Git commits. [Design and acceptance](Ticket-List-Controls-2026-10-30).
+
+## Previous UI restored — 2026-10-30
+
+The user rejected the visual refinement. Restored its seven presentation files exactly from the snapshot and deployed **MicroK8s Helm 282**, preserving security/performance and superadmin response fixes. Focused tests **43 passed**, browser scenarios **12 passed**; immutable runtime/CSS, restore-tested backup, health/workers, retained Helm test, schema/data/PVCs, startup logs and public protection verified. No Git commits. [Undo and acceptance](UI-Undo-2026-10-30).
+
+## Professional interface refinement — 2026-10-29
+
+Snapshot saved; shared presentation refined across navigation, dashboard summaries, forms, lists and settings, including the email-notification border. Corrected superadmin response policies. Accepted on **MicroK8s Helm 281** with restore-tested backup, 562 runtime/config hashes, healthy web/workers, clean startup logs, retained Helm test, unchanged schema/data/PVCs and protected Cloudflare boundaries. Full suite **2,423 passed**; PostgreSQL/quota **39**, focused browser **12**, and **1,084 page/account checks** passed. No Git commits or publication. [Design, snapshot and acceptance](Professional-UI-2026-10-29).
+
 ## Performance, security and error-handling review — 2026-10-29
 
-Implemented eight confirmed corrections across AI tenant context and SQL history reads, gzip negotiation/cache/revalidation, repeated/nested input validation, monitoring field limits and concurrent retry handling, and HTTP protocol error headers. Full suite **2,416 passed, 262 optional skips**; focused **62**, PostgreSQL **11**, browser/accessibility **8** passed. Dependency audit reports no known Python advisories. Immutable local candidate built and server-validated, backup restore-tested. **Rollout pending explicit approval:** automatic approval review rejected the Helm upgrade because deployment/migration side effects were not explicitly authorized. No GitHub publication. [Design, findings, evidence and delivery status](Code-Review-2026-10-29).
+Implemented eight confirmed corrections across AI tenant context and SQL history reads, gzip negotiation/cache/revalidation, repeated/nested input validation, monitoring field limits and concurrent retry handling, and HTTP protocol error headers. Full suite **2,416 passed, 262 optional skips**; focused **62**, PostgreSQL **11**, browser/accessibility **8** passed. Dependency audit reports no known Python advisories. Immutable local candidate built and server-validated, backup restore-tested. Initially held for explicit deployment approval; subsequently delivered with the user-authorized professional UI update on **MicroK8s Helm 281**. No GitHub publication. [Design, findings, evidence and delivery status](Code-Review-2026-10-29).
 
 
 ## Email what involves the recipient — v1.114.9 — 2026-10-29
