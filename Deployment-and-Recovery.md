@@ -1074,6 +1074,7 @@ Generated from the source on 2026-10-12 (v1.113.35). Two kinds of configuration 
 | `WEBHOOK_INTERNAL_HOSTS` | — | In-cluster webhook receivers allowed despite the private-address guard (comma separated host names). |
 | `AI_PROVIDER_TIMEOUT_SECONDS` / `AI_HOSTED_STALL_SECONDS` | `60` / `30` | AI request timeout; stall limit for hosted streaming. |
 | `AI_SELF_HOSTED_ENDPOINTS` | — | Self-hosted model servers that count as private (comma separated URLs or `http://host:*`). |
+| `AI_MCP_PRIVATE_ENDPOINTS` | — | MCP servers on the private network that the chat assistant's connected tools may use, in the same format (Helm `ai.mcpPrivateEndpoints`; add a matching `ai.extraEgress` rule). Internet MCP servers need no entry but must use HTTPS and resolve to public addresses. |
 | **Installer** | | |
 | `INSTALLER_SECRET` / `INSTALLER_ALLOWED_HOSTS` / `INSTALLER_STATE_DIR` | random / — / `/config` | Web Installation Center only. |
 

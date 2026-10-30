@@ -913,6 +913,16 @@ cannot be certified using mocks alone.
 
 <a id="section-ai_implementation_plan"></a>
 
+## Connected tools (MCP) design
+
+`serviceops_core/ai/mcp.py` makes the chat assistant a client of remote MCP servers (Streamable HTTP, protocol 2025-06-18, JSON or SSE answers, `Mcp-Session-Id` sessions). Administration lives in `serviceops_core/ai/tool_routes.py`; the tables are `ai_tool_server` and `ai_tool`, and the switch is `ai_configuration.tools_enabled`.
+
+- **Transport policy.** No stdio transport, because a web setting must never start programs on the host. `check_destination()` accepts an operator-allowlisted private server (`AI_MCP_PRIVATE_ENDPOINTS`, same matcher as `AI_SELF_HOSTED_ENDPOINTS`) or a public HTTPS one; link-local, multicast and reserved addresses are always refused. Every request re-resolves and pins addresses (`dns_pin`), refuses redirects, ignores process proxy settings and is limited to 1 MB and 15 seconds.
+- **Planning.** One provider-agnostic request (`PLANNER`) sees the enabled tools (up to 40) and the recent conversation and returns `{"calls": [...]}`. It follows the same privacy routing as the answer, and identity terms are withheld from external services. `parse_plan()` accepts at most three distinct calls, each validated by `valid_arguments()` (a bounded JSON Schema subset: types, required, properties, additionalProperties, enum, const, lengths, bounds, items).
+- **Evidence.** Results are redacted and PII-masked, limited to 6,000 characters each, and prepended to the final user message as untrusted data with source IDs of kind `connected_tool`. A result from a server without `share_external` adds the routing reason `connected_tool`, so the answer stays on private AI. `access.sources_still_accessible()` re-checks that the tool is still enabled and usable by that person before an earlier answer is shown or replayed.
+- **Failure model.** Planning or tool failures add a step and the answer continues; they never fail the run. Audit actions: `ai tool server created/updated/discovered/removed`, `ai tool enabled/disabled`, `ai tool call`.
+- **Not done yet.** Native provider tool-calling APIs, multi-step tool loops, OAuth-protected MCP servers, MCP resources and prompts, and tool use in incident investigations.
+
 ## ServiceOps AI implementation plan
 
 Historical plan and evidence follow. Current delivery status and sequence are maintained in [IMPLEMENTATION_PLAN.md](Implementation-Plan) and [BACKLOG.md](Backlog).
