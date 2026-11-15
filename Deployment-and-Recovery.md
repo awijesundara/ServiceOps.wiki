@@ -856,9 +856,12 @@ ingress is enabled. The bundled nginx overwrites any client-supplied
 
 With `TRUST_PROXY_HEADERS=true` (Compose and Helm default) sessions, audit records and request logs show each visitor's own address, not the proxy's or the cluster's. Forwarding headers are honored only from private/cluster ranges and Cloudflare's edge ranges, so a client reaching the app directly cannot forge its address.
 
+Trusting every private range also trusts users on your internal network: someone on a private address could put any address in `X-Forwarded-For` and have it recorded and used for rate limits. Where users reach ServiceOps from private addresses, set `TRUST_PRIVATE_PROXIES=false` and list your ingress and pod networks in `TRUSTED_PROXY_CIDRS` (from v1.114.14).
+
 | Setting | Use |
 |---|---|
 | `TRUST_CLOUDFLARE_PROXY` (Helm `proxy.trustCloudflare`) | Skip Cloudflare edge hops; default `true`. |
+| `TRUST_PRIVATE_PROXIES` (`proxy.trustPrivate`) | Treat every private range as a proxy; default `true`. `false` trusts only loopback and `TRUSTED_PROXY_CIDRS`. |
 | `TRUSTED_PROXY_CIDRS` (`proxy.trustedCidrs`) | Add other proxy networks, e.g. an external load balancer. |
 | `CLIENT_IP_HEADER` (`proxy.clientIpHeader`) | Use a header your proxy sets, e.g. `CF-Connecting-IP`, when it rewrites `X-Forwarded-For`. |
 | `CLIENT_HOSTNAME_LOOKUP` (Administration setting) | Verified reverse-DNS hostname, default on. Shows workstation names where your DNS registers them; capped at 1 s and cached. |
@@ -1046,6 +1049,7 @@ Generated from the source on 2026-10-12 (v1.113.35). Two kinds of configuration 
 | `GUNICORN_LOG_LEVEL` | `info` | |
 | `PUBLIC_BASE_URL` | — | The public origin (`https://servicedesk.example.com`). Password-reset, SSO-callback and notification links are built from it rather than from request headers. Set it on every pod, including workers. |
 | `TRUST_PROXY_HEADERS` | `false` | Trust forwarding headers from a reverse proxy. |
+| `TRUST_PRIVATE_PROXIES` | `true` | Treat every private range as a proxy. `false` trusts only loopback and `TRUSTED_PROXY_CIDRS`. |
 | `TRUSTED_PROXY_CIDRS` | — | Extra proxy networks (comma separated) besides private ranges. |
 | `TRUST_CLOUDFLARE_PROXY` | `true` | Treat Cloudflare's published edge ranges as proxies. |
 | `CLIENT_IP_HEADER` | — | A header a trusted proxy sets to the client address (for example `CF-Connecting-IP`). |
