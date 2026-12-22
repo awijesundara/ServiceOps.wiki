@@ -1,5 +1,23 @@
 # ServiceOps implementation plan
 
+## Second stability review — 2026-12-22
+
+[Signed candidate cf80887](https://github.com/awijesundara/ServiceOps/commit/cf808871d9fae0e2fbd6b7f8df796f3371fb9968) on `fix/worker-stability-20261222` includes the nine fixes from the second review. It is based on v1.114.17 and keeps the upstream RT import changes. The worker migration follows `20261124_0152` and advances the schema to `20261222_0153`. On the rebased tree, 68 focused tests passed. The isolated PostgreSQL 16 downgrade and roll-forward rehearsal preserved the checked fingerprints and row counts across 185 tables and 100,098 rows, including 100,000 synthetic records. The new delivery and mailbox fields were empty during rehearsal.
+
+Earlier local tests before the rebase are summarized below.
+
+The PostgreSQL workflow test forced overlapping processors and confirmed that the 60-minute wait remained in force. Tests covered mixed provider responses, disabled devices, legacy receipts, delivery exhaustion, malformed events, budget enforcement and telemetry failures. The tenant tests processed 50, 5 and 0 across three passes. A local IMAP protocol fixture with 51 messages left the first 50 unread and acknowledged only UID 51 on the second pass. A live Docker worker marked a malformed event Dead and completed the next valid one. Health and readiness returned HTTP 200 and no overdue events remained.
+
+The default Docker suite passed 2,489 tests with 275 skips and 54 warnings. That run began before the event server shutdown change. The final focused run passed 69 tests with PostgreSQL enabled for workflow and real-time scenarios. The run treated unraisable exceptions as failures after correcting event stream shutdown. Chromium with axe verified the degraded worker view at 390 and 1440 pixels. The 21 changed source, migration and test files matched the local QA container. This evidence supersedes the initial schema and worker notes below. Live provider behavior, embedded IPFS and cluster acceptance remain unverified.
+
+## Initial background worker changes — 2026-12-22
+
+Local QA completed on the v1.114.14 checkout with PostgreSQL 16 at Alembic head `20261031_0151`. The new worker uses independent schedules, per-event leases and destination checkpoints. The SQL worker and the embedded scheduler share failure isolation. The embedded IPFS deployment was not exercised.
+
+Docker QA passed 523 application, security, migration-policy and integration checks, nine real-time checks, four recovery tests and one desktop/mobile Chromium test with axe. The Helm replica check skipped in Docker passed separately with host Helm. In an isolated four-event trial, SIGTERM during a five-second webhook left three pending, one delivered and zero idle-in-transaction sessions. Restart produced four delivered rows and four distinct receipts. The concurrency test forced lease expiry and verified that a stale writer could not overwrite the new result. The initial attempt remained marked Unknown.
+
+No rollout or release. The MicroK8s pause for CCTV capacity remains in effect by design. Follow the deployment procedure only when resumption is intended.
+
 ## Whole-product UI and usability review — 2026-10-29
 
 Completed notification border/spacing, independent save forms, category restoration, keyboard tabs/switches, unclipped provider forms, accurate CI Update grants and aligned permission columns, missing form labels and keyboard table scrolling. Inventoried 261 GET route families; 250 page variants across four screen/theme modes plus account/role/MFA checks passed **1,080 page checks**. Clean full suite: **2,390 passed, 261 optional skips**. Accepted on local MicroK8s **Helm 275**, app **1.114.6**, candidate digest `sha256:794d3c0aff6cc8e9d57235053f1841495958d2cf1bcdf32c0b41fec824c68141`, with restore-tested backup, unchanged schema/data/PVCs, ready web/workers, matching runtime source, successful Helm test and protected public boundaries. No GitHub publication. [Design, screenshots and acceptance](UI-UX-Review-2026-10-29).

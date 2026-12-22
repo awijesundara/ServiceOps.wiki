@@ -1,5 +1,11 @@
 # ServiceOps current backlog
 
+## Worker recovery follow-up — 2026-12-22
+
+Fixed on the candidate branch `fix/worker-stability-20261222` after the second stability review. An overlapping workflow processor now rechecks the job under lock. Outbox retries track individual devices and destinations. Scheduled tenant work, discovery and inbound email can reach eligible rows beyond the first page. Failed contract alerts remain retryable, and a failure to publish worker health no longer cancels subsequent schedules.
+
+The working tree requires Alembic revision `20261222_0153`. MicroK8s remains intentionally paused. When resumption is authorized, restore-test a fresh backup, follow the [deployment procedure](Deployment-and-Recovery), check delivery with controlled recipients, and verify long-running synchronization and worker probes under load. Live provider delivery and embedded IPFS still need acceptance.
+
 ## v1.114.14: review hardening, experience pass and dnspython fix — deployed 2026-11-15
 
 Installer secrets escaped for bash and Compose (backticks refused); `TRUST_PRIVATE_PROXIES` (Helm `proxy.trustPrivate`, default `true`) lets deployments with users on private addresses stop trusting their forwarding headers; RT import matches users in the importing tenant; CSV exports neutralise spreadsheet formulas; the worker purges expired rate-limit windows and old session rows and now sends contract notice alerts on PostgreSQL. Interface: pages paint without the fade-in, phone record lists show labelled cards, sign-in cards use full-width fields, analytics cards align; notifications page 71 to 22 queries; NetBox artwork skips an unreachable NetBox for 60 s. `dnspython` 2.9.2 (GHSA-vvf4-9x63-8xvv). No schema change (head **20261031_0151**). Deployed to MicroK8s as Helm revision 295, image `sha256:b772008e…c009e1fe`, after the cluster's workloads had been cleared: PostgreSQL, cloudflared and the backup CronJob recreated on their retained volumes; pre-upgrade backup restore-tested; `helm test`, `/health`, `/ready`, counts and a backup run verified.

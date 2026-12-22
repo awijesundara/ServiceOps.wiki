@@ -1049,6 +1049,18 @@ global-search results, analytics, and overdue reporting where applicable.
   readiness, backup age/status, error inventory with clear/export, and
   application-log browser/export.
 
+### Background worker recovery
+
+In the local December 2026 candidate, **System Health** shows **Degraded** and the failing schedule names when the worker is alive but a schedule has raised an exception. Inspect the named job in application logs. Other schedules continue while the failed job backs off from 10 seconds to five minutes. A successful run clears its failure count. The worker tracks failures that reach the scheduler. Provider delivery errors remain visible in delivery history.
+
+Monitor `serviceops_worker_up` for a fresh heartbeat and `serviceops_worker_failed_jobs` for schedule failures. The SQL readiness response also includes the failed-job count. Watch `serviceops_outbox_due` and `serviceops_outbox_oldest_due_seconds` for a growing backlog. These measure events eligible now, excluding active leases and future retries.
+
+The worker checks its 15-second pass budget before starting another event or destination. An in-flight call can finish after that deadline. Three failures in quick succession pause that provider for 30 seconds in the current worker. A pause does not consume a delivery attempt. Each destination, including each browser subscription or Apple installation, has its own five-attempt limit. The event stays in Retry while another destination is pending. Check the individual receipts when an event reaches Dead. A malformed payload goes directly to Dead for review.
+
+Shutdown stops new claims and lets the current destination finish. A hard stop can leave a Sending record. After the renewable three-minute lease expires, the next claimant marks that attempt Unknown and retries unfinished destinations. Confirm provider receipts before manual replay. Signed webhook receivers should deduplicate by `X-ServiceOps-Event-ID`. A provider may have accepted an interrupted request.
+
+A mailbox with unresolved messages reports partial. The worker uses IMAP UIDs scoped to the account, folder and UIDVALIDITY and rotates through unread messages. Messages without routing stay unread. Check the default organization and the SysOps team before the 15-minute routing retry. Other processing failures can retry on the next pass. A UIDVALIDITY change resets the cursor. IMAP socket operations use a 15-second timeout.
+
 ### Contract and recovery setup validation
 
 Contract costs must be finite, nonnegative amounts that fit twelve whole-number

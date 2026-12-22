@@ -1,5 +1,13 @@
 # ServiceOps engineering and governance
 
+## Background processing guarantees — 2026-12-22 local candidate
+
+Workflow selection retains IDs only. Each transaction rechecks eligibility under a row lock and honors the execution resume time. LDAP and KPI schedulers filter for due tenants before limiting the result. Discovery pages through target metadata until it has enough eligible rows.
+
+Outbox ownership uses the exact lease deadline. Delivery history stores the recipient hash and next retry time. Earlier successful channel receipts with no recipient hash suppress replays across the upgrade. The application cannot infer which devices received a historical partial send. A per-destination commit limits the effect of interruption. The external handoff remains at least once. Health publication uses a separate application context and session. Event server shutdown closes clients and awaits the listener and connection tasks.
+
+Regression coverage lives in `tests/test_worker_stability.py`, `tests/test_worker_recovery.py` and `tests/test_realtime_events.py`. For the PostgreSQL scenarios set ARCHITECTURE_DATABASE_URL and REALTIME_DATABASE_URL to fresh disposable databases ending in `_architecture_test` and `_realtime_test`, respectively.
+
 ## Correctness review — 2026-10-17
 
 The [architecture review](Architecture-Review-2026-10-17) records reproduced defects and local acceptance. Shared authorization uses `identity_role()` (the selected acting role or an already-scoped identity); account-wide MFA uses the highest account role. Project permission caches live in the request environ and invalidate on model/bulk writes and rollback. Number allocation and time tracking refresh parent rows under locks; approval decisions serialize on the chain. MFA backup-code consumption uses a guarded conditional update, and mobile refresh/password recovery lock the single-use row. Optional PostgreSQL notifications run in a savepoint so a signaling error cannot silently roll back a business commit. The new PostgreSQL CI gate must run before future publication; it was validated locally without starting hosted workflows.

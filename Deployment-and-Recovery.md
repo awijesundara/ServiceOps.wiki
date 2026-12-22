@@ -1,5 +1,11 @@
 # ServiceOps deployment and recovery
 
+## Worker recovery candidate — 2026-12-22
+
+Candidate branch `fix/worker-stability-20261222` only. Revision `20261222_0153` adds nullable recipient and retry fields, an index on delivery history, and nullable mailbox progress. Schedule the migration before starting updated pods. Check the time required to index the retained delivery history. A downgrade removes the new retry and mailbox progress fields. Preserve the database and roll forward if an upgrade fails.
+
+This candidate has no release tag or cluster deployment. A Helm upgrade can resume the workloads paused for CCTV capacity. Keep the pause in place until resumption is intended.
+
 Latest verified release: **v1.114.0**, **Helm 259**, schema `20261023_0143`, immutable signed GHCR image. Backup/restore, all four workloads, 732 source hashes, retained storage, probes, Helm test and Cloudflare protection verified. [Release and evidence](Release-v1.114.0-2026-10-25).
 
 Use the [documentation index](Home) to navigate the six maintained documents. Update this document directly; there is no generated master copy.
