@@ -1,5 +1,11 @@
 # ServiceOps implementation plan
 
+## Dependency and CI verification — 2026-12-22
+
+[PR #54](https://github.com/awijesundara/ServiceOps/pull/54) builds on the merged worker changes. The requirements match #52 across all three manifests. The seven runtime updates cover Authlib, urllib3, psycopg, pyotp, pysnmp, boto3 and httpx. Test tooling updates cover pytest-xdist, Ruff, Babel, PyYAML and Playwright. Both CodeQL calls use the same upstream 4.39.5 commit. Cosign installer advances to 4.1.4. The Cosign binary and release policy remain unchanged.
+
+Docker QA passed pip consistency and Ruff, 2,497 default tests with 275 skips, 32 PostgreSQL cases, 18 release checks and 100 browser smoke cases with six skips. The notification tab passed at 390, 1440 and 2560 pixels. Counts are per run and overlap. See the pull request for hosted check results.
+
 ## Second stability review — 2026-12-22
 
 [Signed candidate cf80887](https://github.com/awijesundara/ServiceOps/commit/cf808871d9fae0e2fbd6b7f8df796f3371fb9968) on `fix/worker-stability-20261222` includes the nine fixes from the second review. It is based on v1.114.17 and keeps the upstream RT import changes. The worker migration follows `20261124_0152` and advances the schema to `20261222_0153`. On the rebased tree, 68 focused tests passed. The isolated PostgreSQL 16 downgrade and roll-forward rehearsal preserved the checked fingerprints and row counts across 185 tables and 100,098 rows, including 100,000 synthetic records. The new delivery and mailbox fields were empty during rehearsal.

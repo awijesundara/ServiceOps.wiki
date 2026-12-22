@@ -1,5 +1,9 @@
 # ServiceOps current backlog
 
+## Dependency consolidation — 2026-12-22
+
+[Worker fixes #53](https://github.com/awijesundara/ServiceOps/pull/53) merged into main. The notifications browser test on that merge timed out waiting for network idle. [Consolidated update #54](https://github.com/awijesundara/ServiceOps/pull/54) covers that regression gate and the four outstanding dependency proposals (#47, #48, #49 and #52). Review and merge the combined change once. Check the original proposals for supersession after the merge. Cluster resumption remains a separate decision.
+
 ## Worker recovery follow-up — 2026-12-22
 
 Fixed on the candidate branch `fix/worker-stability-20261222` after the second stability review. An overlapping workflow processor now rechecks the job under lock. Outbox retries track individual devices and destinations. Scheduled tenant work, discovery and inbound email can reach eligible rows beyond the first page. Failed contract alerts remain retryable, and a failure to publish worker health no longer cancels subsequent schedules.

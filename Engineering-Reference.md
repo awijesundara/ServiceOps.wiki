@@ -1,5 +1,9 @@
 # ServiceOps engineering and governance
 
+## Dependency update checks — 2026-12-22 candidate
+
+Keep CodeQL initialization and analysis on the same full commit SHA. The two separate Dependabot bumps each failed on a version mismatch. [PR #54](https://github.com/awijesundara/ServiceOps/pull/54) groups future CodeQL updates and puts the upstream Trivy database before the rate-limited mirror. The scan still blocks fixable high and critical vulnerabilities. The notifications smoke test verifies the selected tab and its visible control before running the existing layout, console and accessibility assertions.
+
 ## Background processing guarantees — 2026-12-22 local candidate
 
 Workflow selection retains IDs only. Each transaction rechecks eligibility under a row lock and honors the execution resume time. LDAP and KPI schedulers filter for due tenants before limiting the result. Discovery pages through target metadata until it has enough eligible rows.
